@@ -1598,6 +1598,13 @@
     if (src && window.matchMedia('(max-width: 900px)').matches && src.indexOf('mobile=') === -1) {
       src += (src.indexOf('?') >= 0 ? '&' : '?') + 'mobile=1';
     }
+    // The model asks for location from inside this frame. The phone's Allow
+    // setting applies to the site, but the frame still needs this permission
+    // or the browser blocks the pin even after the person approves.
+    var allow = frame.getAttribute('allow') || '';
+    if (allow.indexOf('geolocation') === -1) {
+      frame.setAttribute('allow', allow ? allow + '; geolocation' : 'geolocation');
+    }
     if (src && frame.getAttribute('src') !== src) frame.setAttribute('src', src);
     if (frame.getAttribute('data-line-bound') !== '1') {
       frame.setAttribute('data-line-bound', '1');

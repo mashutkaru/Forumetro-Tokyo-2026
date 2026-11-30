@@ -208,9 +208,9 @@ const days = [
       },
       {
         src: "../models/Tokyo-Hibiya-Ginza.glb?v=3",
-        title: "Hibiya and Ginza",
-        titleJa: "日比谷・銀座",
-        titleHe: "היביה וגינזה",
+        title: "Tokyo Station",
+        titleJa: "東京駅",
+        titleHe: "תחנת טוקיו",
       },
     ],
   },
@@ -2096,6 +2096,33 @@ function stationMapHtml(station) {
   return `<div class="line-map-scroll station-map"><img class="line-map" src="./${station.map}" alt="${label}" draggable="false"></div>`;
 }
 
+function stationSignsHtml(stations, shown) {
+  return `<div class="station-signs">${stations
+    .map((station) => {
+      const label = escapeModelText(stationButtonLabel(station));
+      const selected = station === shown ? " is-active" : "";
+      return `<button type="button" class="city-model-chip station-sign-btn${selected}" data-station="${station.sign}" dir="ltr" aria-label="${label}" aria-expanded="false">${label}</button>`;
+    })
+    .join("")}</div>`;
+}
+
+function stationInfoButtonHtml() {
+  const label = programLang === "ja" ? "駅情報" : programLang === "he" ? "מידע על התחנה" : "Info";
+  return `<button type="button" class="station-info-toggle" data-station-info aria-expanded="false" aria-label="${escapeModelText(label)}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+        <path d="M12 11v5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+        <circle cx="12" cy="8" r="1" fill="currentColor"></circle>
+      </svg>
+    </button>`;
+}
+
+function stationsForCurrentDay() {
+  return (viewDay(days[currentDayIndex]).stations || [])
+    .map((id) => window.STATION_PROFILES?.[id])
+    .filter(Boolean);
+}
+
 function renderDayStations(containerId, day) {
   const container = byId(containerId);
   if (!container) return;
@@ -2106,43 +2133,61 @@ function renderDayStations(containerId, day) {
     return;
   }
   const shown = stations.find((station) => station.map) || stations[0];
+  const signs = stationSignsHtml(stations, shown);
+  const stage = `<div class="station-stage">${shown.map ? stationMapHtml(shown) : ""}</div>`;
+  const panel = `<div class="station-panel" hidden></div>`;
+  const desktopInfo = `<div class="station-panel">${stationDetailHtml(shown)}</div>`;
   container.hidden = false;
-  container.innerHTML = `<div class="station-signs">${stations
-    .map((station) => {
-      const label = escapeModelText(stationButtonLabel(station));
-      const selected = station === shown ? " is-active" : "";
-      return `<button type="button" class="city-model-chip station-sign-btn${selected}" data-station="${station.sign}" dir="ltr" aria-label="${label}" aria-expanded="false">${label}</button>`;
-    })
-    .join("")}</div>
-    <div class="station-panel" hidden></div>
-    <div class="station-stage">${shown.map ? stationMapHtml(shown) : ""}</div>`;
+  container.innerHTML = containerId === "mStations"
+    ? `${stage}${stationInfoButtonHtml()}${panel}${signs}`
+    : `${stage}${signs}${desktopInfo}`;
   bindLineMapZoom(container);
+}
+
+function toggleStationInfo(button) {
+  const block = button.closest(".day-stations");
+  if (!block) return;
+  const panel = block.querySelector(".station-panel");
+  const open = button.getAttribute("aria-expanded") === "true";
+  if (open) {
+    button.setAttribute("aria-expanded", "false");
+    button.classList.remove("is-open");
+    panel.hidden = true;
+    panel.innerHTML = "";
+    return;
+  }
+  const active = block.querySelector(".station-sign-btn.is-active");
+  const station = stationsForCurrentDay().find((item) => item.sign === active?.dataset.station);
+  if (!station) return;
+  button.setAttribute("aria-expanded", "true");
+  button.classList.add("is-open");
+  panel.innerHTML = stationDetailHtml(station);
+  panel.hidden = false;
 }
 
 function toggleDayStation(button) {
   const block = button.closest(".day-stations");
   if (!block) return;
-  const stations = (viewDay(days[currentDayIndex]).stations || [])
-    .map((id) => window.STATION_PROFILES?.[id])
-    .filter(Boolean);
-  const station = stations.find((item) => item.sign === button.dataset.station);
+  const station = stationsForCurrentDay().find((item) => item.sign === button.dataset.station);
   if (!station) return;
   const panel = block.querySelector(".station-panel");
   const stage = block.querySelector(".station-stage");
-  const alreadyOpen = button.classList.contains("is-active") && !panel.hidden;
+  const mobile = block.id === "mStations";
   block.querySelectorAll(".station-sign-btn").forEach((item) => {
     item.classList.remove("is-active");
     item.setAttribute("aria-expanded", "false");
   });
-  if (alreadyOpen) {
-    panel.hidden = true;
-    panel.innerHTML = "";
-    button.classList.add("is-active");
+  button.classList.add("is-active");
+  stage.innerHTML = stationMapHtml(station);
+  if (mobile) {
+    const infoButton = block.querySelector("[data-station-info]");
+    if (infoButton?.getAttribute("aria-expanded") === "true") {
+      panel.innerHTML = stationDetailHtml(station);
+      panel.hidden = false;
+    }
+    bindLineMapZoom(block);
     return;
   }
-  button.classList.add("is-active");
-  button.setAttribute("aria-expanded", "true");
-  stage.innerHTML = stationMapHtml(station);
   panel.innerHTML = stationDetailHtml(station);
   panel.hidden = false;
   bindLineMapZoom(block);
@@ -3250,6 +3295,13 @@ function initEvents() {
     if (stationLine?.dataset.stationLine) {
       event.preventDefault();
       openLinePage(stationLine.dataset.stationLine);
+      return;
+    }
+
+    const infoButton = event.target.closest("[data-station-info]");
+    if (infoButton) {
+      event.preventDefault();
+      toggleStationInfo(infoButton);
       return;
     }
 

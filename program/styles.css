@@ -1998,6 +1998,60 @@ html.is-embedded .line-tags {
   cursor: pointer;
 }
 
+#mStations {
+  display: flex;
+  flex-direction: column;
+}
+
+#mStations .station-stage {
+  padding: 0;
+}
+
+#mStations .station-info-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1.5px solid var(--navy);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+#mStations .station-info-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+#mStations .station-info-toggle.is-open {
+  background: var(--navy);
+  color: #fff;
+}
+
+#mStations .station-signs {
+  margin-top: 12px;
+  padding: 0;
+}
+
+#mStations .station-signs:not(:has(.station-sign-btn + .station-sign-btn)),
+#dayStations .station-signs:not(:has(.station-sign-btn + .station-sign-btn)) {
+  display: none;
+}
+
+#dayStations .station-stage {
+  padding-bottom: 8px;
+}
+
+#mStations .station-panel {
+  margin: 12px 0 0;
+}
+
 .station-map {
   margin-bottom: 12px;
 }
