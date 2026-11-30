@@ -2096,12 +2096,13 @@ function stationMapHtml(station) {
   return `<div class="line-map-scroll station-map"><img class="line-map" src="./${station.map}" alt="${label}" draggable="false"></div>`;
 }
 
-function stationSignsHtml(stations, shown) {
+function stationSignsHtml(stations, shown, infoOpen) {
   return `<div class="station-signs">${stations
     .map((station) => {
       const label = escapeModelText(stationButtonLabel(station));
       const selected = station === shown ? " is-active" : "";
-      return `<button type="button" class="city-model-chip station-sign-btn${selected}" data-station="${station.sign}" dir="ltr" aria-label="${label}" aria-expanded="false">${label}</button>`;
+      const expanded = infoOpen && station === shown ? "true" : "false";
+      return `<button type="button" class="city-model-chip station-sign-btn${selected}" data-station="${station.sign}" dir="ltr" aria-label="${label}" aria-expanded="${expanded}">${label}</button>`;
     })
     .join("")}</div>`;
 }
@@ -2133,14 +2134,16 @@ function renderDayStations(containerId, day) {
     return;
   }
   const shown = stations.find((station) => station.map) || stations[0];
-  const signs = stationSignsHtml(stations, shown);
+  const mobile = containerId === "mStations";
+  const single = stations.length === 1;
+  const signs = stationSignsHtml(stations, shown, !mobile);
   const stage = `<div class="station-stage">${shown.map ? stationMapHtml(shown) : ""}</div>`;
-  const panel = `<div class="station-panel" hidden></div>`;
-  const desktopInfo = `<div class="station-panel">${stationDetailHtml(shown)}</div>`;
+  const panel = mobile
+    ? `<div class="station-panel" hidden></div>`
+    : `<div class="station-panel">${stationDetailHtml(shown)}</div>`;
+  const infoButton = mobile && !single ? stationInfoButtonHtml() : "";
   container.hidden = false;
-  container.innerHTML = containerId === "mStations"
-    ? `${stage}${stationInfoButtonHtml()}${panel}${signs}`
-    : `${stage}${signs}${desktopInfo}`;
+  container.innerHTML = `${signs}${stage}${infoButton}${panel}`;
   bindLineMapZoom(container);
 }
 
@@ -2173,6 +2176,21 @@ function toggleDayStation(button) {
   const panel = block.querySelector(".station-panel");
   const stage = block.querySelector(".station-stage");
   const mobile = block.id === "mStations";
+  const onlyStation = block.querySelectorAll(".station-sign-btn").length === 1;
+  if (onlyStation) {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.classList.add("is-active");
+    if (open) {
+      button.setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+    button.setAttribute("aria-expanded", "true");
+    panel.innerHTML = stationDetailHtml(station);
+    panel.hidden = false;
+    return;
+  }
   block.querySelectorAll(".station-sign-btn").forEach((item) => {
     item.classList.remove("is-active");
     item.setAttribute("aria-expanded", "false");

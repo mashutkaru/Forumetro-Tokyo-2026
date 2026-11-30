@@ -2035,13 +2035,8 @@ html.is-embedded .line-tags {
 }
 
 #mStations .station-signs {
-  margin-top: 12px;
+  margin: 0 0 12px;
   padding: 0;
-}
-
-#mStations .station-signs:not(:has(.station-sign-btn + .station-sign-btn)),
-#dayStations .station-signs:not(:has(.station-sign-btn + .station-sign-btn)) {
-  display: none;
 }
 
 #dayStations .station-stage {
