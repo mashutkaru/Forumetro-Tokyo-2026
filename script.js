@@ -61,7 +61,7 @@
     { id:35, key:"dudu_kovsenyano", nameEn:"David Covasneanu", nameJa:"コヴァスネアヌ・ダビド", nameHe:"", sector:"Central Government", org:"Metro Authority", role:"Legal Counsel", photo:"Dudu Kovsenyano.jpg" },
     { id:36, key:"haim_cohen", nameEn:"Haim Cohen", nameJa:"コーエン・ハイム", nameHe:"", sector:"Central Government", org:"Ministry of Transport and Road Safety", role:"Director, Licensing and Public Transport Operations Division, Central and Gush Dan District", photo:"Haim Cohen.jpg" },
     { id:37, key:"lior_rosen", nameEn:"Lior Rosen", nameJa:"ローゼン・リオール", nameHe:"", sector:"Central Government", org:"Ministry of Transport and Road Safety", role:"Senior Director, Land Transport Planning", photo:"Lior Rosen.jpg" },
-    { id:38, key:"chen_winik", nameEn:"Chen Winik", nameJa:"ヴィニク・ヘン", nameHe:"", sector:"Local Government", org:"Ministry of Transport and Road Safety", role:"Traffic Engineer, Tel Aviv and Central Districts; Acting District Engineer", photo:"Chen Winik.jpg" },
+    { id:38, key:"chen_vinik", nameEn:"Chen Vinik", nameJa:"ヴィニク・ヘン", nameHe:"", sector:"Local Government", org:"Ministry of Transport and Road Safety", role:"Traffic Engineer, Tel Aviv and Central Districts; Acting District Engineer", photo:"Chen Vinik.jpg" },
     { id:39, key:"talila_harel", nameEn:"Tlila Harel", nameJa:"ハレル・トリラ", nameHe:"", sector:"Central Government", org:"Planning Administration", role:"Central District Planner", photo:"Talila Harel.jpg" },
     { id:40, key:"sharon_barkat", nameEn:"Sharon Barkat", nameJa:"バルカット・シャロン", nameHe:"", sector:"Local Government", org:"Planning Administration", role:"Deputy Tel Aviv District Planner", photo:"Sharon Barkat.jpg" },
     { id:41, key:"michal_lilienthal", nameEn:"Michal Lilienthal", nameJa:"リリエンタル・ミハル", nameHe:"", sector:"Central Government", org:"Planning Administration", role:"Director of Detailed Planning and Licensing Division", photo:"Michal Lilienthal.jpg" }
@@ -80,6 +80,7 @@
   var PROGRAM_PHOTO_VER = 1;
 
   const PROGRAM_TEAM = [
+    { id:"pt7", key:"ori_gil", nameEn:"Ori Gil", nameJa:"ギル・オリ", nameHe:"", org:"JDC-ELKA", orgJa:"JDC-ELKA／事務局長", role:"Director General", roleJa:"", photo:"Ori Gil.jpg" },
     { id:"pt1", key:"arch_ofer_bilik", nameEn:"Arch. Ofer Bilik", nameJa:"オフェル・ビリック", nameHe:"", org:"Architect, Urban Planner", orgJa:"建築家・都市計画家", role:"Delegation Coordinator", roleJa:"", photo:"Ofer Bilik.jpg" },
     { id:"pt2", key:"dr_hadas_kushelevich", nameEn:"Dr. Hadas Kushelevich", nameJa:"クシェレビチ　ハダス", nameHe:"", org:"IJAC", orgJa:"特定非営利活動法人 日本・イスラエル学術文化振興協会／理事長 / 視察団のコーディネーター", role:"Delegation Coordinator", roleJa:"", photo:"Hadas_Kushelevich.png" },
     { id:"pt3", key:"masha_robeen", nameEn:"Masha Robeen", nameJa:"マーシャ・ルビーン", nameHe:"", org:"Japan-Israel AgeTech", orgJa:"Japan–Israel AgeTech 創設者・プロダクトマネージャー", role:"Delegation Coordinator", roleJa:"", photo:"Masha_Robeen.png", backOrg:"Founder & Product Manager, Japan–Israel AgeTech" },
@@ -87,9 +88,24 @@
     { id:"pt5", key:"aluma_margalit_aviaz", nameEn:"Aluma Margalit Aviaz", nameJa:"マルガリット・アルマ・アヴィアズ", nameHe:"", org:"JDC-ELKA", orgJa:"JDC-ELKA／プログラム・コーディネーター", role:"Program Coordinator", roleJa:"", photo:"Aluma  Margalit Aviaz.png" },
     { id:"pt6", key:"chen_rosenak", nameEn:"Hen Roznek", nameJa:"ロズネク・ヘン", nameHe:"", org:"Publica / JDC-ELKA", orgJa:"パブリカ／JDC-ELKA／プログラム・ディレクター", role:"Program Director", roleJa:"", photo:"Chen Rosenak.jpg" }
   ];
-  var PROGRAM_TEAM_ORDER = ["pt4", "pt6", "pt5", "pt1", "pt2", "pt3"];
+  var PROGRAM_TEAM_ORDER = ["pt7", "pt4", "pt6", "pt5", "pt1", "pt2", "pt3"];
 
   var PROGRAM_BIOS = {
+    ori_gil: {
+      jaTitle: 'オリ・ギル',
+      bioEn: [
+        'Ori leads JDC-ELKA\u2019s mission to advance Israel\u2019s public systems\u2014for better systems, better services, and better lives.',
+        'Since joining JDC in 2013, he\u2019s worked to spark innovation and build strong partnerships across government, business, and philanthropy\u2014strengthening public systems, empowering the people who work in them, and improving services for vulnerable populations.',
+        'Before joining JDC, Ori was a strategist at BDO Global, advising both commercial and non-profit organizations.',
+        'He holds an MBA and a Bachelor of Philosophy, both with honors, from Ben-Gurion University and the Hebrew University, and previously served as a pilot in the Israeli Air Force.'
+      ],
+      bioJa: [
+        'オリはJDC-ELKAのミッションを率い、より良い制度、より良いサービス、より良い暮らしのために、イスラエルの公共システムの向上に取り組んでいます。',
+        '2013年にJDCへ入職して以来、政府、企業、フィランソロピーの垣根を越えてイノベーションを促し、強固なパートナーシップを築いてきました。公共システムを強化し、そこで働く人々を支え、社会的に弱い立場にある人々へのサービスの改善に取り組んでいます。',
+        'JDCに入職する以前は、BDO Globalでストラテジストとして、企業と非営利組織の双方に助言を行っていました。',
+        'ベングリオン大学およびヘブライ大学でMBAと哲学の学士号を取得し、いずれも優等でした。また、イスラエル空軍でパイロットとして勤務しました。'
+      ]
+    },
     dror_manuel_tzipori: {
       jaTitle: 'ドロール・マノエル・ツィポリ',
       bioEn: [
@@ -434,7 +450,7 @@
     "dudu_kovsenyano": { orgJa:"メトロ庁／法律顧問", roleJa:"" },
     "haim_cohen": { orgJa:"イスラエル運輸・道路安全省／中央・グッシュダン地区 許認可・公共交通運営部長", roleJa:"" },
     "lior_rosen": { orgJa:"イスラエル運輸・道路安全省／陸上交通計画上級部長", roleJa:"" },
-    "chen_winik": { orgJa:"イスラエル運輸・道路安全省／テルアビブ・中央地区交通技師、地区技師代行", roleJa:"" },
+    "chen_vinik": { orgJa:"イスラエル運輸・道路安全省／テルアビブ・中央地区交通技師、地区技師代行", roleJa:"" },
     "talila_harel": { orgJa:"イスラエル計画局／中央地区計画官", roleJa:"" },
     "sharon_barkat": { orgJa:"イスラエル計画局／テルアビブ地区副計画官", roleJa:"" },
     "michal_lilienthal": { orgJa:"イスラエル計画局／詳細計画・許認可部長", roleJa:"" }
