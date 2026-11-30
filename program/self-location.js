@@ -6,10 +6,18 @@
 
 import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=8";
 
-const GEO_OPTIONS = Object.freeze({
+// A phone can use GPS. A laptop often cannot, and a precise request then
+// fails even though a Wi-Fi position is available. Try precise first, then
+// the coarser one, so a pin can still be drawn.
+const GEO_PRECISE = Object.freeze({
   enableHighAccuracy: true,
-  timeout: 15000,
+  timeout: 12000,
   maximumAge: 5000,
+});
+const GEO_COARSE = Object.freeze({
+  enableHighAccuracy: false,
+  timeout: 20000,
+  maximumAge: 120000,
 });
 
 const FRESH_MS = 60000;
@@ -419,13 +427,17 @@ export function createSelfLocation({
     return typeof value === "number" && Number.isFinite(value) && value >= 0;
   }
 
-  function stopWatch() {
-    session += 1;
-    tracking = false;
+  function clearWatch() {
     if (watchId != null && navigator.geolocation && typeof navigator.geolocation.clearWatch === "function") {
       navigator.geolocation.clearWatch(watchId);
     }
     watchId = null;
+  }
+
+  function stopWatch() {
+    session += 1;
+    tracking = false;
+    clearWatch();
   }
 
   function forgetFix() {
@@ -500,32 +512,50 @@ export function createSelfLocation({
     });
   }
 
-  function startWatch(fromGesture) {
-    if (watchId != null) {
-      if (lastFix) applyFix();
-      return;
-    }
-    showAction(null);
-    tracking = true;
-    ensureFreshTimer();
-    session += 1;
-    const token = session;
-    const gestured = Boolean(fromGesture);
-    if (lastFix) applyFix();
-    else setStatus("locating");
+  function openWatch(token, gestured, options, allowCoarse) {
     try {
       watchId = navigator.geolocation.watchPosition(
         (position) => {
           if (token === session) onFix(position);
         },
         (error) => {
-          if (token === session) onError(error, gestured);
+          if (token !== session) return;
+          const code = error && error.code;
+          if (allowCoarse && (code === 2 || code === 3)) {
+            clearWatch();
+            setStatus("locating");
+            openWatch(token, gestured, GEO_COARSE, false);
+            return;
+          }
+          onError(error, gestured);
         },
-        GEO_OPTIONS
+        options
       );
     } catch (e) {
-      if (token === session) onError({ code: 2 }, gestured);
+      if (token !== session) return;
+      if (allowCoarse) {
+        openWatch(token, gestured, GEO_COARSE, false);
+        return;
+      }
+      onError({ code: 2 }, gestured);
     }
+  }
+
+  function startWatch(fromGesture) {
+    if (watchId != null && !fromGesture) {
+      if (lastFix) applyFix();
+      return;
+    }
+    if (watchId != null) clearWatch();
+    showAction(null);
+    tracking = true;
+    ensureFreshTimer();
+    session += 1;
+    const token = session;
+    const gestured = Boolean(fromGesture);
+    if (lastFix && !fromGesture) applyFix();
+    else if (!lastFix) setStatus("locating");
+    openWatch(token, gestured, GEO_PRECISE, true);
   }
 
   function onVisibility() {
