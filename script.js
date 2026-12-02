@@ -1627,7 +1627,7 @@
   }
 
   function stationCenterX(btn) {
-    var mark = btn && btn.querySelector('.nav-mark');
+    var mark = btn && (btn.querySelector('.nav-ring') || btn.querySelector('.nav-mark'));
     var el = mark || btn;
     if (!el) return 0;
     var rect = el.getBoundingClientRect();
@@ -1839,6 +1839,8 @@
       var btnPage = b.getAttribute('data-page');
       var isCurrent = btnPage === page || (page === 'metro' && btnPage === 'about');
       b.classList.toggle('active', isCurrent);
+      if (isCurrent) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
       if (isCurrent) {
         try { b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }); } catch (e) {}
       }

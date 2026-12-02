@@ -108,7 +108,7 @@ html.is-embedded .topbar {
   --join-left: 0px;
   --join-width: 0px;
   --nav-line-h: 8px;
-  --nav-line-top: 13px;
+  --nav-line-top: 16px;
 }
 
 .program-page-title {
@@ -377,8 +377,8 @@ html.is-embedded .m-head-partners {
 }
 
 .nav {
-  --nav-mark-w: 28px;
-  --nav-mark-h: 34px;
+  --nav-mark-w: 40px;
+  --nav-mark-h: 40px;
   --nav-line-h: 8px;
   --nav-line-top: calc(var(--nav-mark-h) / 2 - var(--nav-line-h) / 2);
   position: relative;
@@ -420,14 +420,15 @@ html:not(.embed-branch-useful) .nav-useful {
 }
 
 .nav .nav-mark {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   flex: 0 0 auto;
   width: var(--nav-mark-w);
   height: var(--nav-mark-h);
-  aspect-ratio: 28 / 34;
+  aspect-ratio: 1;
   border: 1.5px solid #3a3a3a;
-  border-radius: 6px;
+  border-radius: 50%;
   overflow: hidden;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0,0,0,0.18);
@@ -440,10 +441,11 @@ html:not(.embed-branch-useful) .nav-useful {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 16px;
+  flex: 0 0 50%;
+  height: 50%;
   background: var(--station, #009BBF);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0;
 }
@@ -452,7 +454,8 @@ html:not(.embed-branch-useful) .nav-useful {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1;
+  flex: 0 0 50%;
+  height: 50%;
   color: #1a1a1a;
   font-size: 11px;
   font-weight: 800;

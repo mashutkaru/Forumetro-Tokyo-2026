@@ -73,15 +73,15 @@
       --nav-top: 0px;
       --nav-side: 0px;
       --nav-logo-gap: clamp(12px, 2.4vw, 28px);
-      --nav-mark-w: 28px;
-      --nav-mark-h: 34px;
-      --nav-line-h: 8px;
-      --nav-line-top: calc(var(--nav-mark-h) / 2 - var(--nav-line-h) / 2);
+      --nav-band: rgb(6, 55, 85);
+      --nav-ring: 40px;
+      --nav-mark-h: var(--nav-ring);
+      --nav-line-h: 6px;
+      --nav-line-top: calc((var(--nav-ring) - var(--nav-line-h)) / 2);
       display: flex;
       align-items: center;
-      padding: 12px clamp(16px, 3vw, 40px) 14px;
-      background: #063755;
-      background: var(--nav-bg, #063755);
+      padding: 16px clamp(16px, 3vw, 40px);
+      background: var(--nav-band);
       color: var(--nav-text);
       position: fixed;
       top: 0;
@@ -105,38 +105,38 @@
     nav .logo .logo-mobile, nav .logo-right .logo-mobile { display: none; }
     nav .nav-buttons {
       position: relative;
-      display: flex;
-      flex: 0 1 auto;
-      justify-content: space-between;
-      align-items: flex-start;
-      width: min(100%, calc(66vw - 8rem));
-      width: min(100%, calc(66cqi - 5rem - var(--nav-logo-gap)));
-      max-width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      flex: 1 1 auto;
+      align-items: start;
+      width: auto;
+      max-width: none;
       gap: 0;
       min-width: 0;
-      padding: 0 4px;
+      padding: 0;
     }
     nav .nav-buttons::before {
       content: '';
       position: absolute;
-      left: 10px;
-      right: 10px;
+      left: 10%;
+      right: 10%;
       top: var(--nav-line-top);
       height: var(--nav-line-h);
-      border-radius: 4px;
-      background: linear-gradient(90deg, var(--line-home), var(--line-about), var(--line-participants), var(--line-program), var(--line-useful));
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 1px 8px rgba(0,0,0,0.35);
+      border-radius: 3px;
+      background: linear-gradient(90deg, #B8975F 0%, #F62E36 25%, #00BB85 50%, #009BBF 75%, #8F76D6 100%);
       pointer-events: none;
+      z-index: 0;
     }
     .nav-mark {
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       flex: 0 0 auto;
-      width: 28px;
-      height: 34px;
-      aspect-ratio: 28 / 34;
+      width: 40px;
+      height: 40px;
+      aspect-ratio: 1;
       border: 1.5px solid #3a3a3a;
-      border-radius: 6px;
+      border-radius: 50%;
       overflow: hidden;
       background: #fff;
       box-shadow: 0 1px 2px rgba(0,0,0,0.18);
@@ -144,21 +144,32 @@
       position: relative;
       z-index: 2;
     }
-    nav .nav-mark {
-      width: var(--nav-mark-w);
-      height: var(--nav-mark-h);
-      aspect-ratio: 28 / 34;
-      border-color: #fff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.55);
+    nav button.nav-btn .nav-ring {
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: var(--nav-ring);
+      height: var(--nav-ring);
+      border: 6px solid var(--station, #fff);
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
     }
     .nav-mark-line {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 16px;
+      flex: 0 0 50%;
+      height: 50%;
       background: var(--station, var(--navy));
       color: #fff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0;
     }
@@ -166,7 +177,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex: 1;
+      flex: 0 0 50%;
+      height: 50%;
       color: #1a1a1a;
       font-size: 11px;
       font-weight: 800;
@@ -376,61 +388,67 @@
       z-index: 1;
       isolation: isolate;
       display: flex;
-      flex: 0 1 auto;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
       background: transparent;
       color: var(--nav-text);
       border: none;
       border-radius: 0;
-      padding: 0 6px;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.02em;
+      padding: 0;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0;
       cursor: pointer;
       font-family: inherit;
       -webkit-tap-highlight-color: transparent;
     }
-    nav button.nav-btn[data-page="home"] { --station: var(--line-home); }
-    nav button.nav-btn[data-page="about"] { --station: var(--line-about); }
-    nav button.nav-btn[data-page="participants"] { --station: var(--line-participants); }
-    nav button.nav-btn[data-page="program"] { --station: var(--line-program); }
-    nav button.nav-btn[data-page="useful"] { --station: var(--line-useful); }
+    nav button.nav-btn[data-page="home"] { --station: #B8975F; }
+    nav button.nav-btn[data-page="about"] { --station: #F62E36; }
+    nav button.nav-btn[data-page="participants"] { --station: #00BB85; }
+    nav button.nav-btn[data-page="program"] { --station: #009BBF; }
+    nav button.nav-btn[data-page="useful"] { --station: #8F76D6; }
     nav button.nav-btn .nav-caption,
     nav button.nav-btn .nav-label-full,
     nav button.nav-btn .nav-label-short {
       position: relative;
       z-index: 3;
-      background: var(--nav-bg);
+      background: var(--nav-band);
       color: var(--nav-text);
-      padding: 8px 5px 0;
+      padding: 0 2px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.2;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       max-width: 100%;
     }
     nav button.nav-btn .nav-label-short { display: none; }
-    @container metro-nav (max-width: 880px) {
-      .nav-label-full { display: none; }
-      .nav-label-short { display: inline; }
-      .nav-buttons { gap: 10px; }
+    nav button.nav-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+    @container metro-nav (max-width: 1200px) {
+      nav button.nav-btn .nav-label-full { display: none; }
+      nav button.nav-btn .nav-label-short { display: inline; }
     }
     @media (hover: hover) and (pointer: fine) {
-      nav button.nav-btn:hover:not(.active) {
-        background: transparent;
-        color: #fff;
-        font-weight: 800;
+      nav button.nav-btn:hover .nav-ring {
+        transform: scale(1.06);
       }
     }
     nav button.nav-btn.active {
       background: transparent;
-      color: #fff;
-      font-weight: 800;
+      color: var(--station);
     }
-    nav button.nav-btn.active .nav-mark {
-      box-shadow: 0 0 0 3px var(--nav-bg), 0 0 0 5px #fff, 0 0 0 7px var(--station, var(--navy));
+    nav button.nav-btn.active .nav-caption,
+    nav button.nav-btn.active .nav-label-full,
+    nav button.nav-btn.active .nav-label-short {
+      color: var(--station);
+    }
+    nav button.nav-btn.active .nav-ring {
+      box-shadow: 0 0 0 2px var(--nav-band), 0 0 0 4px var(--station);
     }
     #home-page, #about-page, #metro-page, #participants-page, #team-page, #program-page, #useful-page { display: none; }
     #home-page.active, #about-page.active, #metro-page.active, #participants-page.active, #team-page.active, #program-page.active, #useful-page.active { display: block; }
@@ -524,17 +542,17 @@
       margin-top: calc(var(--nav-line-h, 8px) / -2);
     }
     body.program-page nav button.nav-btn[data-page="program"].active::after {
-      background: var(--line-program);
+      background: var(--station);
     }
     body.about-page nav button.nav-btn[data-page="about"].active::after {
-      background: var(--line-about);
+      background: var(--station);
       bottom: -14px;
     }
     body.useful-page nav button.nav-btn[data-page="useful"].active::after {
-      background: var(--line-useful);
+      background: var(--station);
     }
     body.participants-page nav button.nav-btn[data-page="participants"].active::after {
-      background: var(--line-participants);
+      background: var(--station);
     }
 
     .home-wrap {
@@ -770,8 +788,8 @@
 
     @media (max-width: 900px) {
       nav.metro-nav {
-        --nav-mark-w: 22px;
-        --nav-mark-h: 26px;
+        --nav-ring: 32px;
+        --nav-mark-h: var(--nav-ring);
         --nav-line-h: 6px;
         --nav-logo-gap: 8px;
         padding: 8px 12px 10px !important;
@@ -875,7 +893,7 @@
       #useful-page .useful-section-bar::before {
         left: 10px;
         right: 10px;
-        top: 11px;
+        top: 17px;
         height: 6px;
       }
       #useful-page .useful-section-bar::before {
@@ -898,8 +916,8 @@
       }
       #program-page .program-section-bar .nav-mark,
       #useful-page .useful-section-bar .nav-mark {
-        width: 24px;
-        height: 28px;
+        width: 40px;
+        height: 40px;
       }
       #program-page .program-frame,
       #useful-page .program-frame {
@@ -922,22 +940,20 @@
         min-width: 0;
         width: 100% !important;
         max-width: 100% !important;
-        padding: 2px 0 0;
+        padding: 0;
         margin: 0;
         overflow: visible;
         box-sizing: border-box;
       }
       nav .nav-buttons::-webkit-scrollbar { display: none; }
       nav .nav-buttons::before {
-        left: 14px;
-        right: 14px;
+        left: 10%;
+        right: 10%;
       }
-      nav .nav-mark {
-        width: var(--nav-mark-w);
-        height: var(--nav-mark-h);
+      nav button.nav-btn .nav-ring {
+        border-width: 4px;
+        font-size: 13px;
       }
-      nav .nav-mark-line { height: 12px; font-size: 8px; }
-      nav .nav-mark-id { font-size: 8px; }
       nav button.nav-btn {
         flex: 1 1 0 !important;
         width: auto !important;
@@ -949,7 +965,7 @@
         padding: 0 2px !important;
         font-size: 9px !important;
         line-height: 1.15 !important;
-        overflow: hidden;
+        overflow: visible;
         white-space: normal !important;
         display: flex !important;
         flex-direction: column !important;
@@ -965,12 +981,17 @@
       nav button.nav-btn .nav-caption,
       nav button.nav-btn .nav-label-full,
       nav button.nav-btn .nav-label-short {
-        padding: 8px 2px 0;
+        padding: 0 1px;
         font-size: 9px;
         max-width: 100%;
       }
       nav button.nav-btn .nav-label-full { display: none !important; }
       nav button.nav-btn .nav-label-short { display: inline !important; }
+      nav button.nav-btn.active .nav-caption,
+      nav button.nav-btn.active .nav-label-full,
+      nav button.nav-btn.active .nav-label-short {
+        color: var(--station) !important;
+      }
       nav .logo .logo-mobile {
         display: flex !important;
         height: auto !important;
@@ -1140,7 +1161,7 @@
       padding: 18px 48px 28px calc(var(--about-line-x) - 14px);
     }
     .about-stop:first-child { padding-top: 52px; }
-    .about-stop .nav-mark { flex: 0 0 28px; }
+    .about-stop .nav-mark { flex: 0 0 40px; }
     .about-stop-body { flex: 1; min-width: 0; max-width: 760px; }
     .about-stop-title {
       margin: 0 0 6px;
@@ -1764,7 +1785,7 @@
       position: absolute;
       left: 18px;
       right: 18px;
-      top: 15px;
+      top: 16px;
       height: 8px;
       border-radius: 4px;
       background: linear-gradient(90deg, #00BB85, #FF9500, #009BBF, #F62E36, #8F76D6, #00ADA9);
@@ -1858,9 +1879,12 @@
     }
     .stats-bar-wrap .nav-mark {
       flex: 0 0 auto;
-      width: 32px;
-      height: 38px;
-      aspect-ratio: 32 / 38;
+      width: 40px;
+      height: 40px;
+      aspect-ratio: 1;
+    }
+    .participants-header-wrap .stats-bar-wrap::before {
+      top: 20px;
     }
     .about-lang-btn {
       grid-column: 3;
@@ -3053,9 +3077,9 @@
         justify-content: space-between !important;
         gap: 2px !important;
       }
-      .stats-bar-wrap::before { left: 12px; right: 12px; top: 11px; height: 6px; }
+      .stats-bar-wrap::before { left: 12px; right: 12px; top: 17px; height: 6px; }
       body.participants-page .stats-bar-wrap .sector-btn:first-child::after { display: none; }
-      .stats-bar-wrap .nav-mark { width: 26px; height: 30px; }
+      .stats-bar-wrap .nav-mark { width: 40px; height: 40px; }
       .stats-bar-wrap .sector-btn { flex: 1 1 0; padding: 0 1px !important; min-height: 44px !important; min-width: 0 !important; font-size: 10px !important; line-height: 1.15; gap: 3px !important; white-space: normal !important; }
       body.participants-page #stats-bar .sector-btn {
         font-size: 7px !important;
@@ -3459,11 +3483,11 @@
       <span class="logo-placeholder logo-mobile" aria-label="Forumetro">FORUMETRO</span>
     </div>
     <div class="nav-buttons" aria-label="Site stations">
-      <button type="button" data-page="home" class="nav-btn"><span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">G</span><span class="nav-mark-id">01</span></span><span class="nav-caption">Home</span></button>
-      <button type="button" data-page="about" class="nav-btn"><span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">M</span><span class="nav-mark-id">02</span></span><span class="nav-caption">About</span></button>
-      <button type="button" data-page="participants" class="nav-btn"><span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">C</span><span class="nav-mark-id">03</span></span><span class="nav-caption">Participants</span></button>
-      <button type="button" data-page="program" class="nav-btn"><span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">T</span><span class="nav-mark-id">04</span></span><span class="nav-caption">Program</span></button>
-      <button type="button" data-page="useful" class="nav-btn"><span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">Z</span><span class="nav-mark-id">05</span></span><span class="nav-label-full">Useful Information</span><span class="nav-label-short">Useful</span></button>
+      <button type="button" data-page="home" class="nav-btn"><span class="nav-ring" aria-hidden="true">H</span><span class="nav-caption">Home</span></button>
+      <button type="button" data-page="about" class="nav-btn"><span class="nav-ring" aria-hidden="true">A</span><span class="nav-caption">About</span></button>
+      <button type="button" data-page="participants" class="nav-btn"><span class="nav-ring" aria-hidden="true">D</span><span class="nav-caption">Participants</span></button>
+      <button type="button" data-page="program" class="nav-btn"><span class="nav-ring" aria-hidden="true">P</span><span class="nav-caption">Program</span></button>
+      <button type="button" data-page="useful" class="nav-btn"><span class="nav-ring" aria-hidden="true">U</span><span class="nav-label-full">Useful Information</span><span class="nav-label-short">Useful</span></button>
     </div>
     <div class="logo-right" aria-label="Partner logos">
       <img class="nav-logo-jiat" src="images/logos/JIAT_logo.png?v=2" alt="Japan-Israel AgeTech"/>
@@ -3527,7 +3551,7 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Program"
-        data-src="program/index.html?embed=1&amp;page=day&amp;v=220"
+        data-src="program/index.html?embed=1&amp;page=day&amp;v=221"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
@@ -3569,14 +3593,14 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Useful Information"
-        data-src="program/index.html?embed=1&amp;page=prep&amp;branch=useful&amp;v=118"
+        data-src="program/index.html?embed=1&amp;page=prep&amp;branch=useful&amp;v=119"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
     </div>
   </main>
 
-  <script src="script.js?v=297"></script>
+  <script src="script.js?v=300"></script>
   <script src="live-hosts.js?v=2"></script>
   <script src="live.js?v=7"></script>
 </body>
