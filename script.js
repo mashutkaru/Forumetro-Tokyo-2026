@@ -818,7 +818,7 @@
             '<img src="images/group-photo.jpg?v=2" alt="FORUMETRO delegation group photo"/>' +
           '</section>' +
           '<section class="about-cta">' +
-            '<button id="cta-participants" class="home-cta">Meet the Participants</button>' +
+            '<button id="cta-participants" class="home-cta">Meet the Delegates</button>' +
           '</section>' +
         '</section>' +
       '</div></div>';
@@ -1376,7 +1376,7 @@
           '<div class="participants-header-inner">' +
             '<div class="title-tools">' +
               pageRefreshButtonHtml() +
-              '<div class="participants-header-copy"><h1>Participants</h1></div>' +
+              '<div class="participants-header-copy"><h1>Delegates</h1></div>' +
               pageRefreshBalanceHtml() +
             '</div>' +
             '<div class="search-row" dir="ltr">' +
@@ -1392,7 +1392,7 @@
           steeringSectionHtml +
           programTeamSectionHtml +
           '<section class="all-participants-section" id="participants-all">' +
-          '<h2 class="all-participants-title" style="margin:0 0 16px;font-size:22px;font-weight:800;color:'+P.dark+'">All Participants</h2>' +
+          '<h2 class="all-participants-title" style="margin:0 0 16px;font-size:22px;font-weight:800;color:'+P.dark+'">All Delegates</h2>' +
           '<div class="cards-grid" style="margin-top:4px;padding:4px 0" id="cards-container">' +
             filtered.map(renderParticipantCard).join('') +
           '</div></section>' +
