@@ -868,6 +868,7 @@
       if (on) btn.setAttribute('aria-current', 'true');
       else btn.removeAttribute('aria-current');
     });
+    if (window.matchMedia('(max-width: 900px)').matches) syncMobileBranchLine();
   }
 
   function syncAboutStopFromScroll() {
@@ -1634,7 +1635,51 @@
     return rect.left + rect.width / 2;
   }
 
+  function syncMobileBranchLine() {
+    if (!window.matchMedia('(max-width: 900px)').matches) return false;
+    var join = document.querySelector('.metro-branch-connect');
+    if (join) join.hidden = true;
+    var page = state.page;
+    var root = page === 'metro' ? 'metro-page' : page + '-page';
+    var header = null;
+    var bar = null;
+    if (page === 'participants') {
+      header = document.querySelector('#participants-page .participants-header-wrap');
+      bar = document.querySelector('#participants-page #stats-bar');
+    } else if (page === 'about' || page === 'metro') {
+      header = document.querySelector('#' + root + ' .participants-header-wrap');
+      bar = document.querySelector('#' + root + ' #about-stops-bar');
+    } else if (page === 'program') {
+      header = document.querySelector('#program-page .program-embed-title');
+      bar = document.querySelector('#program-page .program-section-bar');
+    } else if (page === 'useful') {
+      header = document.querySelector('#useful-page .program-embed-title');
+      bar = document.querySelector('#useful-page .useful-section-bar');
+    }
+    if (!header || !bar) return true;
+    bar.style.transform = '';
+    bar.style.marginLeft = '';
+    var navBtn = document.querySelector('nav .nav-btn.active');
+    var stationBtn = bar.querySelector('.sector-btn.active') || bar.querySelector('.sector-btn');
+    var mark = stationBtn && stationBtn.querySelector('.nav-mark');
+    if (!navBtn || !stationBtn || !mark) return true;
+    var headerRect = header.getBoundingClientRect();
+    var barRect = bar.getBoundingClientRect();
+    var markRect = mark.getBoundingClientRect();
+    var dropX = stationCenterX(navBtn);
+    var endX = markRect.left + markRect.width / 2;
+    var color = window.getComputedStyle(navBtn).getPropertyValue('--station').trim() || '#009BBF';
+    header.style.setProperty('--join-color', color);
+    header.style.setProperty('--part-line-x', (dropX - headerRect.left) + 'px');
+    header.style.setProperty('--part-line-y', (markRect.top + markRect.height / 2 - headerRect.top) + 'px');
+    bar.style.setProperty('--join-color', color);
+    bar.style.setProperty('--run-left', Math.min(dropX, endX) - barRect.left + 'px');
+    bar.style.setProperty('--run-width', Math.abs(endX - dropX) + 'px');
+    return true;
+  }
+
   function syncParticipantsLineAnchor() {
+    if (syncMobileBranchLine()) return;
     if (state.page !== 'participants') return;
     var header = document.querySelector('#participants-page .participants-header-wrap');
     var stats = document.querySelector('#participants-page #stats-bar');
@@ -1700,6 +1745,7 @@
   }
 
   function syncAboutLineAnchor() {
+    if (syncMobileBranchLine()) return;
     if (state.page !== 'about' && state.page !== 'metro') return;
     var rootId = state.page === 'metro' ? 'metro-page' : 'about-page';
     var join = document.querySelector('.metro-branch-connect');
@@ -1766,12 +1812,8 @@
   }
 
   function syncProgramLineAnchor() {
+    if (syncMobileBranchLine()) return;
     if (state.page !== 'program' && state.page !== 'useful') return;
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      var join = document.querySelector('.metro-branch-connect');
-      if (join) join.hidden = true;
-      return;
-    }
     var isUseful = state.page === 'useful';
     var btn = document.querySelector('nav .nav-btn[data-page="' + (isUseful ? 'useful' : 'program') + '"]');
     var frame = document.querySelector((isUseful ? '#useful-page' : '#program-page') + ' .program-frame');
@@ -2003,6 +2045,7 @@
     document.querySelectorAll('.program-section-bar [data-section]').forEach(function (item) {
       item.classList.toggle('active', item === btn);
     });
+    syncMobileBranchLine();
     var frame = document.querySelector('#program-page .program-frame');
     if (frame && frame.contentWindow) {
       frame.contentWindow.postMessage({ type: 'forumetro:go-section', section: btn.getAttribute('data-section') }, '*');
@@ -2029,6 +2072,7 @@
     document.querySelectorAll('.useful-section-bar [data-page]').forEach(function (item) {
       item.classList.toggle('active', item === btn);
     });
+    syncMobileBranchLine();
     var frame = document.querySelector('#useful-page .program-frame');
     if (frame && frame.contentWindow) {
       frame.contentWindow.postMessage({ type: 'forumetro:go-page', page: btn.getAttribute('data-page') }, '*');
@@ -2052,12 +2096,17 @@
       var usefulFrame = document.querySelector('#useful-page .program-frame');
       if (usefulFrame && event.source === usefulFrame.contentWindow) applyUsefulLangChrome(event.data.lang);
       else applyProgramLangChrome(event.data.lang);
+      syncProgramLineAnchor();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(syncProgramLineAnchor);
+      });
       return;
     }
     if (event.data.type === 'forumetro:section') {
       document.querySelectorAll('.program-section-bar [data-section]').forEach(function (item) {
         item.classList.toggle('active', item.getAttribute('data-section') === event.data.section);
       });
+      syncMobileBranchLine();
       return;
     }
     if (event.data.type === 'forumetro:keep-top') {

@@ -838,17 +838,17 @@
         padding: 2px;
         flex: 0 0 auto;
       }
-      body.program-page nav button.nav-btn[data-page="program"].active::after,
-      body.about-page nav button.nav-btn[data-page="about"].active::after,
-      body.useful-page nav button.nav-btn[data-page="useful"].active::after,
-      body.participants-page nav button.nav-btn[data-page="participants"].active::after,
-      body.participants-page .participants-header-wrap::before,
       body.participants-page .participants-header-wrap::after,
-      body.about-page .participants-header-wrap::before,
       body.about-page .participants-header-wrap::after,
       .about-metro::after,
       .metro-branch-connect {
         display: none;
+      }
+      body.program-page nav button.nav-btn[data-page="program"].active::after,
+      body.about-page nav button.nav-btn[data-page="about"].active::after,
+      body.useful-page nav button.nav-btn[data-page="useful"].active::after,
+      body.participants-page nav button.nav-btn[data-page="participants"].active::after {
+        bottom: -10px;
       }
       #program-page.active,
       #useful-page.active {
@@ -1799,6 +1799,16 @@
     }
     .useful-section-bar::before {
       background: linear-gradient(90deg, #8F76D6, #00BB85, #F62E36, #009BBF);
+    }
+    body.program-lang-he #program-page .program-section-bar,
+    body.useful-lang-he #useful-page .useful-section-bar {
+      flex-direction: row-reverse;
+    }
+    body.program-lang-he #program-page .program-section-bar::before {
+      background: linear-gradient(90deg, #3B6FE0, #C9A227, #FF9500, #F62E36, #00BB85, #009BBF);
+    }
+    body.useful-lang-he #useful-page .useful-section-bar::before {
+      background: linear-gradient(90deg, #009BBF, #F62E36, #00BB85, #8F76D6);
     }
     .stats-bar-wrap .sector-btn {
       position: relative;
@@ -3078,6 +3088,41 @@
         gap: 2px !important;
       }
       .stats-bar-wrap::before { left: 12px; right: 12px; top: 17px; height: 6px; }
+      body.participants-page .participants-header-wrap::before,
+      body.about-page .participants-header-wrap::before,
+      body.program-page .program-embed-title::before,
+      body.useful-page .program-embed-title::before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0;
+        left: var(--part-line-x, -40px);
+        width: 6px;
+        height: calc(var(--part-line-y, 0px) + 3px);
+        margin-left: -3px;
+        border-radius: 0;
+        background: var(--join-color, transparent);
+        pointer-events: none;
+        z-index: 0;
+      }
+      body.participants-page .stats-bar-wrap::after,
+      body.about-page .stats-bar-wrap::after,
+      body.metro-page .stats-bar-wrap::after,
+      body.program-page .stats-bar-wrap::after,
+      body.useful-page .stats-bar-wrap::after {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 20px;
+        left: var(--run-left, 0px);
+        width: var(--run-width, 0px);
+        height: 6px;
+        margin-top: -3px;
+        border-radius: 0;
+        background: var(--join-color, transparent);
+        pointer-events: none;
+        z-index: 0;
+      }
       body.participants-page .stats-bar-wrap .sector-btn:first-child::after { display: none; }
       .stats-bar-wrap .nav-mark { width: 40px; height: 40px; }
       .stats-bar-wrap .sector-btn { flex: 1 1 0; padding: 0 1px !important; min-height: 44px !important; min-width: 0 !important; font-size: 10px !important; line-height: 1.15; gap: 3px !important; white-space: normal !important; }
@@ -3551,7 +3596,7 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Program"
-        data-src="program/index.html?embed=1&amp;page=day&amp;v=221"
+        data-src="program/index.html?embed=1&amp;page=day&amp;v=225"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
@@ -3593,14 +3638,14 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Useful Information"
-        data-src="program/index.html?embed=1&amp;page=prep&amp;branch=useful&amp;v=119"
+        data-src="program/index.html?embed=1&amp;page=prep&amp;branch=useful&amp;v=123"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
     </div>
   </main>
 
-  <script src="script.js?v=301"></script>
+  <script src="script.js?v=304"></script>
   <script src="live-hosts.js?v=2"></script>
   <script src="live.js?v=7"></script>
 </body>

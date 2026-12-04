@@ -208,13 +208,19 @@ export function createSelfLocation({
     delete statusEl.dataset.state;
   }
 
+  function distanceTextEl() {
+    if (!distanceEl) return null;
+    return distanceEl.querySelector(".city-viewer-distance-text") || distanceEl;
+  }
+
   function hideDistance() {
-    if (!distanceEl) return;
+    const text = distanceTextEl();
+    if (!distanceEl || !text) return;
     distanceEl.hidden = true;
-    distanceEl.textContent = "";
-    delete distanceEl.dataset.en;
-    delete distanceEl.dataset.ja;
-    delete distanceEl.dataset.he;
+    text.textContent = "";
+    delete text.dataset.en;
+    delete text.dataset.ja;
+    delete text.dataset.he;
   }
 
   function showAction(mode) {
@@ -231,26 +237,28 @@ export function createSelfLocation({
   }
 
   function setDistance(meters, approximate) {
-    if (!distanceEl) return;
+    const text = distanceTextEl();
+    if (!distanceEl || !text) return;
     const pack = approximate ? STATUS_COPY.outsideAbout : STATUS_COPY.outside;
     const vars = {
       d: formatDistance(meters, pageLang(), !approximate),
     };
     const next = fill(pack[pageLang()] || pack.en, vars);
-    if (!distanceEl.hidden && distanceEl.textContent === next) return;
-    distanceEl.dataset.en = fill(pack.en, { d: formatDistance(meters, "en", !approximate) });
-    distanceEl.dataset.ja = fill(pack.ja, { d: formatDistance(meters, "ja", !approximate) });
-    distanceEl.dataset.he = fill(pack.he, { d: formatDistance(meters, "he", !approximate) });
-    distanceEl.textContent = distanceEl.dataset[pageLang()] || distanceEl.dataset.en;
+    if (!distanceEl.hidden && text.textContent === next) return;
+    text.dataset.en = fill(pack.en, { d: formatDistance(meters, "en", !approximate) });
+    text.dataset.ja = fill(pack.ja, { d: formatDistance(meters, "ja", !approximate) });
+    text.dataset.he = fill(pack.he, { d: formatDistance(meters, "he", !approximate) });
+    text.textContent = text.dataset[pageLang()] || text.dataset.en;
     distanceEl.hidden = false;
   }
 
   function setOutsideUnknown() {
-    if (!distanceEl) return;
+    const text = distanceTextEl();
+    if (!distanceEl || !text) return;
     const pack = STATUS_COPY.outsideUnknown;
     const next = pack[pageLang()] || pack.en;
-    if (!distanceEl.hidden && distanceEl.textContent === next) return;
-    paint(distanceEl, pack);
+    if (!distanceEl.hidden && text.textContent === next) return;
+    paint(text, pack);
     distanceEl.hidden = false;
   }
 
@@ -571,15 +579,6 @@ export function createSelfLocation({
     beginWatch(false);
   }
 
-  function placePerimeter(nearest, metersPerUnit) {
-    const world = nearest && wgs84ToWorld(currentEntry, nearest.lat, nearest.lon);
-    if (!world || !place(world, 0, metersPerUnit, "edge")) {
-      dropMarker();
-      return false;
-    }
-    return true;
-  }
-
   function applyFix() {
     if (!meshReady || !viewerActive || document.hidden || !lastFix) return;
     if (!modelIsReady()) {
@@ -601,10 +600,7 @@ export function createSelfLocation({
     hideDistance();
     showAction(null);
     if (kind === "outside" || (kind === "unknown" && !rawInside)) {
-      if (!placePerimeter(nearest, metersPerUnit)) {
-        setStatus("locating");
-        return;
-      }
+      dropMarker();
       hideStatus();
       if (kind === "unknown" || !nearest || !Number.isFinite(nearest.distanceM)) setOutsideUnknown();
       else {

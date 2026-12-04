@@ -1406,13 +1406,7 @@ function setProgramLang(lang) {
   restoreDayViewScroll(place);
   requestAnimationFrame(() => restoreDayViewScroll(place));
   notifyParentLanguage();
-  if (lastLineAnchor) {
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        applyLineAnchor(lastLineAnchor);
-      });
-    });
-  }
+  if (lastLineAnchor) applyLineAnchor(lastLineAnchor);
 }
 
 const prep = [
@@ -1441,7 +1435,7 @@ const prepHe = [
     "שמירת קוד QR לשימוש בכניסה בשדה התעופה.",
   ]],
   ["כסף ותשלומים", [
-    "מומלץ להביא מזומן בסכום של 10,000–20,000 ין יפני.",
+    "מומלץ להביא מזומן בסכום של 10,000–20,000 ין יפני ליום.",
     "ניתן לבצע המרת מטבע בשדה התעופה: אין הרבה עמדות המרה זמינות בהמשך.",
     "כספומטים זמינים בחנויות נוחות ובתחנות רכבת, אך העמלה גבוהה.",
     "כרטיסי אשראי / דביט מתקבלים בחנויות גדולות: חשוב לזכור את הקוד הסודי ולהביא גם כרטיס פיזי.",
@@ -1459,7 +1453,7 @@ const prepHe = [
     "img:./plug-type-a.jpg|שקע חשמל מסוג A",
   ]],
   ["להזמין מראש", [
-    "השכרת Wi-Fi נייד או כרטיס SIM: ניתן לאסוף בשדה התעופה.",
+    "Esim, השכרת Wifi או Sim נייד: אפשר לאסוף בשדה התעופה.",
     "חברה מומלצת: https://japan-wireless.com",
     "Wi-Fi חינם זמין במלונות, אך מוגבל מאוד במרחבים ציבוריים.",
     "כרטיסי ביקור.",
@@ -2107,9 +2101,9 @@ function stationSignsHtml(stations, shown, infoOpen) {
     .join("")}</div>`;
 }
 
-function stationInfoButtonHtml() {
+function stationInfoButtonHtml(open) {
   const label = programLang === "ja" ? "駅情報" : programLang === "he" ? "מידע על התחנה" : "Info";
-  return `<button type="button" class="station-info-toggle" data-station-info aria-expanded="false" aria-label="${escapeModelText(label)}">
+  return `<button type="button" class="station-info-toggle${open ? " is-open" : ""}" data-station-info aria-expanded="${open ? "true" : "false"}" aria-label="${escapeModelText(label)}">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
         <path d="M12 11v5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
@@ -2136,36 +2130,43 @@ function renderDayStations(containerId, day) {
   const shown = stations.find((station) => station.map) || stations[0];
   const mobile = containerId === "mStations";
   const single = stations.length === 1;
-  const signs = stationSignsHtml(stations, shown, !mobile);
+  const signs = stationSignsHtml(stations, shown, !mobile || single);
   const stage = `<div class="station-stage">${shown.map ? stationMapHtml(shown) : ""}</div>`;
-  const panel = mobile
+  const panel = mobile && !single
     ? `<div class="station-panel" hidden></div>`
     : `<div class="station-panel">${stationDetailHtml(shown)}</div>`;
-  const infoButton = mobile && !single ? stationInfoButtonHtml() : "";
+  const infoButton = mobile ? stationInfoButtonHtml(single) : "";
   container.hidden = false;
   container.innerHTML = `${signs}${stage}${infoButton}${panel}`;
   bindLineMapZoom(container);
 }
 
-function toggleStationInfo(button) {
-  const block = button.closest(".day-stations");
-  if (!block) return;
+function setStationInfoOpen(block, open) {
+  const button = block.querySelector("[data-station-info]");
   const panel = block.querySelector(".station-panel");
-  const open = button.getAttribute("aria-expanded") === "true";
-  if (open) {
-    button.setAttribute("aria-expanded", "false");
-    button.classList.remove("is-open");
+  const active = block.querySelector(".station-sign-btn.is-active");
+  const onlyStation = block.querySelectorAll(".station-sign-btn").length === 1;
+  if (button) {
+    button.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (onlyStation && active) active.setAttribute("aria-expanded", open ? "true" : "false");
+  if (!panel) return;
+  if (!open) {
     panel.hidden = true;
     panel.innerHTML = "";
     return;
   }
-  const active = block.querySelector(".station-sign-btn.is-active");
   const station = stationsForCurrentDay().find((item) => item.sign === active?.dataset.station);
   if (!station) return;
-  button.setAttribute("aria-expanded", "true");
-  button.classList.add("is-open");
   panel.innerHTML = stationDetailHtml(station);
   panel.hidden = false;
+}
+
+function toggleStationInfo(button) {
+  const block = button.closest(".day-stations");
+  if (!block) return;
+  setStationInfoOpen(block, button.getAttribute("aria-expanded") !== "true");
 }
 
 function toggleDayStation(button) {
@@ -2178,17 +2179,8 @@ function toggleDayStation(button) {
   const mobile = block.id === "mStations";
   const onlyStation = block.querySelectorAll(".station-sign-btn").length === 1;
   if (onlyStation) {
-    const open = button.getAttribute("aria-expanded") === "true";
     button.classList.add("is-active");
-    if (open) {
-      button.setAttribute("aria-expanded", "false");
-      panel.hidden = true;
-      panel.innerHTML = "";
-      return;
-    }
-    button.setAttribute("aria-expanded", "true");
-    panel.innerHTML = stationDetailHtml(station);
-    panel.hidden = false;
+    setStationInfoOpen(block, button.getAttribute("aria-expanded") !== "true");
     return;
   }
   block.querySelectorAll(".station-sign-btn").forEach((item) => {
@@ -3505,16 +3497,18 @@ function applyLineAnchor(data) {
   if (!nav || !topbar || !targetBtn || !data || typeof data.x !== "number") return;
   lastLineAnchor = data;
   applyBranchPlates(useful);
+  var hebrew = document.documentElement.classList.contains("lang-he");
   nav.classList.add("line-anchored");
   nav.classList.toggle("line-anchored-useful", useful);
-  nav.classList.remove("line-anchored-end", "line-anchored-reverse");
+  nav.classList.remove("line-anchored-end");
+  nav.classList.toggle("line-anchored-reverse", hebrew);
   topbar.classList.add("line-connected");
   topbar.style.setProperty("--drop-color", useful ? "#8F76D6" : "#009BBF");
   topbar.style.setProperty("--drop-x", data.x + "px");
   nav.style.flex = "0 0 auto";
   nav.style.width = "max-content";
   nav.style.maxWidth = "none";
-  nav.style.flexDirection = "row";
+  nav.style.flexDirection = hebrew ? "row-reverse" : "row";
   nav.style.marginLeft = "0px";
   nav.style.transform = "none";
   nav.style.gap = "";
@@ -3530,13 +3524,22 @@ function applyLineAnchor(data) {
   var target = data.x;
   var vw = document.documentElement.clientWidth;
   var spaceRight = vw - target - 12;
-  if (navRight() - markCenter() > spaceRight) {
+  if (hebrew) {
+    var navLeft = nav.getBoundingClientRect().left - origin;
+    var spaceLeft = Math.max(48, target - 72);
+    if (markCenter() - navLeft > spaceLeft) {
+      var heGaps = Math.max(1, nav.querySelectorAll("button").length - 1);
+      var heGap = parseFloat(window.getComputedStyle(nav).gap) || 32;
+      nav.style.gap = Math.max(8, heGap - (markCenter() - navLeft - spaceLeft) / heGaps) + "px";
+      void nav.offsetWidth;
+    }
+  } else if (navRight() - markCenter() > spaceRight) {
     var gaps = Math.max(1, nav.querySelectorAll("button").length - 1);
     var gapNow = parseFloat(window.getComputedStyle(nav).gap) || 32;
     nav.style.gap = Math.max(10, gapNow - (navRight() - markCenter() - spaceRight) / gaps) + "px";
     void nav.offsetWidth;
   }
-  if (navRight() - markCenter() > spaceRight + 4) {
+  if (!hebrew && navRight() - markCenter() > spaceRight + 4) {
     nav.style.flexDirection = "row-reverse";
     nav.style.gap = "";
     nav.classList.add("line-anchored-reverse");

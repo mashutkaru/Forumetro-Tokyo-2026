@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
-import { createSelfLocation } from "./self-location.js?v=15";
+import { createSelfLocation } from "./self-location.js?v=16";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -81,7 +81,15 @@ function create(mount) {
         <p data-en="The 3D model could not be loaded. Check your connection and try again." data-ja="3Dモデルを読み込めませんでした。通信状況を確認して、もう一度お試しください。" data-he="לא ניתן לטעון את המודל. בדקו את החיבור ונסו שוב.">The 3D model could not be loaded. Check your connection and try again.</p>
         <button type="button" class="city-viewer-retry"><span data-en="Try again" data-ja="もう一度" data-he="נסו שוב">Try again</span></button>
       </div>
-      <p class="city-viewer-distance" aria-live="polite" hidden></p>
+      <p class="city-viewer-distance" aria-live="polite" hidden>
+        <span class="city-viewer-distance-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 32" focusable="false">
+            <path fill="#e84838" d="M12 1.5a9 9 0 0 0-9 9c0 6.2 9 20 9 20s9-13.8 9-20a9 9 0 0 0-9-9z"></path>
+            <circle cx="12" cy="10.5" r="3.2" fill="#fff"></circle>
+          </svg>
+        </span>
+        <span class="city-viewer-distance-text"></span>
+      </p>
       <p class="city-viewer-geo" role="status" aria-live="polite" hidden></p>
       <button type="button" class="city-viewer-allow" hidden>
         <span data-en="Allow location" data-ja="位置情報を許可" data-he="אפשר מיקום">Allow location</span>
