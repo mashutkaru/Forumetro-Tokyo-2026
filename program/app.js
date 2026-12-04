@@ -2410,6 +2410,10 @@ function setProgramNavActive(section) {
   document.querySelectorAll(".nav-program [data-section]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.section === section);
   });
+  const open = section === "model";
+  if (open === modelSectionOpen) return;
+  modelSectionOpen = open;
+  if (cityViewer && cityViewer.setLocationTab) cityViewer.setLocationTab(open);
 }
 
 function goToDaySection(section) {
@@ -2743,6 +2747,7 @@ function resetPanelNav() {
 
 let cityViewer = null;
 let cityViewerUrl = "";
+let modelSectionOpen = false;
 let cityModelDay = "";
 let cityModelIndex = 0;
 let liveMode = "off";
@@ -3068,6 +3073,7 @@ function syncCityModel(day) {
     mount.appendChild(cityViewer.element);
   }
   cityViewer.setActive(true);
+  if (cityViewer.setLocationTab) cityViewer.setLocationTab(modelSectionOpen);
   cityViewer.setOnSelect(null);
   const nextUrl = models[cityModelIndex].src;
   if (cityViewerUrl !== nextUrl) {

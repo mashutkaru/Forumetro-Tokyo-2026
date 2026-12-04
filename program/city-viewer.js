@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
-import { createSelfLocation } from "./self-location.js?v=17";
+import { createSelfLocation } from "./self-location.js?v=18";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -85,12 +85,14 @@ function create(mount) {
       <p class="city-viewer-distance" aria-live="polite" hidden>
         <span class="city-viewer-distance-text"></span>
       </p>
-      <span class="city-viewer-float-pin" hidden aria-hidden="true">
-        <svg viewBox="0 0 24 32" focusable="false">
-          <path fill="#e84838" d="M12 1.5a9 9 0 0 0-9 9c0 6.2 9 20 9 20s9-13.8 9-20a9 9 0 0 0-9-9z"></path>
-          <circle cx="12" cy="10.5" r="3.2" fill="#fff"></circle>
+      <span class="city-viewer-edge-arrow" hidden aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path fill="#e84838" d="M12 3l8 16H4z"></path>
         </svg>
       </span>
+      <button type="button" class="city-viewer-exit-full" hidden>
+        <span data-en="Exit Full Screen" data-ja="全画面を終了" data-he="יציאה ממסך מלא">Exit Full Screen</span>
+      </button>
       <p class="city-viewer-geo" role="status" aria-live="polite" hidden></p>
       <button type="button" class="city-viewer-allow" hidden>
         <span data-en="Allow location" data-ja="位置情報を許可" data-he="אפשר מיקום">Allow location</span>
@@ -194,7 +196,7 @@ function create(mount) {
     stage,
     statusEl: root.querySelector(".city-viewer-geo"),
     distanceEl: root.querySelector(".city-viewer-distance"),
-    floatPinEl: root.querySelector(".city-viewer-float-pin"),
+    arrowEl: root.querySelector(".city-viewer-edge-arrow"),
     allowBtn: root.querySelector(".city-viewer-allow"),
     requestRender: kick,
     getModelRoot: () => modelRoot,
@@ -421,9 +423,34 @@ function create(mount) {
     onSelect = typeof handler === "function" ? handler : null;
   }
 
-  function setFullscreenLabel(on) {
+  const exitFullBtn = root.querySelector(".city-viewer-exit-full");
+  let pseudoFullscreen = false;
+
+  function nativeFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isFullscreen() {
+    return pseudoFullscreen || nativeFullscreenElement() === root;
+  }
+
+  function resizeSoon() {
+    resize();
+    window.requestAnimationFrame(() => {
+      resize();
+      window.requestAnimationFrame(resize);
+    });
+    window.setTimeout(resize, 280);
+  }
+
+  function tellParentFullscreen(on) {
+    if (window.parent === window) return;
+    window.parent.postMessage({ type: "forumetro:model-fullscreen", on: Boolean(on) }, "*");
+  }
+
+  function paintFullscreen(on) {
     if (on) {
-      fullSpan.dataset.en = "Exit fullscreen";
+      fullSpan.dataset.en = "Exit Full Screen";
       fullSpan.dataset.ja = "全画面を終了";
       fullSpan.dataset.he = "יציאה ממסך מלא";
     } else {
@@ -432,6 +459,92 @@ function create(mount) {
       fullSpan.dataset.he = "מסך מלא";
     }
     fullSpan.textContent = textFor(fullSpan);
+    exitFullBtn.hidden = !on;
+    const exitLabel = exitFullBtn.querySelector("span");
+    if (exitLabel) exitLabel.textContent = textFor(exitLabel);
+  }
+
+  function enterPseudoFullscreen() {
+    if (pseudoFullscreen) return;
+    pseudoFullscreen = true;
+    root.classList.add("is-pseudo-fullscreen");
+    document.documentElement.classList.add("city-viewer-fs");
+    paintFullscreen(true);
+    tellParentFullscreen(true);
+    resizeSoon();
+    kick();
+  }
+
+  function leavePseudoFullscreen() {
+    if (!pseudoFullscreen) return;
+    pseudoFullscreen = false;
+    root.classList.remove("is-pseudo-fullscreen");
+    document.documentElement.classList.remove("city-viewer-fs");
+    if (nativeFullscreenElement() !== root) {
+      paintFullscreen(false);
+      tellParentFullscreen(false);
+    }
+    resizeSoon();
+    kick();
+  }
+
+  function requestNativeFullscreen() {
+    const ask = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (typeof ask !== "function") return Promise.reject(new Error("unsupported"));
+    try {
+      const result = ask.call(root);
+      if (result && typeof result.then === "function") return result;
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
+
+  function exitNativeFullscreen() {
+    const close = document.exitFullscreen || document.webkitExitFullscreen;
+    if (typeof close !== "function" || !nativeFullscreenElement()) return Promise.resolve();
+    try {
+      const result = close.call(document);
+      if (result && typeof result.then === "function") return result;
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
+
+  function enterFullscreen() {
+    if (isFullscreen()) return;
+    requestNativeFullscreen().then(() => {
+      window.setTimeout(() => {
+        if (nativeFullscreenElement() === root || pseudoFullscreen) return;
+        enterPseudoFullscreen();
+      }, 350);
+    }).catch(() => {
+      enterPseudoFullscreen();
+    });
+  }
+
+  function leaveFullscreen() {
+    if (nativeFullscreenElement() === root) exitNativeFullscreen().catch(() => {});
+    leavePseudoFullscreen();
+  }
+
+  function onFullscreenChange() {
+    const native = nativeFullscreenElement() === root;
+    if (native) {
+      if (pseudoFullscreen) {
+        pseudoFullscreen = false;
+        root.classList.remove("is-pseudo-fullscreen");
+        document.documentElement.classList.remove("city-viewer-fs");
+        tellParentFullscreen(false);
+      }
+      paintFullscreen(true);
+    } else if (!pseudoFullscreen) {
+      paintFullscreen(false);
+      tellParentFullscreen(false);
+    }
+    resizeSoon();
+    kick();
   }
 
   function readView() {
@@ -483,8 +596,19 @@ function create(mount) {
   root.querySelector('[data-action="in"]').addEventListener("click", () => zoomBy(0.8));
   root.querySelector('[data-action="out"]').addEventListener("click", () => zoomBy(1.25));
   root.querySelector('[data-action="full"]').addEventListener("click", () => {
-    if (document.fullscreenElement === root) document.exitFullscreen();
-    else root.requestFullscreen().catch(() => {});
+    if (isFullscreen()) leaveFullscreen();
+    else enterFullscreen();
+  });
+  exitFullBtn.addEventListener("click", leaveFullscreen);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && pseudoFullscreen) {
+      event.preventDefault();
+      leavePseudoFullscreen();
+    }
+  });
+  window.addEventListener("message", (event) => {
+    if (!event.data || event.data.type !== "forumetro:exit-fullscreen") return;
+    leaveFullscreen();
   });
   root.querySelector(".city-viewer-retry").addEventListener("click", () => {
     const retryUrl = root.dataset.src;
@@ -528,16 +652,17 @@ function create(mount) {
   }, { threshold: 0.05 });
   seen.observe(root);
   document.addEventListener("visibilitychange", kick);
-  document.addEventListener("fullscreenchange", () => {
-    setFullscreenLabel(document.fullscreenElement === root);
-    resize();
-  });
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   mobileQuery.addEventListener("change", resize);
 
   return {
     element: root,
     load: wrappedLoad,
     setActive,
+    setLocationTab(open) {
+      if (selfLocation && selfLocation.setTabOpen) selfLocation.setTabOpen(open);
+    },
     resize,
     refit() {
       needsFit = true;

@@ -477,6 +477,21 @@
       border: 0;
       background: var(--paper);
     }
+    body.model-fullscreen {
+      overflow: hidden;
+    }
+    body.model-fullscreen nav.metro-nav {
+      visibility: hidden;
+    }
+    #program-page .program-frame.is-model-fullscreen {
+      position: fixed !important;
+      z-index: 500;
+      inset: 0;
+      width: 100% !important;
+      height: 100dvh !important;
+      max-height: none !important;
+      min-height: 100dvh !important;
+    }
     .program-embed-title {
       display: none;
     }
@@ -3628,11 +3643,11 @@
               <span class="nav-caption" data-en="Schedule" data-ja="スケジュール" data-he="לוח זמנים">Schedule</span>
             </button>
             <button type="button" class="sector-btn" data-section="location" style="--station:#F62E36">
-              <span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">M</span><span class="nav-mark-id">06</span></span>
+              <span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">L</span><span class="nav-mark-id">06</span></span>
               <span class="nav-caption" data-en="Location" data-ja="場所" data-he="מיקום">Location</span>
             </button>
             <button type="button" class="sector-btn" data-section="model" style="--station:#FF9500">
-              <span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">V</span><span class="nav-mark-id">07</span></span>
+              <span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">M</span><span class="nav-mark-id">07</span></span>
               <span class="nav-caption" data-en="3D Models" data-ja="3Dモデル" data-he="מודל תלת־ממד">3D Models</span>
             </button>
             <button type="button" class="sector-btn" data-section="tips" style="--station:#C9A227">
@@ -3640,7 +3655,7 @@
               <span class="nav-caption" data-en="Line info" data-ja="路線情報" data-he="מידע על הקווים">Line info</span>
             </button>
             <button type="button" class="sector-btn" data-section="live" style="--station:#3B6FE0">
-              <span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">L</span><span class="nav-mark-id">09</span></span>
+              <span class="nav-mark" aria-hidden="true"><span class="nav-mark-line">V</span><span class="nav-mark-id">09</span></span>
               <span class="nav-caption" data-en="Live view" data-ja="ライブ表示" data-he="תצוגה חיה">Live view</span>
             </button>
           </div>
@@ -3649,7 +3664,7 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Program"
-        data-src="program/index.html?embed=1&amp;page=day&amp;v=227"
+        data-src="program/index.html?embed=1&amp;page=day&amp;v=228"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
@@ -3698,7 +3713,7 @@
     </div>
   </main>
 
-  <script src="script.js?v=306"></script>
+  <script src="script.js?v=307"></script>
   <script src="live-hosts.js?v=2"></script>
   <script src="live.js?v=7"></script>
 </body>

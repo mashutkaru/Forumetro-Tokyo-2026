@@ -1971,6 +1971,9 @@
       window.location.href = page === 'home' ? root : root + '?page=' + page;
       return;
     }
+    document.body.classList.remove('model-fullscreen');
+    var openFrame = document.querySelector('#program-page .program-frame');
+    if (openFrame) openFrame.classList.remove('is-model-fullscreen');
     var previousPage = state.page;
     var pageChanged = state.page !== page;
     state.page = page;
@@ -2179,6 +2182,13 @@
   });
 
   document.querySelector('nav .logo').onclick = function () { setPage('home'); };
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !document.body.classList.contains('model-fullscreen')) return;
+    var frame = document.querySelector('#program-page .program-frame');
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({ type: 'forumetro:exit-fullscreen' }, '*');
+    }
+  });
   window.addEventListener('message', function (event) {
     if (!event || !event.data) return;
     if (event.data.type === 'forumetro:line-join') {
@@ -2199,6 +2209,12 @@
       requestAnimationFrame(function () {
         requestAnimationFrame(syncProgramLineAnchor);
       });
+      return;
+    }
+    if (event.data.type === 'forumetro:model-fullscreen') {
+      document.body.classList.toggle('model-fullscreen', !!event.data.on);
+      var modelFrame = document.querySelector('#program-page .program-frame');
+      if (modelFrame) modelFrame.classList.toggle('is-model-fullscreen', !!event.data.on);
       return;
     }
     if (event.data.type === 'forumetro:section') {

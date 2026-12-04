@@ -102,6 +102,11 @@ const STATUS_COPY = {
     ja: "このブラウザでは現在地を使えません。",
     he: "הדפדפן הזה לא יכול לשתף את המיקום.",
   },
+  off: {
+    en: "Location off",
+    ja: "位置情報オフ",
+    he: "המיקום כבוי",
+  },
 };
 
 const ACTION_COPY = {
@@ -154,7 +159,7 @@ export function createSelfLocation({
   stage,
   statusEl,
   distanceEl,
-  floatPinEl,
+  arrowEl,
   allowBtn,
   requestRender,
   getModelRoot,
@@ -170,6 +175,9 @@ export function createSelfLocation({
   let currentNorth = null;
   let viewerActive = false;
   let meshReady = false;
+  let tabOpen = false;
+  let armOnReady = false;
+  let blocked = false;
   let tracking = false;
   let session = 0;
   let watchId = null;
@@ -180,7 +188,7 @@ export function createSelfLocation({
   let ring = null;
   let hereMap = null;
   let edgeRim = null;
-  let outsidePoint = null;
+  let outsideAim = null;
   let freshTimer = 0;
   const ndc = new THREE.Vector3();
 
@@ -215,9 +223,9 @@ export function createSelfLocation({
     return distanceEl.querySelector(".city-viewer-distance-text") || distanceEl;
   }
 
-  function hideOutsidePin() {
-    outsidePoint = null;
-    if (floatPinEl) floatPinEl.hidden = true;
+  function hideEdgeArrow() {
+    outsideAim = null;
+    if (arrowEl) arrowEl.hidden = true;
   }
 
   function hideDistance() {
@@ -229,19 +237,27 @@ export function createSelfLocation({
       delete text.dataset.ja;
       delete text.dataset.he;
     }
-    hideOutsidePin();
+    hideEdgeArrow();
   }
 
-  function showOutsidePin(nearest) {
-    outsidePoint = { fallback: true };
-    if (nearest && currentEntry) {
-      const world = wgs84ToWorld(currentEntry, nearest.lat, nearest.lon);
+  function showEdgeArrow() {
+    outsideAim = { fallback: true };
+    if (lastFix && currentEntry) {
+      const world = wgs84ToWorld(currentEntry, lastFix.lat, lastFix.lon);
       if (world && Number.isFinite(world.x) && Number.isFinite(world.z)) {
-        outsidePoint = { x: world.x, z: world.z, fallback: false };
+        outsideAim = { x: world.x, z: world.z, fallback: false };
       }
     }
-    if (floatPinEl) floatPinEl.hidden = false;
-    layoutFloatPin();
+    if (arrowEl) arrowEl.hidden = false;
+    layoutEdgeArrow();
+  }
+
+  function showLocationOff(action) {
+    stopWatch();
+    dropMarker();
+    hideDistance();
+    setStatus("off");
+    showAction(action || null);
   }
 
   function showAction(mode) {
@@ -497,8 +513,14 @@ export function createSelfLocation({
   }
 
   function beginWatch(fromGesture) {
-    if (!viewerActive || !meshReady || document.hidden) return;
+    if (!tabOpen || !viewerActive || document.hidden) return;
+    if (blocked) {
+      showLocationOff(null);
+      return;
+    }
+    if (!meshReady) return;
     if (!modelIsReady()) {
+      armOnReady = false;
       stopWatch();
       dropMarker();
       hideDistance();
@@ -506,18 +528,13 @@ export function createSelfLocation({
       showAction(null);
       return;
     }
-    if (!window.isSecureContext) {
-      stopWatch();
-      forgetFix();
-      setStatus("insecure");
+    if (!window.isSecureContext || !navigator.geolocation || typeof navigator.geolocation.watchPosition !== "function") {
+      showLocationOff(null);
       return;
     }
-    if (!navigator.geolocation || typeof navigator.geolocation.watchPosition !== "function") {
-      setStatus("unsupported");
-      showAction(null);
-      return;
-    }
-    if (fromGesture) {
+    const opening = Boolean(fromGesture) || armOnReady;
+    if (opening) {
+      armOnReady = false;
       startWatch(true);
       return;
     }
@@ -526,19 +543,38 @@ export function createSelfLocation({
       return;
     }
     navigator.permissions.query({ name: "geolocation" }).then((status) => {
-      if (!viewerActive || !meshReady || document.hidden) return;
+      if (!tabOpen || !viewerActive || !meshReady || document.hidden) return;
       if (status && status.state === "denied") {
-        stopWatch();
-        dropMarker();
-        hideDistance();
-        setStatus("denied");
-        showAction(null);
+        blocked = true;
+        showLocationOff(null);
         return;
       }
       startWatch(false);
     }).catch(() => {
+      if (!tabOpen) return;
       startWatch(false);
     });
+  }
+
+  function setTabOpen(open) {
+    const next = Boolean(open);
+    if (tabOpen === next) {
+      if (next) beginWatch(false);
+      return;
+    }
+    tabOpen = next;
+    if (!tabOpen) {
+      armOnReady = false;
+      stopWatch();
+      dropMarker();
+      hideDistance();
+      hideStatus();
+      showAction(null);
+      requestRender();
+      return;
+    }
+    armOnReady = true;
+    beginWatch(true);
   }
 
   function openWatch(token, gestured, options, allowCoarse) {
@@ -582,7 +618,7 @@ export function createSelfLocation({
     session += 1;
     const token = session;
     const gestured = Boolean(fromGesture);
-    if (lastFix && !fromGesture) applyFix();
+    if (lastFix && fixAge(lastFix) < FRESH_MS) applyFix();
     else if (!lastFix) setStatus("locating");
     openWatch(token, gestured, GEO_PRECISE, true);
   }
@@ -595,7 +631,7 @@ export function createSelfLocation({
       requestRender();
       return;
     }
-    if (!viewerActive || !meshReady) return;
+    if (!tabOpen || !viewerActive || !meshReady) return;
     if (lastFix && fixAge(lastFix) >= FRESH_MS) noteStale();
     beginWatch(false);
   }
@@ -629,7 +665,7 @@ export function createSelfLocation({
           || (knownAccuracy(lastFix.accuracy) && lastFix.accuracy > Math.max(50, nearest.distanceM * 0.2));
         setDistance(nearest.distanceM, uncertain);
       }
-      showOutsidePin(nearest);
+      showEdgeArrow();
       requestRender();
       return;
     }
@@ -701,25 +737,16 @@ export function createSelfLocation({
     const code = error && error.code;
     const fresh = lastFix && fixAge(lastFix) < FRESH_MS;
     if (code === 1) {
-      stopWatch();
       if (!fromGesture) {
-        dropMarker();
-        hideDistance();
-        setStatus("gesture");
-        showAction("allow");
+        showLocationOff("allow");
         return;
       }
-      dropMarker();
-      hideDistance();
-      setStatus("denied");
-      showAction(null);
+      blocked = true;
+      showLocationOff(null);
       return;
     }
     if (fresh) return;
-    dropMarker();
-    hideDistance();
-    setStatus(code === 3 ? "timeout" : "unavailable");
-    showAction("retry");
+    showLocationOff("retry");
   }
 
   function projectNdc(x, y, z) {
@@ -737,74 +764,52 @@ export function createSelfLocation({
     };
   }
 
-  // The distance text stays in the corner. The pin itself sits on the
-  // canvas, just past the model, on the side closest to the person.
-  function layoutFloatPin() {
-    if (!floatPinEl || !outsidePoint || !camera) return;
+  // Outside the model there is no pin. A small arrow sits on the canvas
+  // edge, on the person's side, and points back toward the model.
+  function layoutEdgeArrow() {
+    if (!arrowEl || !outsideAim || !camera) return;
     const root = getModelRoot();
     const box = root && boundsOf(root);
     const width = stage.clientWidth || 1;
     const height = stage.clientHeight || 1;
     if (!box || box.isEmpty()) {
-      floatPinEl.hidden = true;
+      arrowEl.hidden = true;
       return;
     }
-    const corners = [];
-    const xs = [box.min.x, box.max.x];
-    const ys = [box.min.y, box.max.y];
-    const zs = [box.min.z, box.max.z];
-    for (let ix = 0; ix < xs.length; ix++) {
-      for (let iy = 0; iy < ys.length; iy++) {
-        for (let iz = 0; iz < zs.length; iz++) {
-          const projected = projectNdc(xs[ix], ys[iy], zs[iz]);
-          if (!Number.isFinite(projected.x) || !Number.isFinite(projected.y) || projected.z > 1) continue;
-          corners.push(stagePoint(projected));
-        }
-      }
-    }
-    if (!corners.length) {
-      floatPinEl.hidden = true;
+    const midY = (box.min.y + box.max.y) / 2;
+    const center = projectNdc((box.min.x + box.max.x) / 2, midY, (box.min.z + box.max.z) / 2);
+    if (!Number.isFinite(center.x) || !Number.isFinite(center.y) || center.z > 1) {
+      arrowEl.hidden = true;
       return;
     }
-    let minX = corners[0].x;
-    let maxX = corners[0].x;
-    let minY = corners[0].y;
-    let maxY = corners[0].y;
-    for (let i = 1; i < corners.length; i++) {
-      minX = Math.min(minX, corners[i].x);
-      maxX = Math.max(maxX, corners[i].x);
-      minY = Math.min(minY, corners[i].y);
-      maxY = Math.max(maxY, corners[i].y);
-    }
-    const centerX = (minX + maxX) / 2;
-    const centerY = (minY + maxY) / 2;
+    const centerPt = stagePoint(center);
     let dirX = 0;
     let dirY = -1;
-    if (!outsidePoint.fallback) {
-      const y = (box.min.y + box.max.y) / 2;
-      const edge = projectNdc(outsidePoint.x, y, outsidePoint.z);
-      if (Number.isFinite(edge.x) && Number.isFinite(edge.y) && edge.z <= 1) {
-        const spot = stagePoint(edge);
-        dirX = spot.x - centerX;
-        dirY = spot.y - centerY;
+    if (!outsideAim.fallback) {
+      const user = projectNdc(outsideAim.x, midY, outsideAim.z);
+      if (Number.isFinite(user.x) && Number.isFinite(user.y) && user.z <= 1) {
+        const userPt = stagePoint(user);
+        dirX = userPt.x - centerPt.x;
+        dirY = userPt.y - centerPt.y;
       }
     }
     const length = Math.hypot(dirX, dirY) || 1;
     dirX /= length;
     dirY /= length;
-    const halfW = Math.max((maxX - minX) / 2, 1);
-    const halfH = Math.max((maxY - minY) / 2, 1);
+    const inset = 22;
+    const halfW = Math.max(width / 2 - inset, 1);
+    const halfH = Math.max(height / 2 - inset, 1);
     const toEdge = Math.min(
       Math.abs(dirX) > 0.001 ? halfW / Math.abs(dirX) : Infinity,
       Math.abs(dirY) > 0.001 ? halfH / Math.abs(dirY) : Infinity
     );
-    let x = centerX + dirX * (toEdge + 28);
-    let y = centerY + dirY * (toEdge + 28);
-    x = Math.min(width - 16, Math.max(16, x));
-    y = Math.min(height - 8, Math.max(40, y));
-    floatPinEl.hidden = false;
-    floatPinEl.style.left = x + "px";
-    floatPinEl.style.top = y + "px";
+    const x = width / 2 + dirX * toEdge;
+    const y = height / 2 + dirY * toEdge;
+    const angle = Math.atan2(-dirX, dirY) * 180 / Math.PI;
+    arrowEl.hidden = false;
+    arrowEl.style.left = x + "px";
+    arrowEl.style.top = y + "px";
+    arrowEl.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
   }
 
   // The gray base is a vertical wall at the same ground edge. On the near
@@ -821,7 +826,7 @@ export function createSelfLocation({
   }
 
   function tick() {
-    layoutFloatPin();
+    layoutEdgeArrow();
     if (!dot || !group || !camera) return;
     if (edgeRim) {
       const y = outerRimY();
@@ -863,7 +868,8 @@ export function createSelfLocation({
       currentNorth = typeof verifiedNorth === "number" && Number.isFinite(verifiedNorth) ? verifiedNorth : null;
       if (!modelIsReady()) {
         stopWatch();
-        setStatus("uncalibrated");
+        if (tabOpen) setStatus("uncalibrated");
+        else hideStatus();
         return;
       }
       hideStatus();
@@ -887,6 +893,7 @@ export function createSelfLocation({
     },
     resumeIdle() {
       viewerActive = true;
+      if (!tabOpen) return;
       if (!currentKey) {
         hideStatus();
         hideDistance();
@@ -895,6 +902,7 @@ export function createSelfLocation({
       }
       beginWatch(false);
     },
+    setTabOpen,
     tick,
   };
 }
