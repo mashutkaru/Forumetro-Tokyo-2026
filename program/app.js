@@ -2092,11 +2092,172 @@ function stationDetailHtml(station) {
     </article>`;
 }
 
+function stationMapFullLabel(open) {
+  if (open) {
+    if (programLang === "ja") return "全画面を終了";
+    if (programLang === "he") return "יציאה ממסך מלא";
+    return "Exit full screen";
+  }
+  if (programLang === "ja") return "全画面";
+  if (programLang === "he") return "מסך מלא";
+  return "Full screen";
+}
+
 function stationMapHtml(station) {
   if (!station.map) return "";
   const label = `${station.name} map`;
-  return `<div class="line-map-scroll station-map"><img class="line-map" src="./${station.map}" alt="${label}" draggable="false"></div>`;
+  const fullLabel = escapeModelText(stationMapFullLabel(false));
+  return `<div class="line-map-scroll station-map"><button type="button" class="station-map-full" aria-pressed="false" aria-label="${fullLabel}"><svg class="station-map-full-enter" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#fff" stroke="#1c1c1c" stroke-width="1.5"></rect><path d="M13.2 8.2h2.6v2.6" fill="none" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.8 8.2 11.4 12.6" fill="none" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round"></path><path d="M10.8 15.8H8.2v-2.6" fill="none" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8.2 15.8 12.6 11.4" fill="none" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round"></path></svg><svg class="station-map-full-exit" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#1c1c1c"></rect><path d="M15.8 10.8V8.2h-2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.8 8.2 11.4 12.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path><path d="M8.2 13.2v2.6h2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8.2 15.8 12.6 11.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path></svg></button><img class="line-map" src="./${station.map}" alt="${label}" draggable="false"></div>`;
 }
+
+let stationMapFsFrame = null;
+let stationMapParentOpen = false;
+
+function stationMapNative() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function stationMapOpen(frame) {
+  return Boolean(frame) && (frame.classList.contains("is-pseudo-fullscreen") || stationMapNative() === frame);
+}
+
+function tellParentStationMap(on) {
+  const next = Boolean(on);
+  if (stationMapParentOpen === next) return;
+  stationMapParentOpen = next;
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "forumetro:model-fullscreen", on: next }, "*");
+  }
+}
+
+function paintStationMapButton(frame, on) {
+  const button = frame && frame.querySelector(".station-map-full");
+  if (!button) return;
+  button.classList.toggle("is-open", on);
+  button.setAttribute("aria-pressed", on ? "true" : "false");
+  button.setAttribute("aria-label", stationMapFullLabel(on));
+  const enter = button.querySelector(".station-map-full-enter");
+  const exit = button.querySelector(".station-map-full-exit");
+  if (enter) {
+    if (on) enter.setAttribute("hidden", "");
+    else enter.removeAttribute("hidden");
+  }
+  if (exit) {
+    if (on) exit.removeAttribute("hidden");
+    else exit.setAttribute("hidden", "");
+  }
+}
+
+function enterStationMapPseudo(frame) {
+  stationMapFsFrame = frame;
+  frame.classList.add("is-pseudo-fullscreen");
+  document.documentElement.classList.add("station-map-fs");
+  if (typeof frame._resetZoom === "function") frame._resetZoom();
+  paintStationMapButton(frame, true);
+  tellParentStationMap(true);
+}
+
+function leaveStationMapFullscreen() {
+  const frame = stationMapFsFrame;
+  if (!frame && !stationMapParentOpen) return;
+  stationMapFsFrame = null;
+  if (frame) {
+    frame.classList.remove("is-pseudo-fullscreen");
+    if (typeof frame._resetZoom === "function") frame._resetZoom();
+    paintStationMapButton(frame, false);
+  }
+  document.documentElement.classList.remove("station-map-fs");
+  if (frame && stationMapNative() === frame) {
+    const close = document.exitFullscreen || document.webkitExitFullscreen;
+    if (typeof close === "function") {
+      try {
+        const result = close.call(document);
+        if (result && typeof result.catch === "function") result.catch(() => {});
+      } catch (error) {}
+    }
+  }
+  tellParentStationMap(false);
+}
+
+function enterStationMapFullscreen(frame) {
+  if (stationMapOpen(frame)) return;
+  if (stationMapFsFrame && stationMapFsFrame !== frame) leaveStationMapFullscreen();
+  const ask = frame.requestFullscreen || frame.webkitRequestFullscreen;
+  const fallback = () => enterStationMapPseudo(frame);
+  if (typeof ask !== "function") {
+    fallback();
+    return;
+  }
+  let result;
+  try {
+    result = ask.call(frame);
+  } catch (error) {
+    fallback();
+    return;
+  }
+  const confirmNative = () => {
+    window.setTimeout(() => {
+      if (stationMapNative() === frame) {
+        stationMapFsFrame = frame;
+        frame.classList.remove("is-pseudo-fullscreen");
+        document.documentElement.classList.remove("station-map-fs");
+        if (typeof frame._resetZoom === "function") frame._resetZoom();
+        paintStationMapButton(frame, true);
+        tellParentStationMap(false);
+        return;
+      }
+      if (!frame.classList.contains("is-pseudo-fullscreen")) fallback();
+    }, 350);
+  };
+  if (result && typeof result.then === "function") result.then(confirmNative).catch(fallback);
+  else confirmNative();
+}
+
+function onStationMapFullscreenChange() {
+  const native = stationMapNative();
+  document.querySelectorAll(".station-map").forEach((frame) => {
+    const on = native === frame || frame.classList.contains("is-pseudo-fullscreen");
+    paintStationMapButton(frame, on);
+    if (native === frame) stationMapFsFrame = frame;
+  });
+  if (
+    stationMapFsFrame
+    && stationMapNative() !== stationMapFsFrame
+    && !stationMapFsFrame.classList.contains("is-pseudo-fullscreen")
+  ) {
+    stationMapFsFrame = null;
+    document.documentElement.classList.remove("station-map-fs");
+    tellParentStationMap(false);
+  }
+}
+
+function bindStationMapFullscreen(root) {
+  if (!root) return;
+  root.querySelectorAll(".station-map").forEach((frame) => {
+    const button = frame.querySelector(".station-map-full");
+    if (!button || button.dataset.bound === "1") return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (stationMapOpen(frame)) leaveStationMapFullscreen();
+      else enterStationMapFullscreen(frame);
+    });
+  });
+}
+
+document.addEventListener("fullscreenchange", onStationMapFullscreenChange);
+document.addEventListener("webkitfullscreenchange", onStationMapFullscreenChange);
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!stationMapFsFrame || !stationMapFsFrame.classList.contains("is-pseudo-fullscreen")) return;
+  event.preventDefault();
+  leaveStationMapFullscreen();
+});
+window.addEventListener("message", (event) => {
+  if (!event.data || event.data.type !== "forumetro:exit-fullscreen") return;
+  if (stationMapFsFrame) leaveStationMapFullscreen();
+});
 
 function stationSignsHtml(stations, shown, infoOpen) {
   return `<div class="station-signs">${stations
@@ -2135,6 +2296,7 @@ function renderDayStations(containerId, day) {
     container.innerHTML = "";
     return;
   }
+  leaveStationMapFullscreen();
   const shown = stations.find((station) => station.map) || stations[0];
   const mobile = containerId === "mStations";
   const single = stations.length === 1;
@@ -2147,6 +2309,7 @@ function renderDayStations(containerId, day) {
   container.hidden = false;
   container.innerHTML = `${signs}${stage}${infoButton}${panel}`;
   bindLineMapZoom(container);
+  bindStationMapFullscreen(container);
 }
 
 function setStationInfoOpen(block, open) {
@@ -2196,6 +2359,7 @@ function toggleDayStation(button) {
     item.setAttribute("aria-expanded", "false");
   });
   button.classList.add("is-active");
+  leaveStationMapFullscreen();
   stage.innerHTML = stationMapHtml(station);
   if (mobile) {
     const infoButton = block.querySelector("[data-station-info]");
@@ -2204,11 +2368,13 @@ function toggleDayStation(button) {
       panel.hidden = false;
     }
     bindLineMapZoom(block);
+    bindStationMapFullscreen(block);
     return;
   }
   panel.innerHTML = stationDetailHtml(station);
   panel.hidden = false;
   bindLineMapZoom(block);
+  bindStationMapFullscreen(block);
 }
 
 function renderDesktopDay(day) {
@@ -2507,7 +2673,15 @@ function bindLineMapZoom(root) {
       if (imgH <= viewH) y = 0;
       else y = Math.min(0, Math.max(viewH - imgH, y));
       img.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-      frame.style.touchAction = scale > 1.02 ? "none" : "pan-y";
+      const fullscreen = frame.classList.contains("is-pseudo-fullscreen") || document.fullscreenElement === frame || document.webkitFullscreenElement === frame;
+      frame.style.touchAction = fullscreen || scale > 1.02 ? "none" : "pan-y";
+    };
+
+    frame._resetZoom = () => {
+      scale = 1;
+      x = 0;
+      y = 0;
+      apply();
     };
 
     const span = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
