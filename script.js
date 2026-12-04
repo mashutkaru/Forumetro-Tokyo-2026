@@ -1635,8 +1635,95 @@
     return rect.left + rect.width / 2;
   }
 
+  function clearBranchAnchor(bar) {
+    if (!bar) return;
+    bar.classList.remove('branch-anchored', 'line-anchored-reverse');
+    ['width', 'max-width', 'justify-content', 'flex-direction', 'margin-left', 'gap', 'flex', 'padding'].forEach(function (prop) {
+      bar.style.removeProperty(prop);
+    });
+    bar.querySelectorAll('.sector-btn').forEach(function (btn) {
+      btn.style.removeProperty('flex');
+      btn.style.removeProperty('width');
+      btn.style.removeProperty('max-width');
+    });
+  }
+
+  function branchAnchorButton(bar, page) {
+    if (!bar) return null;
+    if (page === 'program') return bar.querySelector('[data-section="overview"]');
+    if (page === 'useful') return bar.querySelector('[data-page="prep"]');
+    if (page === 'participants') return bar.querySelector('[data-sector="all"]');
+    return bar.querySelector('.sector-btn');
+  }
+
+  function visibleBranchButtons(bar) {
+    return Array.prototype.filter.call(bar.querySelectorAll('.sector-btn'), function (btn) {
+      return window.getComputedStyle(btn).display !== 'none';
+    });
+  }
+
+  // Slide the station row so its first circle sits under the main-menu circle,
+  // the same way the wide layout does. If the row would fall off the screen,
+  // it grows the other way.
+  function alignMobileBranch(bar, anchor, targetX, forceReverse) {
+    var buttons = visibleBranchButtons(bar);
+    var count = Math.max(1, buttons.length);
+    var edge = 8;
+    var vw = document.documentElement.clientWidth;
+    var roomRight = Math.max(40, vw - targetX - edge);
+    var roomLeft = Math.max(40, targetX - edge);
+    var reverse = !!forceReverse;
+    if (!reverse) {
+      var trial = count * 48 + Math.max(0, count - 1) * 2;
+      if (trial - 24 > roomRight && roomLeft >= roomRight) reverse = true;
+    }
+    var room = reverse ? roomLeft : roomRight;
+    var gap = 4;
+    var minBtn = 42;
+    var needed = count * minBtn + Math.max(0, count - 1) * 2;
+    if (needed - minBtn / 2 > room + 1) {
+      clearBranchAnchor(bar);
+      return false;
+    }
+    var btnW = (room - Math.max(0, count - 1) * gap) / (count - 0.5);
+    if (btnW > 56) {
+      btnW = 56;
+      gap = Math.min(16, (room - count * btnW) / Math.max(1, count - 1));
+      if (gap < 2) gap = 2;
+    }
+    btnW = Math.max(minBtn, Math.min(56, btnW));
+    bar.classList.add('branch-anchored');
+    bar.classList.toggle('line-anchored-reverse', reverse);
+    bar.style.setProperty('--branch-btn', btnW + 'px');
+    bar.style.setProperty('width', 'max-content', 'important');
+    bar.style.setProperty('max-width', 'none', 'important');
+    bar.style.setProperty('flex', '0 0 auto', 'important');
+    bar.style.setProperty('justify-content', 'flex-start', 'important');
+    bar.style.setProperty('flex-direction', reverse ? 'row-reverse' : 'row', 'important');
+    bar.style.setProperty('gap', gap + 'px', 'important');
+    bar.style.setProperty('padding', '0', 'important');
+    bar.style.setProperty('margin-left', '0px', 'important');
+    buttons.forEach(function (btn) {
+      btn.style.setProperty('flex', '0 0 ' + btnW + 'px', 'important');
+      btn.style.setProperty('width', btnW + 'px', 'important');
+      btn.style.setProperty('max-width', btnW + 'px', 'important');
+    });
+    void bar.offsetWidth;
+    var shift = targetX - stationCenterX(anchor);
+    bar.style.setProperty('margin-left', shift + 'px', 'important');
+    void bar.offsetWidth;
+    var remain = targetX - stationCenterX(anchor);
+    if (Math.abs(remain) > 0.5) {
+      bar.style.setProperty('margin-left', (shift + remain) + 'px', 'important');
+    }
+    return true;
+  }
+
   function syncMobileBranchLine() {
-    if (!window.matchMedia('(max-width: 900px)').matches) return false;
+    if (!window.matchMedia('(max-width: 900px)').matches) {
+      document.querySelectorAll('.stats-bar-wrap.branch-anchored').forEach(clearBranchAnchor);
+      return false;
+    }
     var join = document.querySelector('.metro-branch-connect');
     if (join) join.hidden = true;
     var page = state.page;
@@ -1657,24 +1744,34 @@
       bar = document.querySelector('#useful-page .useful-section-bar');
     }
     if (!header || !bar) return true;
-    bar.style.transform = '';
-    bar.style.marginLeft = '';
     var navBtn = document.querySelector('nav .nav-btn.active');
-    var stationBtn = bar.querySelector('.sector-btn.active') || bar.querySelector('.sector-btn');
-    var mark = stationBtn && stationBtn.querySelector('.nav-mark');
-    if (!navBtn || !stationBtn || !mark) return true;
-    var headerRect = header.getBoundingClientRect();
-    var barRect = bar.getBoundingClientRect();
-    var markRect = mark.getBoundingClientRect();
+    var anchor = branchAnchorButton(bar, page);
+    var mark = anchor && anchor.querySelector('.nav-mark');
+    if (!navBtn || !anchor || !mark) return true;
+    var hebrew = (page === 'program' && document.body.classList.contains('program-lang-he'))
+      || (page === 'useful' && document.body.classList.contains('useful-lang-he'));
     var dropX = stationCenterX(navBtn);
-    var endX = markRect.left + markRect.width / 2;
+    var placed = alignMobileBranch(bar, anchor, dropX, hebrew);
+    var headerRect = header.getBoundingClientRect();
+    var ring = navBtn.querySelector('.nav-ring');
+    var ringRect = ring ? ring.getBoundingClientRect() : navBtn.getBoundingClientRect();
+    var markRect = mark.getBoundingClientRect();
+    if (!placed) {
+      var barRect = bar.getBoundingClientRect();
+      markRect = {
+        top: barRect.top + 20,
+        height: 0,
+        left: dropX,
+        width: 0
+      };
+    }
     var color = window.getComputedStyle(navBtn).getPropertyValue('--station').trim() || '#009BBF';
+    var reachUp = Math.max(0, headerRect.top - (ringRect.bottom - 2));
     header.style.setProperty('--join-color', color);
     header.style.setProperty('--part-line-x', (dropX - headerRect.left) + 'px');
     header.style.setProperty('--part-line-y', (markRect.top + markRect.height / 2 - headerRect.top) + 'px');
-    bar.style.setProperty('--join-color', color);
-    bar.style.setProperty('--run-left', Math.min(dropX, endX) - barRect.left + 'px');
-    bar.style.setProperty('--run-width', Math.abs(endX - dropX) + 'px');
+    header.style.setProperty('--part-line-up', reachUp + 'px');
+    bar.style.setProperty('--run-width', '0px');
     return true;
   }
 
@@ -2035,6 +2132,7 @@
       if (frame && frame.contentWindow) {
         frame.contentWindow.postMessage({ type: 'forumetro:set-lang', lang: next }, '*');
       }
+      syncProgramLineAnchor();
       requestAnimationFrame(function () {
         requestAnimationFrame(syncProgramLineAnchor);
       });
@@ -2062,6 +2160,7 @@
       if (langFrame && langFrame.contentWindow) {
         langFrame.contentWindow.postMessage({ type: 'forumetro:set-lang', lang: next }, '*');
       }
+      syncProgramLineAnchor();
       requestAnimationFrame(function () {
         requestAnimationFrame(syncProgramLineAnchor);
       });

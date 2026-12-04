@@ -123,7 +123,7 @@
       top: var(--nav-line-top);
       height: var(--nav-line-h);
       border-radius: 3px;
-      background: linear-gradient(90deg, #B8975F 0%, #F62E36 25%, #00BB85 50%, #009BBF 75%, #8F76D6 100%);
+      background: linear-gradient(90deg, #F9DF62 0%, #F62E36 25%, #00BB85 50%, #009BBF 75%, #8F76D6 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -404,7 +404,7 @@
       font-family: inherit;
       -webkit-tap-highlight-color: transparent;
     }
-    nav button.nav-btn[data-page="home"] { --station: #B8975F; }
+    nav button.nav-btn[data-page="home"] { --station: #F9DF62; }
     nav button.nav-btn[data-page="about"] { --station: #F62E36; }
     nav button.nav-btn[data-page="participants"] { --station: #00BB85; }
     nav button.nav-btn[data-page="program"] { --station: #009BBF; }
@@ -503,12 +503,20 @@
       position: absolute;
       left: 50%;
       top: var(--nav-mark-h);
-      bottom: -14px;
+      bottom: -22px;
       width: var(--nav-line-h);
       border-radius: 0;
       transform: translateX(-50%);
       pointer-events: none;
-      z-index: -1;
+      z-index: 1;
+    }
+    body.program-page nav button.nav-btn[data-page="program"].active .nav-caption,
+    body.about-page nav button.nav-btn[data-page="about"].active .nav-caption,
+    body.useful-page nav button.nav-btn[data-page="useful"].active .nav-caption,
+    body.participants-page nav button.nav-btn[data-page="participants"].active .nav-caption {
+      position: relative;
+      z-index: 2;
+      background: var(--nav-band);
     }
     .metro-branch-connect {
       position: fixed;
@@ -848,7 +856,8 @@
       body.about-page nav button.nav-btn[data-page="about"].active::after,
       body.useful-page nav button.nav-btn[data-page="useful"].active::after,
       body.participants-page nav button.nav-btn[data-page="participants"].active::after {
-        bottom: -10px;
+        bottom: -18px;
+        z-index: 2;
       }
       #program-page.active,
       #useful-page.active {
@@ -3023,6 +3032,9 @@
         align-self: center;
         margin: 0 !important;
       }
+      body.useful-page .program-lang-group {
+        justify-self: start;
+      }
       body.program-page .program-lang-group .about-lang-btn,
       body.useful-page .program-lang-group .about-lang-btn {
         padding: 8px 10px !important;
@@ -3088,6 +3100,47 @@
         gap: 2px !important;
       }
       .stats-bar-wrap::before { left: 12px; right: 12px; top: 17px; height: 6px; }
+      .stats-bar-wrap.branch-anchored {
+        width: max-content !important;
+        max-width: none !important;
+        justify-content: flex-start !important;
+        overflow: visible;
+        z-index: 4;
+      }
+      #program-page .program-section-bar.branch-anchored,
+      #useful-page .useful-section-bar.branch-anchored {
+        width: max-content !important;
+        max-width: none !important;
+        justify-content: flex-start !important;
+      }
+      .stats-bar-wrap.branch-anchored .sector-btn {
+        flex: 0 0 var(--branch-btn, 48px) !important;
+        width: var(--branch-btn, 48px) !important;
+        max-width: var(--branch-btn, 48px) !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+      }
+      .stats-bar-wrap.branch-anchored::before {
+        left: calc(var(--branch-btn, 48px) / 2);
+        right: calc(var(--branch-btn, 48px) / 2);
+      }
+      #program-page .program-section-bar.line-anchored-reverse::before {
+        background: linear-gradient(90deg, #3B6FE0, #C9A227, #FF9500, #F62E36, #00BB85, #009BBF);
+      }
+      #useful-page .useful-section-bar.line-anchored-reverse::before {
+        background: linear-gradient(90deg, #009BBF, #F62E36, #00BB85, #8F76D6);
+      }
+      body.about-page #about-stops-bar.line-anchored-reverse::before,
+      body.metro-page #about-stops-bar.line-anchored-reverse::before {
+        background: linear-gradient(90deg, #C9A227, #00BB85, #009BBF, #F62E36);
+      }
+      body.participants-page #stats-bar.line-anchored-reverse::before {
+        background: linear-gradient(90deg, #00ADA9, #8F76D6, #F62E36, #009BBF, #FF9500, #00BB85);
+      }
+      .participants-header-wrap h1 {
+        background: transparent !important;
+        z-index: 3;
+      }
       body.participants-page .participants-header-wrap::before,
       body.about-page .participants-header-wrap::before,
       body.program-page .program-embed-title::before,
@@ -3095,15 +3148,15 @@
         content: '';
         display: block;
         position: absolute;
-        top: 0;
+        top: calc(var(--part-line-up, 0px) * -1);
         left: var(--part-line-x, -40px);
         width: 6px;
-        height: calc(var(--part-line-y, 0px) + 3px);
+        height: calc(var(--part-line-y, 0px) + var(--part-line-up, 0px) + 4px);
         margin-left: -3px;
         border-radius: 0;
         background: var(--join-color, transparent);
         pointer-events: none;
-        z-index: 0;
+        z-index: 2;
       }
       body.participants-page .stats-bar-wrap::after,
       body.about-page .stats-bar-wrap::after,
@@ -3596,7 +3649,7 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Program"
-        data-src="program/index.html?embed=1&amp;page=day&amp;v=226"
+        data-src="program/index.html?embed=1&amp;page=day&amp;v=227"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
@@ -3645,7 +3698,7 @@
     </div>
   </main>
 
-  <script src="script.js?v=304"></script>
+  <script src="script.js?v=306"></script>
   <script src="live-hosts.js?v=2"></script>
   <script src="live.js?v=7"></script>
 </body>

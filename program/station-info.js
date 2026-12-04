@@ -31,6 +31,43 @@ window.STATION_PROFILES = {
     ],
     note: "Daily boardings and alightings.",
   },
+  "takanawa-gateway": {
+    name: "Takanawa Gateway",
+    nameJa: "高輪ゲートウェイ",
+    nameHe: "טקאנאווה גייטוויי",
+    sign: "高輪ゲートウェイ",
+    body: "Takanawa Gateway is the newest station on the Yamanote and Keihin-Tōhoku Lines. It opened on 14 March 2020 in the former Tamachi rail yard, and it is the only Yamanote Line station opened in the 21st century. The station is the centre of Takanawa Gateway City, a new district of offices, homes and streets built over the old yard, with a walking route toward Sengakuji.",
+    total: "28,418",
+    rows: [
+      ["JR East", "Yamanote, Keihin-Tōhoku", "28,418"],
+    ],
+    note: "FY2024. JR East movements are estimated as twice reported boardings.",
+  },
+  "higashi-ginza": {
+    name: "Higashi-Ginza",
+    nameJa: "東銀座",
+    nameHe: "היגאשי-גינזה",
+    sign: "東銀座",
+    body: "Higashi-Ginza serves the east side of Ginza, including the Kabuki-za theatre. The Hibiya Line and the Toei Asakusa Line both opened here in 1963. The Kabuki-za was rebuilt in 2013.",
+    total: "167,578",
+    rows: [
+      ["Tokyo Metro", "Hibiya Line", "82,069"],
+      ["Toei Subway", "Asakusa Line", "85,509"],
+    ],
+    note: "Daily boardings and alightings.",
+  },
+  "ginza-station": {
+    name: "Ginza",
+    nameJa: "銀座",
+    nameHe: "גינזה",
+    sign: "銀座",
+    body: "Ginza Station serves Tokyo’s historic luxury shopping district, with department stores and flagship shops above the platforms. The Ginza Line opened here in 1934, the Marunouchi Line in 1957, and the Hibiya Line in 1964. The station was renovated in 2020.",
+    total: "230,271",
+    rows: [
+      ["Tokyo Metro", "Ginza, Marunouchi and Hibiya Lines", "230,271"],
+    ],
+    note: "Daily boardings and alightings.",
+  },
   ginza: {
     name: "Ginza and Higashi-Ginza",
     nameJa: "銀座・東銀座",

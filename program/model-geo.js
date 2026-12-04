@@ -565,6 +565,7 @@ export const MODEL_GEO = {
     ],
   },
   "models/Takanawa-Gateway-city-model.glb": uncalibrated(), // TODO(calibrate)
+  "models/Takanawa-Gateway-city.glb": uncalibrated(), // TODO(calibrate)
   "models/Tokyo-Hibiya-Ginza.glb": {
     anchorWorld: { x: -572.3793272414075, z: 490.10612471247345 },
     anchorGeo: { lat: 35.67438504182432, lon: 139.76085554566245 },

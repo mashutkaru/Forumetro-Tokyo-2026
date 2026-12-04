@@ -518,12 +518,19 @@ const days = [
       ["15:45–17:30", "Delegation closing session", "Venue: Vision Center Tokyo Kyobashi"],
     ],
     lines: ["yamanote", "asakusa"],
+    stations: ["takanawa-gateway"],
     models: [
       {
         src: "../models/Takanawa-Gateway-city-model.glb?v=1",
         title: "Takanawa Gateway",
         titleJa: "高輪ゲートウェイ",
         titleHe: "טקאנאווה גייטוויי",
+      },
+      {
+        src: "../models/Takanawa-Gateway-city.glb?v=1",
+        title: "Takanawa Gateway City",
+        titleJa: "高輪ゲートウェイシティ",
+        titleHe: "טקאנאווה גייטוויי סיטי",
       },
     ],
   },
@@ -568,6 +575,7 @@ const days = [
       ["17:20", "Flight departure from Narita International Airport", ""],
     ],
     lines: ["asakusa"],
+    stations: ["higashi-ginza", "ginza-station"],
     models: [
       {
         src: "../models/Tokyo-Hibiya-Ginza.glb?v=3",

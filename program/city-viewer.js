@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
-import { createSelfLocation } from "./self-location.js?v=16";
+import { createSelfLocation } from "./self-location.js?v=17";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -23,6 +23,7 @@ const VERIFIED_NORTH = new Map([
   ["models/Shinbashi-Shiodome-city-model.glb", 0],
   ["models/Shinjuku-city-model.glb", 0],
   ["models/Takanawa-Gateway-city-model.glb", 0],
+  ["models/Takanawa-Gateway-city.glb", 0],
   ["models/Tokyo-Hibiya-Ginza.glb", 0],
   ["models/Toranomon-city-model-complete.glb", 0],
   ["models/Toranomon-city-model.glb", 0],
@@ -82,14 +83,14 @@ function create(mount) {
         <button type="button" class="city-viewer-retry"><span data-en="Try again" data-ja="もう一度" data-he="נסו שוב">Try again</span></button>
       </div>
       <p class="city-viewer-distance" aria-live="polite" hidden>
-        <span class="city-viewer-distance-pin" aria-hidden="true">
-          <svg viewBox="0 0 24 32" focusable="false">
-            <path fill="#e84838" d="M12 1.5a9 9 0 0 0-9 9c0 6.2 9 20 9 20s9-13.8 9-20a9 9 0 0 0-9-9z"></path>
-            <circle cx="12" cy="10.5" r="3.2" fill="#fff"></circle>
-          </svg>
-        </span>
         <span class="city-viewer-distance-text"></span>
       </p>
+      <span class="city-viewer-float-pin" hidden aria-hidden="true">
+        <svg viewBox="0 0 24 32" focusable="false">
+          <path fill="#e84838" d="M12 1.5a9 9 0 0 0-9 9c0 6.2 9 20 9 20s9-13.8 9-20a9 9 0 0 0-9-9z"></path>
+          <circle cx="12" cy="10.5" r="3.2" fill="#fff"></circle>
+        </svg>
+      </span>
       <p class="city-viewer-geo" role="status" aria-live="polite" hidden></p>
       <button type="button" class="city-viewer-allow" hidden>
         <span data-en="Allow location" data-ja="位置情報を許可" data-he="אפשר מיקום">Allow location</span>
@@ -193,6 +194,7 @@ function create(mount) {
     stage,
     statusEl: root.querySelector(".city-viewer-geo"),
     distanceEl: root.querySelector(".city-viewer-distance"),
+    floatPinEl: root.querySelector(".city-viewer-float-pin"),
     allowBtn: root.querySelector(".city-viewer-allow"),
     requestRender: kick,
     getModelRoot: () => modelRoot,

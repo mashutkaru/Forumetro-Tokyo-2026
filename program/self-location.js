@@ -4,7 +4,7 @@
 // The pulsing dot is updated from the viewer's existing render loop (tick).
 // This file does not start its own animation loop.
 
-import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=8";
+import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=9";
 
 // A phone can use GPS. A laptop often cannot, and a precise request then
 // fails even though a Wi-Fi position is available. Try precise first, then
@@ -154,6 +154,7 @@ export function createSelfLocation({
   stage,
   statusEl,
   distanceEl,
+  floatPinEl,
   allowBtn,
   requestRender,
   getModelRoot,
@@ -179,6 +180,7 @@ export function createSelfLocation({
   let ring = null;
   let hereMap = null;
   let edgeRim = null;
+  let outsidePoint = null;
   let freshTimer = 0;
   const ndc = new THREE.Vector3();
 
@@ -213,14 +215,33 @@ export function createSelfLocation({
     return distanceEl.querySelector(".city-viewer-distance-text") || distanceEl;
   }
 
+  function hideOutsidePin() {
+    outsidePoint = null;
+    if (floatPinEl) floatPinEl.hidden = true;
+  }
+
   function hideDistance() {
     const text = distanceTextEl();
-    if (!distanceEl || !text) return;
-    distanceEl.hidden = true;
-    text.textContent = "";
-    delete text.dataset.en;
-    delete text.dataset.ja;
-    delete text.dataset.he;
+    if (distanceEl) distanceEl.hidden = true;
+    if (text) {
+      text.textContent = "";
+      delete text.dataset.en;
+      delete text.dataset.ja;
+      delete text.dataset.he;
+    }
+    hideOutsidePin();
+  }
+
+  function showOutsidePin(nearest) {
+    outsidePoint = { fallback: true };
+    if (nearest && currentEntry) {
+      const world = wgs84ToWorld(currentEntry, nearest.lat, nearest.lon);
+      if (world && Number.isFinite(world.x) && Number.isFinite(world.z)) {
+        outsidePoint = { x: world.x, z: world.z, fallback: false };
+      }
+    }
+    if (floatPinEl) floatPinEl.hidden = false;
+    layoutFloatPin();
   }
 
   function showAction(mode) {
@@ -608,6 +629,7 @@ export function createSelfLocation({
           || (knownAccuracy(lastFix.accuracy) && lastFix.accuracy > Math.max(50, nearest.distanceM * 0.2));
         setDistance(nearest.distanceM, uncertain);
       }
+      showOutsidePin(nearest);
       requestRender();
       return;
     }
@@ -646,7 +668,7 @@ export function createSelfLocation({
       setStatus("locating");
       return;
     }
-    setStatus("inside");
+    hideStatus();
     requestRender();
   }
 
@@ -703,7 +725,86 @@ export function createSelfLocation({
   function projectNdc(x, y, z) {
     ndc.set(x, y, z);
     ndc.project(camera);
-    return { x: ndc.x, y: ndc.y };
+    return { x: ndc.x, y: ndc.y, z: ndc.z };
+  }
+
+  function stagePoint(ndcPoint) {
+    const width = stage.clientWidth || 1;
+    const height = stage.clientHeight || 1;
+    return {
+      x: (ndcPoint.x * 0.5 + 0.5) * width,
+      y: (-ndcPoint.y * 0.5 + 0.5) * height,
+    };
+  }
+
+  // The distance text stays in the corner. The pin itself sits on the
+  // canvas, just past the model, on the side closest to the person.
+  function layoutFloatPin() {
+    if (!floatPinEl || !outsidePoint || !camera) return;
+    const root = getModelRoot();
+    const box = root && boundsOf(root);
+    const width = stage.clientWidth || 1;
+    const height = stage.clientHeight || 1;
+    if (!box || box.isEmpty()) {
+      floatPinEl.hidden = true;
+      return;
+    }
+    const corners = [];
+    const xs = [box.min.x, box.max.x];
+    const ys = [box.min.y, box.max.y];
+    const zs = [box.min.z, box.max.z];
+    for (let ix = 0; ix < xs.length; ix++) {
+      for (let iy = 0; iy < ys.length; iy++) {
+        for (let iz = 0; iz < zs.length; iz++) {
+          const projected = projectNdc(xs[ix], ys[iy], zs[iz]);
+          if (!Number.isFinite(projected.x) || !Number.isFinite(projected.y) || projected.z > 1) continue;
+          corners.push(stagePoint(projected));
+        }
+      }
+    }
+    if (!corners.length) {
+      floatPinEl.hidden = true;
+      return;
+    }
+    let minX = corners[0].x;
+    let maxX = corners[0].x;
+    let minY = corners[0].y;
+    let maxY = corners[0].y;
+    for (let i = 1; i < corners.length; i++) {
+      minX = Math.min(minX, corners[i].x);
+      maxX = Math.max(maxX, corners[i].x);
+      minY = Math.min(minY, corners[i].y);
+      maxY = Math.max(maxY, corners[i].y);
+    }
+    const centerX = (minX + maxX) / 2;
+    const centerY = (minY + maxY) / 2;
+    let dirX = 0;
+    let dirY = -1;
+    if (!outsidePoint.fallback) {
+      const y = (box.min.y + box.max.y) / 2;
+      const edge = projectNdc(outsidePoint.x, y, outsidePoint.z);
+      if (Number.isFinite(edge.x) && Number.isFinite(edge.y) && edge.z <= 1) {
+        const spot = stagePoint(edge);
+        dirX = spot.x - centerX;
+        dirY = spot.y - centerY;
+      }
+    }
+    const length = Math.hypot(dirX, dirY) || 1;
+    dirX /= length;
+    dirY /= length;
+    const halfW = Math.max((maxX - minX) / 2, 1);
+    const halfH = Math.max((maxY - minY) / 2, 1);
+    const toEdge = Math.min(
+      Math.abs(dirX) > 0.001 ? halfW / Math.abs(dirX) : Infinity,
+      Math.abs(dirY) > 0.001 ? halfH / Math.abs(dirY) : Infinity
+    );
+    let x = centerX + dirX * (toEdge + 28);
+    let y = centerY + dirY * (toEdge + 28);
+    x = Math.min(width - 16, Math.max(16, x));
+    y = Math.min(height - 8, Math.max(40, y));
+    floatPinEl.hidden = false;
+    floatPinEl.style.left = x + "px";
+    floatPinEl.style.top = y + "px";
   }
 
   // The gray base is a vertical wall at the same ground edge. On the near
@@ -720,6 +821,7 @@ export function createSelfLocation({
   }
 
   function tick() {
+    layoutFloatPin();
     if (!dot || !group || !camera) return;
     if (edgeRim) {
       const y = outerRimY();
