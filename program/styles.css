@@ -261,8 +261,7 @@ html.embed-branch-useful.is-mobile-embed .m-content {
 }
 
 html.is-embedded .topbar.line-connected::before {
-  content: none;
-  display: none;
+  content: '';
   position: absolute;
   top: 0;
   left: var(--drop-x);
@@ -1254,7 +1253,7 @@ html.is-mobile-embed .city-model-chip {
   position: absolute;
   z-index: 5;
   width: 28px;
-  height: 28px;
+  height: 40px;
   margin: 0;
   pointer-events: none;
   filter: drop-shadow(0 2px 3px rgba(18, 24, 32, 0.35));

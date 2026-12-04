@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
-import { createSelfLocation } from "./self-location.js?v=18";
+import { createSelfLocation } from "./self-location.js?v=19";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -86,8 +86,9 @@ function create(mount) {
         <span class="city-viewer-distance-text"></span>
       </p>
       <span class="city-viewer-edge-arrow" hidden aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path fill="#e84838" d="M12 3l8 16H4z"></path>
+        <svg viewBox="0 0 24 32" focusable="false">
+          <path fill="#e84838" d="M12 1.5a9 9 0 0 0-9 9c0 6.2 9 20 9 20s9-13.8 9-20a9 9 0 0 0-9-9z"></path>
+          <circle cx="12" cy="10.5" r="3.2" fill="#fff"></circle>
         </svg>
       </span>
       <button type="button" class="city-viewer-exit-full" hidden>

@@ -3512,23 +3512,11 @@ function applyLineAnchor(data) {
   lastLineAnchor = data;
   applyBranchPlates(useful);
   var hebrew = document.documentElement.classList.contains("lang-he");
-  if (!hebrew) {
-    nav.classList.remove("line-anchored", "line-anchored-reverse", "line-anchored-useful", "line-anchored-end");
-    nav.style.marginLeft = "";
-    nav.style.transform = "";
-    nav.style.flexDirection = "";
-    nav.style.gap = "";
-    nav.style.flex = "";
-    nav.style.width = "";
-    nav.style.maxWidth = "";
-    if (topbar) topbar.classList.remove("line-connected");
-    return;
-  }
   nav.classList.add("line-anchored");
   nav.classList.toggle("line-anchored-useful", useful);
   nav.classList.remove("line-anchored-end");
   nav.classList.toggle("line-anchored-reverse", hebrew);
-  topbar.classList.remove("line-connected");
+  topbar.classList.add("line-connected");
   topbar.style.setProperty("--drop-color", useful ? "#8F76D6" : "#009BBF");
   topbar.style.setProperty("--drop-x", data.x + "px");
   nav.style.flex = "0 0 auto";
@@ -3578,6 +3566,17 @@ function applyLineAnchor(data) {
     nav.style.transform = "translateX(" + (target - markCenter()) + "px)";
   }
   topbar.style.setProperty("--drop-x", markCenter() + "px");
+  try {
+    var markRect = mark.getBoundingClientRect();
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: "forumetro:line-join",
+        x: markRect.left + markRect.width / 2,
+        y: markRect.top + markRect.height / 2,
+        anchor: useful ? "useful" : "day"
+      }, "*");
+    }
+  } catch (e) {}
 }
 
 window.applyForumetroLineAnchor = applyLineAnchor;

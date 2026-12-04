@@ -796,16 +796,18 @@ export function createSelfLocation({
     const length = Math.hypot(dirX, dirY) || 1;
     dirX /= length;
     dirY /= length;
-    const inset = 22;
-    const halfW = Math.max(width / 2 - inset, 1);
-    const halfH = Math.max(height / 2 - inset, 1);
+    // Keep the whole pin inside the picture. The longest reach of the
+    // rotated pin is half its diagonal, plus a small margin.
+    const reach = Math.hypot(28, 40) / 2 + 14;
+    const halfW = Math.max(width / 2 - reach, 1);
+    const halfH = Math.max(height / 2 - reach, 1);
     const toEdge = Math.min(
       Math.abs(dirX) > 0.001 ? halfW / Math.abs(dirX) : Infinity,
       Math.abs(dirY) > 0.001 ? halfH / Math.abs(dirY) : Infinity
     );
     const x = width / 2 + dirX * toEdge;
     const y = height / 2 + dirY * toEdge;
-    const angle = Math.atan2(-dirX, dirY) * 180 / Math.PI;
+    const angle = Math.atan2(-dirX, -dirY) * 180 / Math.PI;
     arrowEl.hidden = false;
     arrowEl.style.left = x + "px";
     arrowEl.style.top = y + "px";
