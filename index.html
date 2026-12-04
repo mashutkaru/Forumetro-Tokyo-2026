@@ -514,7 +514,8 @@
     body.about-page nav button.nav-btn[data-page="about"].active::after,
     body.useful-page nav button.nav-btn[data-page="useful"].active::after,
     body.participants-page nav button.nav-btn[data-page="participants"].active::after {
-      content: '';
+      content: none;
+      display: none;
       position: absolute;
       left: 50%;
       top: var(--nav-mark-h);
@@ -534,6 +535,7 @@
       background: var(--nav-band);
     }
     .metro-branch-connect {
+      display: none !important;
       position: fixed;
       left: 0;
       right: 0;
@@ -1695,7 +1697,8 @@
       content: none;
     }
     body.participants-page .participants-header-wrap::before {
-      content: '';
+      content: none;
+      display: none;
       position: absolute;
       top: 0;
       left: var(--part-line-x, 0);
@@ -1708,7 +1711,8 @@
       z-index: 0;
     }
     body.participants-page .participants-header-wrap::after {
-      content: '';
+      content: none;
+      display: none;
       position: absolute;
       top: var(--part-line-y, 28px);
       left: var(--part-line-x, 0);
@@ -1721,7 +1725,8 @@
       z-index: 0;
     }
     body.about-page .participants-header-wrap::before {
-      content: '';
+      content: none;
+      display: none;
       position: absolute;
       top: 0;
       left: var(--part-line-x, 0);
@@ -1734,7 +1739,8 @@
       z-index: 0;
     }
     body.about-page .participants-header-wrap::after {
-      content: '';
+      content: none;
+      display: none;
       position: absolute;
       top: var(--part-line-y, 28px);
       left: calc(var(--part-line-x, 0px) - 4px);
@@ -3160,8 +3166,8 @@
       body.about-page .participants-header-wrap::before,
       body.program-page .program-embed-title::before,
       body.useful-page .program-embed-title::before {
-        content: '';
-        display: block;
+        content: none;
+        display: none;
         position: absolute;
         top: calc(var(--part-line-up, 0px) * -1);
         left: var(--part-line-x, -40px);
@@ -3664,7 +3670,7 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Program"
-        data-src="program/index.html?embed=1&amp;page=day&amp;v=228"
+        data-src="program/index.html?embed=1&amp;page=day&amp;v=230"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
@@ -3706,14 +3712,14 @@
       <iframe
         class="program-frame"
         title="FORUMETRO TOKYO 2026 Useful Information"
-        data-src="program/index.html?embed=1&amp;page=prep&amp;branch=useful&amp;v=124"
+        data-src="program/index.html?embed=1&amp;page=prep&amp;branch=useful&amp;v=125"
         referrerpolicy="no-referrer-when-downgrade"
         allow="fullscreen; geolocation"
       ></iframe>
     </div>
   </main>
 
-  <script src="script.js?v=307"></script>
+  <script src="script.js?v=308"></script>
   <script src="live-hosts.js?v=2"></script>
   <script src="live.js?v=7"></script>
 </body>

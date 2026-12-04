@@ -1726,52 +1726,7 @@
     }
     var join = document.querySelector('.metro-branch-connect');
     if (join) join.hidden = true;
-    var page = state.page;
-    var root = page === 'metro' ? 'metro-page' : page + '-page';
-    var header = null;
-    var bar = null;
-    if (page === 'participants') {
-      header = document.querySelector('#participants-page .participants-header-wrap');
-      bar = document.querySelector('#participants-page #stats-bar');
-    } else if (page === 'about' || page === 'metro') {
-      header = document.querySelector('#' + root + ' .participants-header-wrap');
-      bar = document.querySelector('#' + root + ' #about-stops-bar');
-    } else if (page === 'program') {
-      header = document.querySelector('#program-page .program-embed-title');
-      bar = document.querySelector('#program-page .program-section-bar');
-    } else if (page === 'useful') {
-      header = document.querySelector('#useful-page .program-embed-title');
-      bar = document.querySelector('#useful-page .useful-section-bar');
-    }
-    if (!header || !bar) return true;
-    var navBtn = document.querySelector('nav .nav-btn.active');
-    var anchor = branchAnchorButton(bar, page);
-    var mark = anchor && anchor.querySelector('.nav-mark');
-    if (!navBtn || !anchor || !mark) return true;
-    var hebrew = (page === 'program' && document.body.classList.contains('program-lang-he'))
-      || (page === 'useful' && document.body.classList.contains('useful-lang-he'));
-    var dropX = stationCenterX(navBtn);
-    var placed = alignMobileBranch(bar, anchor, dropX, hebrew);
-    var headerRect = header.getBoundingClientRect();
-    var ring = navBtn.querySelector('.nav-ring');
-    var ringRect = ring ? ring.getBoundingClientRect() : navBtn.getBoundingClientRect();
-    var markRect = mark.getBoundingClientRect();
-    if (!placed) {
-      var barRect = bar.getBoundingClientRect();
-      markRect = {
-        top: barRect.top + 20,
-        height: 0,
-        left: dropX,
-        width: 0
-      };
-    }
-    var color = window.getComputedStyle(navBtn).getPropertyValue('--station').trim() || '#009BBF';
-    var reachUp = Math.max(0, headerRect.top - (ringRect.bottom - 2));
-    header.style.setProperty('--join-color', color);
-    header.style.setProperty('--part-line-x', (dropX - headerRect.left) + 'px');
-    header.style.setProperty('--part-line-y', (markRect.top + markRect.height / 2 - headerRect.top) + 'px');
-    header.style.setProperty('--part-line-up', reachUp + 'px');
-    bar.style.setProperty('--run-width', '0px');
+    document.querySelectorAll('.stats-bar-wrap.branch-anchored').forEach(clearBranchAnchor);
     return true;
   }
 

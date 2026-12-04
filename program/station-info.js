@@ -48,6 +48,7 @@ window.STATION_PROFILES = {
     nameJa: "東銀座",
     nameHe: "היגאשי-גינזה",
     sign: "東銀座",
+    map: "station-maps/higashi-ginza.jpg",
     body: "Higashi-Ginza serves the east side of Ginza, including the Kabuki-za theatre. The Hibiya Line and the Toei Asakusa Line both opened here in 1963. The Kabuki-za was rebuilt in 2013.",
     total: "167,578",
     rows: [
@@ -61,6 +62,7 @@ window.STATION_PROFILES = {
     nameJa: "銀座",
     nameHe: "גינזה",
     sign: "銀座",
+    map: "station-maps/ginza.jpg",
     body: "Ginza Station serves Tokyo’s historic luxury shopping district, with department stores and flagship shops above the platforms. The Ginza Line opened here in 1934, the Marunouchi Line in 1957, and the Hibiya Line in 1964. The station was renovated in 2020.",
     total: "230,271",
     rows: [
