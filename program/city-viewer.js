@@ -142,7 +142,7 @@ function create(mount) {
   const fill = new THREE.DirectionalLight(0xffffff, 0.28 * Math.PI);
   fill.position.set(-0.9, 0.55, -0.35);
   scene.add(fill);
-  // Used only by the urban-scan Takanawa Gateway 2 export. Off for every other model.
+  // Used only by the urban-scan Takanawa Gateway 2 and Toranomon Hills 2 exports.
   const ambient = new THREE.AmbientLight(0xffffff, 0);
   scene.add(ambient);
   const defaultLights = {
@@ -161,8 +161,8 @@ function create(mount) {
     fill: 0.12 * Math.PI,
     ambient: 0,
   };
-  // The urban-scan export asks for ambient light plus one directional light.
-  // The room reflection is off so its metal settings do not wash the colors out.
+  // These urban-scan exports ask for ambient light plus one directional light.
+  // The room reflection is off so their metal settings do not wash the colors out.
   const previewLights = {
     env: 0,
     hemi: 0,
@@ -178,7 +178,7 @@ function create(mount) {
     } catch (e) {
       path = url;
     }
-    const preview = path.endsWith("/Takanawa Gateway_3D.glb");
+    const preview = path.endsWith("/Takanawa Gateway_3D.glb") || path.endsWith("/Toranomon Hills.glb");
     const soft = /\/Takanawa-Gateway-city(?:-model)?\.glb(?:\?|$)/.test(url);
     const rig = preview ? previewLights : soft ? softLights : defaultLights;
     scene.environmentIntensity = rig.env;
