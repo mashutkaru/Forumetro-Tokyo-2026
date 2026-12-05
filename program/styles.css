@@ -1269,34 +1269,6 @@ html.is-mobile-embed .city-model-chip {
   display: none;
 }
 
-.city-viewer-exit-full {
-  position: absolute;
-  z-index: 8;
-  top: max(12px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
-  min-width: 48px;
-  min-height: 48px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--navy);
-  color: #fff;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 10px 16px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(18, 24, 32, 0.28);
-}
-
-.city-viewer-exit-full[hidden] {
-  display: none;
-}
-
-html.lang-he .city-viewer-exit-full {
-  right: auto;
-  left: max(12px, env(safe-area-inset-left));
-}
-
 html.lang-he .city-viewer-distance {
   direction: rtl;
   text-align: right;
@@ -1546,9 +1518,18 @@ html.lang-he .cal-panel {
   min-height: 0;
 }
 
-.city-viewer:fullscreen .forumetro-compass,
-.city-viewer.is-pseudo-fullscreen .forumetro-compass {
-  top: 68px !important;
+html.is-mobile-embed .city-viewer-stage {
+  height: calc(100dvh - 248px);
+  min-height: 180px;
+  max-height: 420px;
+}
+
+html.is-mobile-embed .city-viewer:fullscreen .city-viewer-stage,
+html.is-mobile-embed .city-viewer.is-pseudo-fullscreen .city-viewer-stage {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 auto;
 }
 
 html.city-viewer-fs,
@@ -1558,8 +1539,9 @@ html.city-viewer-fs body {
 
 @media (max-width: 900px) {
   .city-viewer-stage {
-    height: min(68vh, 640px);
-    min-height: 420px;
+    height: calc(100dvh - 248px);
+    min-height: 180px;
+    max-height: 420px;
   }
 
   .city-viewer-toolbar button {

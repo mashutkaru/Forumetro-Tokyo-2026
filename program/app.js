@@ -459,6 +459,7 @@ const days = [
       ["18:00", "Group activity", "Details to be confirmed"],
     ],
     lines: ["asakusa"],
+    stations: ["odaiba", "roppongi"],
     models: [
       {
         src: "../models/Asakusa-city-model.glb?v=1",
@@ -527,7 +528,7 @@ const days = [
         titleHe: "טקאנאווה גייטוויי",
       },
       {
-        src: "../models/Takanawa-Gateway-city.glb?v=1",
+        src: "../models/Takanawa-Gateway-city.glb?v=2",
         title: "Takanawa Gateway City",
         titleJa: "高輪ゲートウェイシティ",
         titleHe: "טקאנאווה גייטוויי סיטי",
@@ -2072,7 +2073,7 @@ function stationDetailHtml(station) {
     : programLang === "he"
       ? ["מפעיל", "קו", "מספר נוסעים"]
       : ["Operator", "Line", "Number of passengers"];
-  const rows = station.rows
+  const rows = (station.rows || [])
     .map(([operator, route, count]) => {
       const [company, line] = stationLineCells(operator, route);
       return `<tr><td data-label="${escapeModelText(columns[0])}">${company}</td><td data-label="${escapeModelText(columns[1])}">${line}</td><td data-label="${escapeModelText(columns[2])}">${escapeModelText(count)}</td></tr>`;
@@ -2081,13 +2082,13 @@ function stationDetailHtml(station) {
   return `<article class="station-detail">
       <h4>${stationName(station)}</h4>
       <p class="station-kana">${station.nameJa}</p>
-      <p dir="ltr">${station.body}</p>
-      <h5>${heading}</h5>
+      ${station.body ? `<p dir="ltr">${station.body}</p>` : ""}
+      ${rows ? `<h5>${heading}</h5>
       <p class="station-total" dir="ltr">${station.total}</p>
       <table class="station-lines" dir="ltr">
         <thead><tr>${columns.map((label) => `<th>${label}</th>`).join("")}</tr></thead>
         <tbody>${rows}</tbody>
-      </table>
+      </table>` : ""}
       ${station.note ? `<p class="station-note" dir="ltr">${station.note}</p>` : ""}
     </article>`;
 }

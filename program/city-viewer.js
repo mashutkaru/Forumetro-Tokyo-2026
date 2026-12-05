@@ -91,9 +91,6 @@ function create(mount) {
           <circle cx="12" cy="10.5" r="3.2" fill="#fff"></circle>
         </svg>
       </span>
-      <button type="button" class="city-viewer-exit-full" hidden>
-        <span data-en="Exit Full Screen" data-ja="全画面を終了" data-he="יציאה ממסך מלא">Exit Full Screen</span>
-      </button>
       <p class="city-viewer-geo" role="status" aria-live="polite" hidden></p>
       <button type="button" class="city-viewer-allow" hidden>
         <span data-en="Allow location" data-ja="位置情報を許可" data-he="אפשר מיקום">Allow location</span>
@@ -137,13 +134,37 @@ function create(mount) {
   scene.environmentIntensity = 0.7;
   pmrem.dispose();
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xe7eef2, 0.35 * Math.PI));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xe7eef2, 0.35 * Math.PI);
+  scene.add(hemi);
   const key = new THREE.DirectionalLight(0xfff6ea, 0.9 * Math.PI);
   key.position.set(0.55, 1.45, 0.4);
   scene.add(key);
   const fill = new THREE.DirectionalLight(0xffffff, 0.28 * Math.PI);
   fill.position.set(-0.9, 0.55, -0.35);
   scene.add(fill);
+  const defaultLights = {
+    env: 0.7,
+    hemi: hemi.intensity,
+    key: key.intensity,
+    fill: fill.intensity,
+  };
+  // This export's materials are very light. The shared rig clips them to white.
+  // Other models keep the original rig.
+  const softLights = {
+    env: 0.18,
+    hemi: 0.1 * Math.PI,
+    key: 0.28 * Math.PI,
+    fill: 0.06 * Math.PI,
+  };
+
+  function applyLightRig(url) {
+    const soft = /\/Takanawa-Gateway-city\.glb(?:\?|$)/.test(url);
+    const rig = soft ? softLights : defaultLights;
+    scene.environmentIntensity = rig.env;
+    hemi.intensity = rig.hemi;
+    key.intensity = rig.key;
+    fill.intensity = rig.fill;
+  }
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -369,6 +390,7 @@ function create(mount) {
       return;
     }
     // Drop any previous visitor marker before the mesh changes.
+    applyLightRig(url);
     selfLocation.bindModel(modelKeyForUrl(url), northForUrl(url));
     modelReady = false;
     currentUrl = url;
@@ -424,7 +446,6 @@ function create(mount) {
     onSelect = typeof handler === "function" ? handler : null;
   }
 
-  const exitFullBtn = root.querySelector(".city-viewer-exit-full");
   let pseudoFullscreen = false;
 
   function nativeFullscreenElement() {
@@ -460,9 +481,6 @@ function create(mount) {
       fullSpan.dataset.he = "מסך מלא";
     }
     fullSpan.textContent = textFor(fullSpan);
-    exitFullBtn.hidden = !on;
-    const exitLabel = exitFullBtn.querySelector("span");
-    if (exitLabel) exitLabel.textContent = textFor(exitLabel);
   }
 
   function enterPseudoFullscreen() {
@@ -600,7 +618,6 @@ function create(mount) {
     if (isFullscreen()) leaveFullscreen();
     else enterFullscreen();
   });
-  exitFullBtn.addEventListener("click", leaveFullscreen);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && pseudoFullscreen) {
       event.preventDefault();
