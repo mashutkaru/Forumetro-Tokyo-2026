@@ -198,7 +198,7 @@ const days = [
       ["17:45–18:00", "Daily recap", ""],
     ],
     lines: ["ginza", "hibiya"],
-    stations: ["toranomon", "ginza", "tokyo"],
+    stations: ["toranomon", "tokyo"],
     models: [
       {
         src: "../models/Toranomon-city-model-complete.glb?v=1",
@@ -540,7 +540,7 @@ const days = [
         titleHe: "טקאנאווה גייטוויי סיטי",
       },
       {
-        src: "../models/Takanawa%20Gateway_3D.glb?v=1",
+        src: "../models/Takanawa-Gateway-textured-v3.glb?v=1",
         title: "Takanawa Gateway 2",
         titleJa: "高輪ゲートウェイ 2",
         titleHe: "טקאנאווה גייטוויי 2",
@@ -588,7 +588,7 @@ const days = [
       ["17:20", "Flight departure from Narita International Airport", ""],
     ],
     lines: ["asakusa"],
-    stations: ["higashi-ginza", "ginza-station"],
+    stations: ["ginza", "higashi-ginza", "higashi-ginza-tokyo"],
     models: [
       {
         src: "../models/Tokyo-Hibiya-Ginza.glb?v=3",

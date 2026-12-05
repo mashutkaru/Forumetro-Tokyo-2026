@@ -104,6 +104,15 @@ window.STATION_PROFILES = {
     ],
     note: "Daily boardings and alightings.",
   },
+  "higashi-ginza-tokyo": {
+    name: "Higashi Ginza - Tokyo",
+    nameJa: "東銀座・東京",
+    nameHe: "היגאשי-גינזה – טוקיו",
+    sign: "東銀座・東京",
+    map: "station-maps/higashi-ginza-tokyo.jpg",
+    body: "This map shows the metro lines between Higashi-Ginza and Tokyo Station, including Ginza, Yurakucho, Hibiya and Nihonbashi. The Ginza, Marunouchi, Hibiya, Chiyoda, Yurakucho, Tozai and Asakusa lines cross this part of central Tokyo.",
+    rows: [],
+  },
   tokyo: {
     name: "Tokyo Station",
     nameJa: "東京駅",

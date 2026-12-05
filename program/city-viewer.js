@@ -142,7 +142,7 @@ function create(mount) {
   const fill = new THREE.DirectionalLight(0xffffff, 0.28 * Math.PI);
   fill.position.set(-0.9, 0.55, -0.35);
   scene.add(fill);
-  // Used only by the urban-scan Takanawa Gateway 2 and Toranomon Hills 2 exports.
+  // Used only by the Takanawa Gateway 2 and Toranomon Hills 2 exports.
   const ambient = new THREE.AmbientLight(0xffffff, 0);
   scene.add(ambient);
   const defaultLights = {
@@ -178,7 +178,7 @@ function create(mount) {
     } catch (e) {
       path = url;
     }
-    const preview = path.endsWith("/Takanawa Gateway_3D.glb") || path.endsWith("/Toranomon Hills.glb");
+    const preview = path.endsWith("/Takanawa-Gateway-textured-v3.glb") || path.endsWith("/Toranomon Hills.glb");
     const soft = /\/Takanawa-Gateway-city(?:-model)?\.glb(?:\?|$)/.test(url);
     const rig = preview ? previewLights : soft ? softLights : defaultLights;
     scene.environmentIntensity = rig.env;
