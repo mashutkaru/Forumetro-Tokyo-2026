@@ -522,7 +522,7 @@ const days = [
     stations: ["takanawa-gateway"],
     models: [
       {
-        src: "../models/Takanawa-Gateway-city-model.glb?v=1",
+        src: "../models/Takanawa-Gateway-city-model.glb?v=2",
         title: "Takanawa Gateway",
         titleJa: "高輪ゲートウェイ",
         titleHe: "טקאנאווה גייטוויי",

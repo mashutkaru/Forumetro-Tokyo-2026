@@ -148,8 +148,8 @@ function create(mount) {
     key: key.intensity,
     fill: fill.intensity,
   };
-  // Takanawa Gateway City has a photo on the ground and light building colors.
-  // A softer rig keeps those from turning white. Other models keep the original rig.
+  // Both Takanawa Gateway models use light surface colors. A softer rig
+  // keeps them from turning white. Other models keep the original rig.
   const softLights = {
     env: 0.35,
     hemi: 0.22 * Math.PI,
@@ -158,7 +158,7 @@ function create(mount) {
   };
 
   function applyLightRig(url) {
-    const soft = /\/Takanawa-Gateway-city\.glb(?:\?|$)/.test(url);
+    const soft = /\/Takanawa-Gateway-city(?:-model)?\.glb(?:\?|$)/.test(url);
     const rig = soft ? softLights : defaultLights;
     scene.environmentIntensity = rig.env;
     hemi.intensity = rig.hemi;
