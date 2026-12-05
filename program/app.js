@@ -421,13 +421,13 @@ const days = [
     stations: ["shimokitazawa", "higashi-kitazawa", "setagaya-daita", "kitami", "seijogakuen"],
     models: [
       {
-        src: "../models/Shimokitazawa.glb?v=1",
+        src: "../models/Shimokitazawa.glb?v=2",
         title: "Shimokitazawa",
         titleJa: "下北沢",
         titleHe: "שימוקיטאזאווה",
       },
       {
-        src: "../models/Kitami.glb?v=1",
+        src: "../models/Kitami.glb?v=2",
         title: "Kitami",
         titleJa: "喜多見",
         titleHe: "קיטאמי",
