@@ -207,7 +207,7 @@ const days = [
         titleHe: "טורנומון הילס",
       },
       {
-        src: "../models/Toranomon%20Hills.glb?v=1",
+        src: "../models/Toranomon%20Hills.glb?v=2",
         title: "Toranomon Hills 2",
         titleJa: "虎ノ門ヒルズ 2",
         titleHe: "טורנומון הילס 2",
