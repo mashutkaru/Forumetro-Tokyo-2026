@@ -421,13 +421,13 @@ const days = [
     stations: ["shimokitazawa", "higashi-kitazawa", "setagaya-daita", "kitami", "seijogakuen"],
     models: [
       {
-        src: "../models/Shimokita-Senrogai-city-model.glb?v=2",
-        title: "Shimokita Senrogai",
-        titleJa: "下北線路街",
-        titleHe: "שימוקיטה סנרוגאי",
+        src: "../models/Shimokitazawa.glb?v=1",
+        title: "Shimokitazawa",
+        titleJa: "下北沢",
+        titleHe: "שימוקיטאזאווה",
       },
       {
-        src: "../models/Kita-city-model.glb?v=2",
+        src: "../models/Kitami.glb?v=1",
         title: "Kitami",
         titleJa: "喜多見",
         titleHe: "קיטאמי",
@@ -3217,7 +3217,7 @@ function attachCalibration(viewer) {
   }
   if (attachCalibration.started) return;
   attachCalibration.started = true;
-  import("./model-calibration.js?v=7").then((mod) => {
+  import("./model-calibration.js?v=8").then((mod) => {
     if (cityViewer) mod.startCalibration(cityViewer);
   }).catch(() => {
     attachCalibration.started = false;

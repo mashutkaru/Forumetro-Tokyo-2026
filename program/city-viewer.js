@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
-import { createSelfLocation } from "./self-location.js?v=19";
+import { createSelfLocation } from "./self-location.js?v=20";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -15,21 +15,40 @@ import { createSelfLocation } from "./self-location.js?v=19";
 const VERIFIED_NORTH = new Map([
   ["models/Asakusa-city-model.glb", 0],
   ["models/Kita-city-model.glb", 0],
+  // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
+  // and the file turns +Y into world -Z, so north is 0 like the other exports.
+  ["models/Kitami.glb", 0],
   ["models/Odaiba-satellite.glb", 0],
   ["models/Roppongi-city-model.glb", 0],
   ["models/Shibuya-city-model-complete.glb", 0],
   ["models/Shibuya-city-model.glb", 0],
   ["models/Shimokita-Senrogai-city-model.glb", 0],
+  // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
+  // and the file turns +Y into world -Z, so north is 0 like the other exports.
+  ["models/Shimokitazawa.glb", 0],
   ["models/Shinbashi-Shiodome-city-model.glb", 0],
   ["models/Shinjuku-city-model.glb", 0],
   ["models/Takanawa-Gateway-city-model.glb", 0],
   ["models/Takanawa-Gateway-city.glb", 0],
+  // Satellite ground has Tokyo Bay to the east, on the right of the texture.
+  // Texture top is mesh +Y, which this file turns into world -Z.
+  ["models/Takanawa-Gateway-textured-v3.glb", 0],
   ["models/Tokyo-Hibiya-Ginza.glb", 0],
+  // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
+  // and the file turns +Y into world -Z, so north is 0 like the other exports.
+  ["models/Toranomon Hills.glb", 0],
   ["models/Toranomon-city-model-complete.glb", 0],
   ["models/Toranomon-city-model.glb", 0],
 ]);
+function decodedModelPath(url) {
+  try {
+    return decodeURIComponent(new URL(url, document.baseURI).pathname);
+  } catch (e) {
+    return "";
+  }
+}
 function northForUrl(url) {
-  const path = new URL(url, document.baseURI).pathname;
+  const path = decodedModelPath(url);
   for (const [key, value] of VERIFIED_NORTH) {
     if (path.endsWith("/" + key)) return value;
   }
@@ -39,7 +58,7 @@ function northForUrl(url) {
 function modelKeyForUrl(url) {
   if (!url) return null;
   try {
-    const path = new URL(url, document.baseURI).pathname;
+    const path = decodedModelPath(url);
     const mark = "/models/";
     const at = path.lastIndexOf(mark);
     if (at < 0) return null;

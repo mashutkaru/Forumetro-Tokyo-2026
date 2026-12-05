@@ -4,7 +4,7 @@
 // The pulsing dot is updated from the viewer's existing render loop (tick).
 // This file does not start its own animation loop.
 
-import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=9";
+import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=10";
 
 // A phone can use GPS. A laptop often cannot, and a precise request then
 // fails even though a Wi-Fi position is available. Try precise first, then
