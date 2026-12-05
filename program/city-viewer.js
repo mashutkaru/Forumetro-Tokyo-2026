@@ -142,28 +142,50 @@ function create(mount) {
   const fill = new THREE.DirectionalLight(0xffffff, 0.28 * Math.PI);
   fill.position.set(-0.9, 0.55, -0.35);
   scene.add(fill);
+  // Used only by the urban-scan Takanawa Gateway 2 export. Off for every other model.
+  const ambient = new THREE.AmbientLight(0xffffff, 0);
+  scene.add(ambient);
   const defaultLights = {
     env: 0.7,
     hemi: hemi.intensity,
     key: key.intensity,
     fill: fill.intensity,
+    ambient: 0,
   };
-  // Both Takanawa Gateway models use light surface colors. A softer rig
+  // Both earlier Takanawa Gateway models use light surface colors. A softer rig
   // keeps them from turning white. Other models keep the original rig.
   const softLights = {
     env: 0.35,
     hemi: 0.22 * Math.PI,
     key: 0.5 * Math.PI,
     fill: 0.12 * Math.PI,
+    ambient: 0,
+  };
+  // The urban-scan export asks for ambient light plus one directional light.
+  // The room reflection is off so its metal settings do not wash the colors out.
+  const previewLights = {
+    env: 0,
+    hemi: 0,
+    key: 1.15,
+    fill: 0,
+    ambient: 0.62,
   };
 
   function applyLightRig(url) {
+    let path = "";
+    try {
+      path = decodeURIComponent(new URL(url, document.baseURI).pathname);
+    } catch (e) {
+      path = url;
+    }
+    const preview = path.endsWith("/Takanawa Gateway_3D.glb");
     const soft = /\/Takanawa-Gateway-city(?:-model)?\.glb(?:\?|$)/.test(url);
-    const rig = soft ? softLights : defaultLights;
+    const rig = preview ? previewLights : soft ? softLights : defaultLights;
     scene.environmentIntensity = rig.env;
     hemi.intensity = rig.hemi;
     key.intensity = rig.key;
     fill.intensity = rig.fill;
+    ambient.intensity = rig.ambient;
   }
 
   const controls = new OrbitControls(camera, canvas);

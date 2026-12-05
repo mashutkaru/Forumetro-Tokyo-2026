@@ -533,6 +533,12 @@ const days = [
         titleJa: "高輪ゲートウェイシティ",
         titleHe: "טקאנאווה גייטוויי סיטי",
       },
+      {
+        src: "../models/Takanawa%20Gateway_3D.glb?v=1",
+        title: "Takanawa Gateway 2",
+        titleJa: "高輪ゲートウェイ 2",
+        titleHe: "טקאנאווה גייטוויי 2",
+      },
     ],
   },
   {
