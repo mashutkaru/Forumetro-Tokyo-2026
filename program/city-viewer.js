@@ -142,7 +142,7 @@ function create(mount) {
   const fill = new THREE.DirectionalLight(0xffffff, 0.28 * Math.PI);
   fill.position.set(-0.9, 0.55, -0.35);
   scene.add(fill);
-  // Used only by the Takanawa Gateway 2 and Toranomon Hills 2 exports.
+  // Used only by the Takanawa Gateway 2 export.
   const ambient = new THREE.AmbientLight(0xffffff, 0);
   scene.add(ambient);
   const defaultLights = {
@@ -161,8 +161,10 @@ function create(mount) {
     fill: 0.12 * Math.PI,
     ambient: 0,
   };
-  // These urban-scan exports ask for ambient light plus one directional light.
-  // The room reflection is off so their metal settings do not wash the colors out.
+  // The Takanawa Gateway 2 export asks for ambient light plus one directional light.
+  // The room reflection is off so its metal settings do not wash the colors out.
+  // Toranomon Hills 2 uses the same light as Tokyo Station, so the ground stays white
+  // and the building edges read as contours.
   const previewLights = {
     env: 0,
     hemi: 0,
@@ -178,7 +180,7 @@ function create(mount) {
     } catch (e) {
       path = url;
     }
-    const preview = path.endsWith("/Takanawa-Gateway-textured-v3.glb") || path.endsWith("/Toranomon Hills.glb");
+    const preview = path.endsWith("/Takanawa-Gateway-textured-v3.glb");
     const soft = /\/Takanawa-Gateway-city(?:-model)?\.glb(?:\?|$)/.test(url);
     const rig = preview ? previewLights : soft ? softLights : defaultLights;
     scene.environmentIntensity = rig.env;
