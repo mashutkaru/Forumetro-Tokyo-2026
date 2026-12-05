@@ -528,7 +528,7 @@ const days = [
         titleHe: "טקאנאווה גייטוויי",
       },
       {
-        src: "../models/Takanawa-Gateway-city.glb?v=2",
+        src: "../models/Takanawa-Gateway-city.glb?v=3",
         title: "Takanawa Gateway City",
         titleJa: "高輪ゲートウェイシティ",
         titleHe: "טקאנאווה גייטוויי סיטי",

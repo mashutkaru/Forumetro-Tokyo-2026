@@ -148,13 +148,13 @@ function create(mount) {
     key: key.intensity,
     fill: fill.intensity,
   };
-  // This export's materials are very light. The shared rig clips them to white.
-  // Other models keep the original rig.
+  // Takanawa Gateway City has a photo on the ground and light building colors.
+  // A softer rig keeps those from turning white. Other models keep the original rig.
   const softLights = {
-    env: 0.18,
-    hemi: 0.1 * Math.PI,
-    key: 0.28 * Math.PI,
-    fill: 0.06 * Math.PI,
+    env: 0.35,
+    hemi: 0.22 * Math.PI,
+    key: 0.5 * Math.PI,
+    fill: 0.12 * Math.PI,
   };
 
   function applyLightRig(url) {
