@@ -480,7 +480,7 @@ const days = [
         titleHe: "אודאיבה",
       },
       {
-        src: "../models/Roppongi-city-model.glb?v=2",
+        src: "../models/Roppongi%202.glb?v=1",
         title: "Roppongi",
         titleJa: "六本木",
         titleHe: "רופונגי",
