@@ -4,7 +4,7 @@
 // The pulsing dot is updated from the viewer's existing render loop (tick).
 // This file does not start its own animation loop.
 
-import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=10";
+import { MODEL_GEO, isCalibrated, markerReady, classifyCoverage, isInsideCoverage, nearestPerimeter, wgs84ToWorld } from "./model-geo.js?v=11";
 
 // A phone can use GPS. A laptop often cannot, and a precise request then
 // fails even though a Wi-Fi position is available. Try precise first, then
@@ -188,6 +188,8 @@ export function createSelfLocation({
   let ring = null;
   let hereMap = null;
   let edgeRim = null;
+  let groundRoot = null;
+  let groundMeshes = null;
   let outsideAim = null;
   let freshTimer = 0;
   const ndc = new THREE.Vector3();
@@ -397,23 +399,72 @@ export function createSelfLocation({
     scene.add(group);
   }
 
-  function groundY(x, z) {
+  // Streets, parks and water. The gray base, buildings and trees are not
+  // the ground: a hit on the base would drop the pin underneath the model.
+  function isGroundMesh(obj) {
+    if (!obj.isMesh || obj.isInstancedMesh) return false;
+    const own = (obj.name || "").toLowerCase();
+    if (own === "skirt" || own === "rim" || own === "terrain_rim" || own === "edges") return false;
+    let node = obj;
+    while (node) {
+      const name = (node.name || "").toLowerCase();
+      if (name === "trees" || name === "buildings" || name === "public transport" || name.indexOf("transit") >= 0) return false;
+      if (name === "terrain" || name === "nature" || name === "ground") return true;
+      node = node.parent;
+    }
+    return own === "terrain";
+  }
+
+  function meshesForGround() {
     const root = getModelRoot();
     if (!root) return null;
-    const box = boundsOf(root);
-    if (!box || box.isEmpty()) return null;
-    const span = Math.max(box.max.y - box.min.y, 1);
-    origin.set(x, box.max.y + span + 10, z);
+    if (root !== groundRoot || !groundMeshes) {
+      groundRoot = root;
+      groundMeshes = [];
+      root.updateMatrixWorld(true);
+      root.traverse((obj) => {
+        if (isGroundMesh(obj)) groundMeshes.push(obj);
+      });
+    }
+    return groundMeshes;
+  }
+
+  function highestHit(x, z, meshes, top, depth) {
+    origin.set(x, top, z);
     raycaster.set(origin, down);
-    raycaster.far = origin.y - box.min.y + span + 20;
-    const hits = raycaster.intersectObject(root, true);
+    raycaster.far = depth;
+    const hits = raycaster.intersectObjects(meshes, false);
     let y = null;
     for (let i = 0; i < hits.length; i++) {
       const hy = hits[i].point.y;
-      if (Number.isFinite(hy) && (y === null || hy < y)) y = hy;
+      if (Number.isFinite(hy) && (y === null || hy > y)) y = hy;
     }
-    if (y === null) y = box.min.y;
     return y;
+  }
+
+  // Height of the visible ground at this spot. Once a person is inside the
+  // model radius, the pin uses this so it travels on the surface, including
+  // where the circle meets the vertical edge.
+  function groundY(x, z) {
+    const root = getModelRoot();
+    const meshes = meshesForGround();
+    if (!root || !meshes || !meshes.length) return null;
+    const box = boundsOf(root);
+    if (!box || box.isEmpty()) return null;
+    const top = box.max.y + 20;
+    const depth = top - box.min.y + 40;
+    let y = highestHit(x, z, meshes, top, depth);
+    if (y != null) return y;
+    const cx = (box.min.x + box.max.x) / 2;
+    const cz = (box.min.z + box.max.z) / 2;
+    const dx = cx - x;
+    const dz = cz - z;
+    const len = Math.hypot(dx, dz) || 1;
+    for (let d = 2; d <= 40; d += 2) {
+      y = highestHit(x + (dx / len) * d, z + (dz / len) * d, meshes, top, depth);
+      if (y != null) return y;
+    }
+    return null;
   }
 
   function place(world, accuracyM, metersPerUnit, kind) {
