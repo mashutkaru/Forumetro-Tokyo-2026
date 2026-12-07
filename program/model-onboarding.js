@@ -204,9 +204,10 @@ export function createModelOnboarding({ stage, guideBase }) {
       steps.appendChild(item);
     });
     img.alt = list.map(([action, gesture]) => `${t(action)}: ${t(gesture)}`).join(". ");
-    // The animations carry English labels. Elsewhere the localized list sits beside
-    // them. The mobile animation shows only the rotation step, so its list always shows.
-    const showSteps = reducedMotion() || lang() !== "en" || (mode || inputMode()) === "mobile";
+    // The animations carry English labels, so other languages get a localized list
+    // beside the desktop animation. The mobile animation stands alone. With reduced
+    // motion the list replaces the animation everywhere.
+    const showSteps = reducedMotion() || (lang() !== "en" && (mode || inputMode()) !== "mobile");
     layer.classList.toggle("has-steps", showSteps);
     layer.classList.toggle("is-static", reducedMotion());
   }
