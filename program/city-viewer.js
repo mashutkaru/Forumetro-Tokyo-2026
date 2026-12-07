@@ -4,6 +4,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
 import { createSelfLocation } from "./self-location.js?v=22";
+import { createModelOnboarding } from "./model-onboarding.js?v=1";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -257,6 +258,11 @@ function create(mount) {
     northDegrees: null
   });
 
+  const onboarding = createModelOnboarding({
+    stage,
+    guideBase: new URL("../images/", import.meta.url),
+  });
+
   selfLocation = createSelfLocation({
     THREE,
     scene,
@@ -439,6 +445,7 @@ function create(mount) {
     applyLightRig(url);
     selfLocation.bindModel(modelKeyForUrl(url), northForUrl(url));
     modelReady = false;
+    onboarding.setReady(false);
     currentUrl = url;
     compass.setNorthDegrees(northForUrl(url));
     const token = ++loadToken;
@@ -479,6 +486,7 @@ function create(mount) {
       return;
     }
     active = on;
+    onboarding.setActive(on);
     if (!active) {
       selfLocation.deactivate();
       return;
@@ -651,6 +659,7 @@ function create(mount) {
 
   function notifyReady() {
     const url = currentUrl;
+    onboarding.setReady(true);
     readyListeners.forEach((fn) => fn(url));
   }
 
@@ -712,6 +721,7 @@ function create(mount) {
   observer.observe(stage);
   const seen = new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
+    onboarding.setVisible(visible);
     kick();
   }, { threshold: 0.05 });
   seen.observe(root);
@@ -726,6 +736,7 @@ function create(mount) {
     setActive,
     setLocationTab(open) {
       if (selfLocation && selfLocation.setTabOpen) selfLocation.setTabOpen(open);
+      onboarding.setSectionOpen(open);
     },
     resize,
     refit() {
@@ -744,6 +755,7 @@ function create(mount) {
     },
     setControlsEnabled(enabled) {
       controls.enabled = Boolean(enabled);
+      onboarding.setControlsEnabled(enabled);
     },
     setViewState(state, options) {
       if (!state || !finiteTriple(state.position) || !finiteTriple(state.target)) return;
@@ -792,6 +804,8 @@ function create(mount) {
       return calibrationOverlay;
     },
     requestRender: kick,
+    showGestureGuide: onboarding.open,
+    hideGestureGuide: onboarding.close,
   };
 }
 

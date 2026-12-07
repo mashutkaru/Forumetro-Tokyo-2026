@@ -1,0 +1,361 @@
+/* Gesture onboarding for the 3D model viewer.
+   One instance per viewer stage. Preferences are global for the whole site:
+   - sessionStorage forumetro_3d_onboarding_shown: automatic onboarding already
+     appeared in this browser tab session.
+   - localStorage forumetro_3d_onboarding_dismissed: the visitor chose
+     "Don't show again". Automatic onboarding stays off; the help icon still works.
+   The layer never takes pointer, wheel or touch input: only the help icon and the
+   onboarding controls accept input, so the model can be practised on while the
+   animation plays. */
+
+const SESSION_KEY = "forumetro_3d_onboarding_shown";
+const DISMISS_KEY = "forumetro_3d_onboarding_dismissed";
+const FADE_MS = 300;
+
+const TEXT = {
+  title: { en: "How to use the 3D model", he: "כיצד להשתמש במודל התלת־ממדי", ja: "3Dモデルの使い方" },
+  gotIt: { en: "Got it", he: "הבנתי", ja: "わかりました" },
+  dontShow: { en: "Don't show again", he: "אל תציג שוב", ja: "今後表示しない" },
+  move: { en: "Move", he: "הזזה", ja: "移動" },
+  rotate: { en: "Rotate", he: "סיבוב", ja: "回転" },
+  zoom: { en: "Zoom in/out", he: "הגדלה והקטנה", ja: "拡大・縮小" },
+  leftDrag: { en: "Left-click + drag", he: "לחיצה שמאלית וגרירה", ja: "左クリック＋ドラッグ" },
+  rightDrag: { en: "Right-click + drag", he: "לחיצה ימנית וגרירה", ja: "右クリック＋ドラッグ" },
+  wheel: { en: "Scroll wheel", he: "גלגלת העכבר", ja: "スクロールホイール" },
+  pinch: { en: "Pinch with two fingers", he: "צביטה בשתי אצבעות", ja: "2本指でピンチ" },
+  twoFingers: { en: "Two fingers", he: "שתי אצבעות", ja: "2本指" },
+};
+
+// Steps in the order the supplied animations present them.
+const STEPS = {
+  desktop: [
+    ["move", "leftDrag"],
+    ["rotate", "rightDrag"],
+    ["zoom", "wheel"],
+  ],
+  mobile: [
+    ["zoom", "pinch"],
+    ["rotate", "twoFingers"],
+  ],
+};
+
+const GUIDES = {
+  desktop: { file: "3d-guide-desktop.gif", width: 362, height: 362 },
+  mobile: { file: "3d-guide-mobile.gif", width: 361, height: 271 },
+};
+
+function lang() {
+  const value = document.documentElement.lang;
+  return value === "he" || value === "ja" ? value : "en";
+}
+
+function t(key) {
+  const entry = TEXT[key];
+  return entry[lang()] || entry.en;
+}
+
+function storage(kind) {
+  try {
+    const store = window[kind];
+    const probe = "__forumetro_probe__";
+    store.setItem(probe, probe);
+    store.removeItem(probe);
+    return store;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Falls back to memory when storage is blocked (private mode, sandboxed iframe).
+const memory = {};
+function readFlag(kind, key) {
+  const store = storage(kind);
+  if (!store) return memory[kind + key] === "1";
+  try {
+    return store.getItem(key) === "1";
+  } catch (e) {
+    return memory[kind + key] === "1";
+  }
+}
+function writeFlag(kind, key, on) {
+  memory[kind + key] = on ? "1" : "";
+  const store = storage(kind);
+  if (!store) return;
+  try {
+    if (on) store.setItem(key, "1");
+    else store.removeItem(key);
+  } catch (e) {}
+}
+
+// Active input mechanism, shared by every viewer on the page. The most recent
+// pointer wins, so a touchscreen laptop gets the guide for whatever it was last
+// used with. Before any input, the primary pointer decides.
+let lastPointer = "";
+const inputListeners = new Set();
+function noteInput(type) {
+  const next = type === "touch" ? "mobile" : "desktop";
+  if (next === lastPointer) return;
+  lastPointer = next;
+  inputListeners.forEach((fn) => fn());
+}
+document.addEventListener("pointerdown", (event) => noteInput(event.pointerType), { capture: true, passive: true });
+document.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "mouse") noteInput("mouse");
+}, { capture: true, passive: true });
+document.addEventListener("touchstart", () => noteInput("touch"), { capture: true, passive: true });
+
+function inputMode() {
+  if (lastPointer) return lastPointer;
+  const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  const noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
+  return coarse || noHover ? "mobile" : "desktop";
+}
+
+const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+function reducedMotion() {
+  return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+}
+
+// One blob per animation, fetched once. Every opening gets a fresh object URL,
+// so the browser decodes the GIF again and playback starts from frame one.
+const blobs = {};
+function loadBlob(url) {
+  if (!blobs[url]) {
+    blobs[url] = fetch(url)
+      .then((response) => (response.ok ? response.blob() : null))
+      .catch(() => null);
+  }
+  return blobs[url];
+}
+
+const HELP_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/></svg>`;
+
+let uid = 0;
+
+export function createModelOnboarding({ stage, guideBase }) {
+  const id = "model-guide-" + ++uid;
+  const base = guideBase || new URL("../images/", import.meta.url);
+
+  const help = document.createElement("button");
+  help.type = "button";
+  help.className = "model-guide-help";
+  help.innerHTML = HELP_ICON;
+  help.setAttribute("aria-controls", id);
+  help.setAttribute("aria-expanded", "false");
+
+  const layer = document.createElement("div");
+  layer.className = "model-guide";
+  layer.id = id;
+  layer.hidden = true;
+  layer.setAttribute("role", "group");
+  layer.innerHTML = `
+    <div class="model-guide-inner">
+      <img class="model-guide-anim" alt="" decoding="async" draggable="false" />
+      <ul class="model-guide-steps"></ul>
+      <div class="model-guide-controls">
+        <label class="model-guide-check">
+          <input type="checkbox" />
+          <span class="model-guide-check-text"></span>
+        </label>
+        <button type="button" class="model-guide-ok"></button>
+      </div>
+    </div>
+  `;
+  const img = layer.querySelector(".model-guide-anim");
+  const steps = layer.querySelector(".model-guide-steps");
+  const check = layer.querySelector("input");
+  const checkText = layer.querySelector(".model-guide-check-text");
+  const ok = layer.querySelector(".model-guide-ok");
+
+  stage.appendChild(layer);
+  stage.appendChild(help);
+
+  const state = {
+    ready: false,
+    active: false,
+    visible: false,
+    sectionOpen: false,
+    controlsEnabled: true,
+  };
+  let open = false;
+  let mode = "";
+  let checkedAtOpen = false;
+  let objectUrl = "";
+  let playToken = 0;
+  let fadeTimer = 0;
+  let restarts = 0;
+
+  function paint() {
+    const title = t("title");
+    help.title = title;
+    help.setAttribute("aria-label", title);
+    layer.setAttribute("aria-label", title);
+    checkText.textContent = t("dontShow");
+    ok.textContent = t("gotIt");
+    const list = STEPS[mode || inputMode()];
+    steps.innerHTML = "";
+    list.forEach(([action, gesture]) => {
+      const item = document.createElement("li");
+      const name = document.createElement("strong");
+      name.textContent = t(action);
+      const how = document.createElement("span");
+      how.textContent = t(gesture);
+      item.append(name, how);
+      steps.appendChild(item);
+    });
+    img.alt = list.map(([action, gesture]) => `${t(action)}: ${t(gesture)}`).join(". ");
+    // The animations carry English labels. Elsewhere the localized list sits beside
+    // them. The mobile animation shows only the rotation step, so its list always shows.
+    const showSteps = reducedMotion() || lang() !== "en" || (mode || inputMode()) === "mobile";
+    layer.classList.toggle("has-steps", showSteps);
+    layer.classList.toggle("is-static", reducedMotion());
+  }
+
+  function releaseImage() {
+    playToken++;
+    img.removeAttribute("src");
+    if (objectUrl) {
+      URL.revokeObjectURL(objectUrl);
+      objectUrl = "";
+    }
+  }
+
+  function play() {
+    releaseImage();
+    const guide = GUIDES[mode];
+    layer.dataset.mode = mode;
+    img.width = guide.width;
+    img.height = guide.height;
+    layer.style.setProperty("--guide-ratio", `${guide.width} / ${guide.height}`);
+    layer.style.setProperty("--guide-aspect", String(guide.width / guide.height));
+    if (reducedMotion()) return;
+    const url = new URL(guide.file, base).href;
+    const token = playToken;
+    loadBlob(url).then((blob) => {
+      if (token !== playToken || !open) return;
+      if (blob) {
+        objectUrl = URL.createObjectURL(blob);
+        img.src = objectUrl;
+      } else {
+        img.src = url + (url.includes("?") ? "&" : "?") + "r=" + ++restarts;
+      }
+    });
+  }
+
+  function show(manual) {
+    window.clearTimeout(fadeTimer);
+    mode = inputMode();
+    checkedAtOpen = readFlag("localStorage", DISMISS_KEY);
+    check.checked = checkedAtOpen;
+    paint();
+    play();
+    open = true;
+    layer.hidden = false;
+    help.setAttribute("aria-expanded", "true");
+    // Force a style flush so the fade runs from zero.
+    void layer.offsetWidth;
+    layer.classList.add("is-open");
+    if (manual) ok.focus({ preventScroll: true });
+  }
+
+  function hide() {
+    if (!open) return;
+    open = false;
+    help.setAttribute("aria-expanded", "false");
+    const hadFocus = layer.contains(document.activeElement);
+    layer.classList.remove("is-open");
+    window.clearTimeout(fadeTimer);
+    fadeTimer = window.setTimeout(() => {
+      if (open) return;
+      layer.hidden = true;
+      releaseImage();
+    }, reducedMotion() ? 0 : FADE_MS);
+    if (hadFocus) help.focus({ preventScroll: true });
+  }
+
+  function confirm() {
+    writeFlag("sessionStorage", SESSION_KEY, true);
+    if (check.checked) writeFlag("localStorage", DISMISS_KEY, true);
+    // Only an explicit untick clears the saved choice. Reopening alone never does.
+    else if (checkedAtOpen) writeFlag("localStorage", DISMISS_KEY, false);
+    hide();
+  }
+
+  function viewerOpen() {
+    return state.active && state.visible && !document.hidden;
+  }
+
+  function evaluate() {
+    if (open && (!viewerOpen() || !state.ready)) {
+      hide();
+      return;
+    }
+    if (open) return;
+    if (!state.ready || !viewerOpen() || !state.sectionOpen || !state.controlsEnabled) return;
+    if (readFlag("sessionStorage", SESSION_KEY) || readFlag("localStorage", DISMISS_KEY)) return;
+    writeFlag("sessionStorage", SESSION_KEY, true);
+    show(false);
+  }
+
+  help.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (!state.ready) return;
+    if (open) hide();
+    else show(true);
+  });
+  help.addEventListener("pointerdown", (event) => event.stopPropagation());
+  ok.addEventListener("click", confirm);
+  layer.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    confirm();
+  });
+  // The controls must not start a pan or rotate when pressed.
+  layer.querySelector(".model-guide-controls").addEventListener("pointerdown", (event) => event.stopPropagation());
+
+  inputListeners.add(() => {
+    if (!open) {
+      paint();
+      return;
+    }
+    const next = inputMode();
+    if (next === mode) return;
+    mode = next;
+    paint();
+    play();
+  });
+
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  if (reducedMotionQuery && reducedMotionQuery.addEventListener) {
+    reducedMotionQuery.addEventListener("change", () => {
+      paint();
+      if (open) play();
+    });
+  }
+  document.addEventListener("visibilitychange", evaluate);
+
+  function setter(key) {
+    return (value) => {
+      const next = Boolean(value);
+      if (state[key] === next) return;
+      state[key] = next;
+      help.disabled = !state.ready;
+      evaluate();
+    };
+  }
+
+  help.disabled = true;
+  paint();
+
+  return {
+    setReady: setter("ready"),
+    setActive: setter("active"),
+    setVisible: setter("visible"),
+    setSectionOpen: setter("sectionOpen"),
+    setControlsEnabled: setter("controlsEnabled"),
+    open: () => state.ready && !open && show(true),
+    close: hide,
+    isOpen: () => open,
+  };
+}
