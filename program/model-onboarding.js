@@ -1,15 +1,17 @@
 /* Gesture onboarding for the 3D model viewer.
    One instance per viewer stage. Preferences are global for the whole site:
-   - sessionStorage forumetro_3d_onboarding_shown: automatic onboarding already
+   - sessionStorage forumetro_3d_onboarding_shown_v2: automatic onboarding already
      appeared in this browser tab session.
-   - localStorage forumetro_3d_onboarding_dismissed: the visitor chose
+   - localStorage forumetro_3d_onboarding_dismissed_v2: the visitor chose
      "Don't show again". Automatic onboarding stays off; the help icon still works.
    The layer never takes pointer, wheel or touch input: only the help icon and the
    onboarding controls accept input, so the model can be practised on while the
    animation plays. */
 
-const SESSION_KEY = "forumetro_3d_onboarding_shown";
-const DISMISS_KEY = "forumetro_3d_onboarding_dismissed";
+// v2 keys: flags saved before Dec 2026 (often from testing) are ignored, so every
+// visitor sees the guide again by default on their first model.
+const SESSION_KEY = "forumetro_3d_onboarding_shown_v2";
+const DISMISS_KEY = "forumetro_3d_onboarding_dismissed_v2";
 const FADE_MS = 300;
 
 const TEXT = {
