@@ -314,7 +314,7 @@ const days = [
       ["08:30–09:00", "Morning briefing", ""],
       [
         "09:00–09:45",
-        "Area Management",
+        "Area Management at Shiodome Sio-Site",
         "Lecture · Yuichiro Motoyama (本山雄一郎), Manager, Shiodome Sio-Site Town Management. Venue: hotel seminar room.",
       ],
       ["09:45–10:45", "Transfer to the Tokyo Metropolitan Government Building, Shinjuku", ""],
