@@ -4,7 +4,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
 import { createSelfLocation } from "./self-location.js?v=22";
-import { createModelOnboarding } from "./model-onboarding.js?v=2";
+import { createModelOnboarding } from "./model-onboarding.js?v=3";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.

@@ -41,7 +41,7 @@ const STEPS = {
 
 const GUIDES = {
   desktop: { file: "3d-guide-desktop.gif", width: 362, height: 362 },
-  mobile: { file: "3d-guide-mobile.gif", width: 361, height: 271 },
+  mobile: { file: "3d-guide-mobile.gif?v=2", width: 358, height: 268 },
 };
 
 function lang() {
