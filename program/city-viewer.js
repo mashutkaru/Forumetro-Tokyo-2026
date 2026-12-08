@@ -15,18 +15,14 @@ import { createModelOnboarding } from "./model-onboarding.js?v=4";
 // that rotation once inside model-geo.js and must not be rotated again.
 const VERIFIED_NORTH = new Map([
   ["models/Asakusa-city-model.glb", 0],
-  ["models/Kita-city-model.glb", 0],
   // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
   // and the file turns +Y into world -Z, so north is 0 like the other exports.
   ["models/Kitami.glb", 0],
   ["models/Odaiba-satellite.glb", 0],
-  ["models/Roppongi-city-model.glb", 0],
   // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
   // and the file turns +Y into world -Z, so north is 0 like the other exports.
   ["models/Roppongi 2.glb", 0],
   ["models/Shibuya-city-model-complete.glb", 0],
-  ["models/Shibuya-city-model.glb", 0],
-  ["models/Shimokita-Senrogai-city-model.glb", 0],
   // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
   // and the file turns +Y into world -Z, so north is 0 like the other exports.
   ["models/Shimokitazawa.glb", 0],
@@ -42,7 +38,6 @@ const VERIFIED_NORTH = new Map([
   // and the file turns +Y into world -Z, so north is 0 like the other exports.
   ["models/Toranomon Hills.glb", 0],
   ["models/Toranomon-city-model-complete.glb", 0],
-  ["models/Toranomon-city-model.glb", 0],
 ]);
 function decodedModelPath(url) {
   try {

@@ -72,7 +72,7 @@
     { id:"sc6", key:"yodfat_afek_arazi", nameEn:"Yodfat Afek Arazi", nameJa:"アフェク・アラジ・ヨドファト", nameHe:"", org:"NTA Metropolitan Mass Transit System Ltd.", orgJa:"NTA（テルアビブ都市圏交通公社）／取締役会会長", role:"Chair of the Board", roleJa:"", photo:"Yodfat Afek Arazi.jpg" },
     { id:"sc7", key:"sigal_gabai", nameEn:"Sigal Gabai", nameJa:"ガバイ・シガル", nameHe:"", org:"Israel", orgJa:"イスラエル", role:"Chair of the Metro Regulatory Committee", roleJa:"メトロ規制委員会委員長", photo:"Sigal Gabai.jpg" },
     { id:"sc4", key:"itamar_ben_meir", nameEn:"Itamar Ben Meir", nameJa:"ベン・メイル・イタマル", nameHe:"", org:"NTA Metropolitan Mass Transit System Ltd.", orgJa:"NTA（テルアビブ都市圏交通公社）／最高経営責任者（CEO）", role:"CEO", roleJa:"", photo:"Itamar Ben Meir.jpeg", photoVer:3 },
-    { id:"sc2", key:"hila_waxberg", nameEn:"Hila Wechsberg", nameJa:"ウェクスバーグ・ヒラ", nameHe:"", org:"NTA Metropolitan Mass Transit System Ltd.", orgJa:"NTA（テルアビブ都市圏交通公社）／地方自治体部門長", role:"Head of Local Authorities Division", roleJa:"", photo:"Hila Waxberg.png" },
+    { id:"sc2", key:"hila_waxberg", nameEn:"Hila Wechsberg", nameJa:"ウェクスバーグ・ヒラ", nameHe:"", org:"NTA Metropolitan Mass Transit System Ltd.", orgJa:"NTA（テルアビブ都市圏交通公社）／地方自治体部門長", role:"Head of Local Authorities Division", roleJa:"", photo:"Hila Waxberg.jpg" },
     { id:"sc3", key:"tal_granit", nameEn:"Tal Granit", nameJa:"グラニット・タル", nameHe:"", org:"Ministry of Transport and Road Safety", orgJa:"イスラエル運輸・道路安全省／国家メトロ庁", role:"Head of Budget Department", roleJa:"予算部長", photo:"Tal Granit.jpg", photoVer:3 }
   ];
 
@@ -82,10 +82,10 @@
   const PROGRAM_TEAM = [
     { id:"pt7", key:"ori_gil", nameEn:"Ori Gil", nameJa:"ギル・オリ", nameHe:"", org:"JDC-ELKA", orgJa:"JDC-ELKA／事務局長", role:"Director General", roleJa:"", photo:"Ori Gil.jpg" },
     { id:"pt1", key:"arch_ofer_bilik", nameEn:"Arch. Ofer Bilik", nameJa:"オフェル・ビリック", nameHe:"", org:"Architect, Urban Planner", orgJa:"建築家・都市計画家", role:"Delegation Coordinator", roleJa:"", photo:"Ofer Bilik.jpg" },
-    { id:"pt2", key:"dr_hadas_kushelevich", nameEn:"Dr. Hadas Kushelevich", nameJa:"クシェレビチ　ハダス", nameHe:"", org:"IJAC", orgJa:"特定非営利活動法人 日本・イスラエル学術文化振興協会／理事長 / 視察団のコーディネーター", role:"Delegation Coordinator", roleJa:"", photo:"Hadas_Kushelevich.png" },
-    { id:"pt3", key:"masha_robeen", nameEn:"Masha Robeen", nameJa:"マーシャ・ルビーン", nameHe:"", org:"Japan-Israel AgeTech", orgJa:"Japan–Israel AgeTech 創設者・プロダクトマネージャー", role:"Delegation Coordinator", roleJa:"", photo:"Masha_Robeen.png", backOrg:"Founder & Product Manager, Japan–Israel AgeTech" },
+    { id:"pt2", key:"dr_hadas_kushelevich", nameEn:"Dr. Hadas Kushelevich", nameJa:"クシェレビチ　ハダス", nameHe:"", org:"IJAC", orgJa:"特定非営利活動法人 日本・イスラエル学術文化振興協会／理事長 / 視察団のコーディネーター", role:"Delegation Coordinator", roleJa:"", photo:"Hadas_Kushelevich.jpg" },
+    { id:"pt3", key:"masha_robeen", nameEn:"Masha Robeen", nameJa:"マーシャ・ルビーン", nameHe:"", org:"Japan-Israel AgeTech", orgJa:"Japan–Israel AgeTech 創設者・プロダクトマネージャー", role:"Delegation Coordinator", roleJa:"", photo:"Masha_Robeen.jpg", backOrg:"Founder & Product Manager, Japan–Israel AgeTech" },
     { id:"pt4", key:"dror_manuel_tzipori", nameEn:"Dror Manuel Zipori", nameJa:"ツィポリ・ドロール・マヌエル", nameHe:"", org:"JDC-ELKA", orgJa:"JDC-ELKA／プログラム・ディレクター", role:"Program Director", roleJa:"", photo:"Dror Manuel Tzipori.jpg" },
-    { id:"pt5", key:"aluma_margalit_aviaz", nameEn:"Aluma Margalit Aviaz", nameJa:"マルガリット・アルマ・アヴィアズ", nameHe:"", org:"JDC-ELKA", orgJa:"JDC-ELKA／プログラム・コーディネーター", role:"Program Coordinator", roleJa:"", photo:"Aluma  Margalit Aviaz.png" },
+    { id:"pt5", key:"aluma_margalit_aviaz", nameEn:"Aluma Margalit Aviaz", nameJa:"マルガリット・アルマ・アヴィアズ", nameHe:"", org:"JDC-ELKA", orgJa:"JDC-ELKA／プログラム・コーディネーター", role:"Program Coordinator", roleJa:"", photo:"Aluma  Margalit Aviaz.jpg" },
     { id:"pt6", key:"chen_rosenak", nameEn:"Hen Roznek", nameJa:"ロズネク・ヘン", nameHe:"", org:"Publica / JDC-ELKA", orgJa:"パブリカ／JDC-ELKA／プログラム・ディレクター", role:"Program Director", roleJa:"", photo:"Chen Rosenak.jpg" }
   ];
   var PROGRAM_TEAM_ORDER = ["pt7", "pt4", "pt6", "pt5", "pt1", "pt2", "pt3"];

@@ -87,7 +87,6 @@ function uncalibrated() {
 
 export const MODEL_GEO = {
   "models/Asakusa-city-model.glb": uncalibrated(), // TODO(calibrate)
-  "models/Kita-city-model.glb": uncalibrated(), // TODO(calibrate)
   // Center and 1.17 km diameter are printed on this file's north-up urbanSCAN map. The mesh radius is 585 m, so one unit is one meter.
   "models/Kitami.glb": {
     anchorWorld: { x: 0, z: -14.662662506103516 },
@@ -194,7 +193,6 @@ export const MODEL_GEO = {
     ],
   },
   "models/Odaiba-satellite.glb": uncalibrated(), // TODO(calibrate)
-  "models/Roppongi-city-model.glb": uncalibrated(), // TODO(calibrate)
   // Center 35.6615°N 139.7318°E and a 1.00 km diameter are printed on this file's north-up urbanSCAN map. The mesh radius is 500 m, so one unit is one meter. Roppongi Station lands on the Hibiya line there.
   "models/Roppongi 2.glb": {
     anchorWorld: { x: 0, z: -3.4385547637939453 },
@@ -436,8 +434,6 @@ export const MODEL_GEO = {
       { lat: 35.65337357202827, lon: 139.7023871147216 },
     ],
   },
-  "models/Shibuya-city-model.glb": uncalibrated(), // TODO(calibrate)
-  "models/Shimokita-Senrogai-city-model.glb": uncalibrated(), // TODO(calibrate)
   // Center and 1.00 km diameter are printed on this file's north-up urbanSCAN map. The mesh radius is 500 m, so one unit is one meter.
   "models/Shimokitazawa.glb": {
     anchorWorld: { x: 0, z: -27.187360763549805 },
@@ -1491,7 +1487,6 @@ export const MODEL_GEO = {
       { lat: 35.66866490517755, lon: 139.74043318983686 },
     ],
   },
-  "models/Toranomon-city-model.glb": uncalibrated(), // TODO(calibrate)
 };
 
 function isNum(value) {
