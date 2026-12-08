@@ -19,6 +19,7 @@ const TEXT = {
   move: { en: "Move", he: "הזזה", ja: "移動" },
   rotate: { en: "Rotate", he: "סיבוב", ja: "回転" },
   zoom: { en: "Zoom in/out", he: "הגדלה והקטנה", ja: "拡大・縮小" },
+  zoomStep: { en: "Zoom In/Out", he: "הגדלה והקטנה", ja: "拡大・縮小" },
   leftDrag: { en: "Left-click + drag", he: "לחיצה שמאלית וגרירה", ja: "左クリック＋ドラッグ" },
   rightDrag: { en: "Right-click + drag", he: "לחיצה ימנית וגרירה", ja: "右クリック＋ドラッグ" },
   wheel: { en: "Scroll wheel", he: "גלגלת העכבר", ja: "スクロールホイール" },
@@ -41,7 +42,15 @@ const STEPS = {
 
 const GUIDES = {
   desktop: { file: "3d-guide-desktop.gif", width: 362, height: 362 },
-  mobile: { file: "3d-guide-mobile.gif?v=2", width: 358, height: 268 },
+  // The touch animation has no labels of its own. Its 16 frames x 380 ms are two
+  // steps of 8 frames, so the label above it changes every 3040 ms.
+  mobile: {
+    file: "3d-guide-mobile.gif?v=3",
+    width: 315,
+    height: 249,
+    steps: ["zoomStep", "rotate"],
+    stepMs: 3040,
+  },
 };
 
 function lang() {
@@ -150,6 +159,7 @@ export function createModelOnboarding({ stage, guideBase }) {
   layer.setAttribute("role", "group");
   layer.innerHTML = `
     <div class="model-guide-inner">
+      <p class="model-guide-step" aria-hidden="true" hidden><span class="model-guide-step-num"></span><span class="model-guide-step-text"></span></p>
       <img class="model-guide-anim" alt="" decoding="async" draggable="false" />
       <ul class="model-guide-steps"></ul>
       <div class="model-guide-controls">
@@ -162,6 +172,9 @@ export function createModelOnboarding({ stage, guideBase }) {
     </div>
   `;
   const img = layer.querySelector(".model-guide-anim");
+  const stepLabel = layer.querySelector(".model-guide-step");
+  const stepNum = layer.querySelector(".model-guide-step-num");
+  const stepText = layer.querySelector(".model-guide-step-text");
   const steps = layer.querySelector(".model-guide-steps");
   const check = layer.querySelector("input");
   const checkText = layer.querySelector(".model-guide-check-text");
@@ -184,6 +197,39 @@ export function createModelOnboarding({ stage, guideBase }) {
   let playToken = 0;
   let fadeTimer = 0;
   let restarts = 0;
+  let stepTimer = 0;
+  let stepStart = 0;
+  let stepIndex = 0;
+
+  function paintStep() {
+    const guide = GUIDES[mode];
+    if (!guide || !guide.steps) return;
+    stepNum.textContent = stepIndex + 1 + ".";
+    stepText.textContent = t(guide.steps[stepIndex]);
+  }
+
+  function stopSteps() {
+    window.clearTimeout(stepTimer);
+    stepTimer = 0;
+    stepLabel.hidden = true;
+  }
+
+  // Runs from the moment the animation starts playing, and works out each step from
+  // that start time, so the label stays in step with the loop instead of drifting.
+  function startSteps(guide) {
+    stopSteps();
+    if (!guide.steps || reducedMotion()) return;
+    stepStart = performance.now();
+    const loopMs = guide.stepMs * guide.steps.length;
+    const tick = () => {
+      const elapsed = (performance.now() - stepStart) % loopMs;
+      stepIndex = Math.floor(elapsed / guide.stepMs);
+      paintStep();
+      stepTimer = window.setTimeout(tick, guide.stepMs - (elapsed % guide.stepMs) + 15);
+    };
+    stepLabel.hidden = false;
+    tick();
+  }
 
   function paint() {
     const title = t("title");
@@ -191,6 +237,7 @@ export function createModelOnboarding({ stage, guideBase }) {
     help.setAttribute("aria-label", title);
     layer.setAttribute("aria-label", title);
     checkText.textContent = t("dontShow");
+    if (!stepLabel.hidden) paintStep();
     ok.textContent = t("gotIt");
     const list = STEPS[mode || inputMode()];
     steps.innerHTML = "";
@@ -214,6 +261,8 @@ export function createModelOnboarding({ stage, guideBase }) {
 
   function releaseImage() {
     playToken++;
+    stopSteps();
+    img.onload = null;
     img.removeAttribute("src");
     if (objectUrl) {
       URL.revokeObjectURL(objectUrl);
@@ -236,8 +285,10 @@ export function createModelOnboarding({ stage, guideBase }) {
       if (token !== playToken || !open) return;
       if (blob) {
         objectUrl = URL.createObjectURL(blob);
+        img.onload = () => startSteps(guide);
         img.src = objectUrl;
       } else {
+        img.onload = () => startSteps(guide);
         img.src = url + (url.includes("?") ? "&" : "?") + "r=" + ++restarts;
       }
     });
