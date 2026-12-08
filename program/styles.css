@@ -3913,11 +3913,51 @@ html.lang-he .live-badge {
 /* On mobile, sit lower in the stage, well below the distance note. The touch
    animation is light on a light model, so it is larger and fully opaque. */
 .model-guide[data-mode="mobile"] {
-  padding-top: 110px;
+  /* Clears the compass, so the step label sits under it, not beside it. */
+  padding-top: 124px;
+}
+
+/* Step label above the touch animation, in the style of the desktop animation's
+   own labels: a navy number disc in an outlined white pill. */
+.model-guide-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 3px 18px 3px 3px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(33, 79, 99, 0.12);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html.lang-he .model-guide-step {
+  padding: 3px 3px 3px 18px;
+}
+
+.model-guide-step[hidden] {
+  display: none;
+}
+
+.model-guide-step-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
 }
 
 .model-guide[data-mode="mobile"] .model-guide-anim {
-  width: min(70cqw, calc(100cqh * var(--guide-aspect, 1.33)));
+  width: min(70cqw, calc((100cqh - 48px) * var(--guide-aspect, 1.33)));
   opacity: 1;
 }
 
