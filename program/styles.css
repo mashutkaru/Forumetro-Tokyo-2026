@@ -3910,13 +3910,15 @@ html.lang-he .live-badge {
   user-select: none;
 }
 
-/* On mobile, start below the distance note at the top of the stage. */
+/* On mobile, sit lower in the stage, well below the distance note. The touch
+   animation is light on a light model, so it is larger and fully opaque. */
 .model-guide[data-mode="mobile"] {
-  padding-top: 72px;
+  padding-top: 110px;
 }
 
 .model-guide[data-mode="mobile"] .model-guide-anim {
-  width: min(50cqw, calc((100cqh - 64px) * var(--guide-aspect, 1.33)));
+  width: min(70cqw, calc((100cqh - 64px) * var(--guide-aspect, 1.33)));
+  opacity: 1;
 }
 
 .model-guide.has-steps .model-guide-anim {
@@ -3924,7 +3926,7 @@ html.lang-he .live-badge {
 }
 
 .model-guide.has-steps[data-mode="mobile"] .model-guide-anim {
-  width: min(50cqw, calc((100cqh - 134px) * var(--guide-aspect, 1.33)));
+  width: min(70cqw, calc((100cqh - 134px) * var(--guide-aspect, 1.33)));
 }
 
 .model-guide.is-static .model-guide-anim {
