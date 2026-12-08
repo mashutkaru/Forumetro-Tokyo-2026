@@ -3912,9 +3912,37 @@ html.lang-he .live-badge {
 
 /* On mobile, sit lower in the stage, well below the distance note. The touch
    animation is light on a light model, so it is larger and fully opaque. */
+/* On a phone the viewer is short, so the animation uses the full height from
+   the top. The step label sits on the left of the animation's top edge, clear
+   of the compass on the right. When the distance note shows at the top left,
+   everything starts below it. */
 .model-guide[data-mode="mobile"] {
-  /* Clears the compass, so the step label sits under it, not beside it. */
-  padding-top: 124px;
+  padding-top: 12px;
+}
+
+.city-viewer-stage:has(> .city-viewer-distance:not([hidden])) .model-guide[data-mode="mobile"] {
+  padding-top: 72px;
+}
+
+.model-guide[data-mode="mobile"] .model-guide-step {
+  align-self: flex-start;
+  gap: 8px;
+  padding: 2px 12px 2px 2px;
+  font-size: 14px;
+}
+
+html.lang-he .model-guide[data-mode="mobile"] .model-guide-step {
+  padding: 2px 2px 2px 12px;
+}
+
+.model-guide[data-mode="mobile"] .model-guide-step-num {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+
+html.lang-he .model-guide[data-mode="mobile"] .model-guide-step {
+  align-self: flex-end;
 }
 
 /* Step label above the touch animation, in the style of the desktop animation's
@@ -3957,7 +3985,7 @@ html.lang-he .model-guide-step {
 }
 
 .model-guide[data-mode="mobile"] .model-guide-anim {
-  width: min(70cqw, calc((100cqh - 48px) * var(--guide-aspect, 1.33)));
+  width: min(92cqw, calc((100cqh - 42px) * var(--guide-aspect, 1.33)));
   opacity: 1;
 }
 
@@ -3966,7 +3994,7 @@ html.lang-he .model-guide-step {
 }
 
 .model-guide.has-steps[data-mode="mobile"] .model-guide-anim {
-  width: min(70cqw, calc((100cqh - 74px) * var(--guide-aspect, 1.33)));
+  width: min(92cqw, calc((100cqh - 74px) * var(--guide-aspect, 1.33)));
 }
 
 .model-guide.is-static .model-guide-anim {
