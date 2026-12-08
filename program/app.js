@@ -3437,6 +3437,49 @@ function getMobileSectionScrollTop(section, mobileContent) {
   );
 }
 
+// Images and maps above the target (station maps in Location, for example) can
+// finish loading while the smooth scroll runs. That pushes the target down, and
+// the scroll stops short, inside the previous section. Keep correcting until the
+// section sits at the top, unless the person starts scrolling themselves.
+let mobileScrollSettle = null;
+function settleMobileScroll(section, mobileContent, sectionName) {
+  if (mobileScrollSettle) mobileScrollSettle.stop();
+  const started = performance.now();
+  let lastTop = -1;
+  let still = 0;
+  let timer = 0;
+  const stop = () => {
+    clearTimeout(timer);
+    ["touchstart", "wheel", "keydown"].forEach((type) => mobileContent.removeEventListener(type, stop));
+    if (mobileScrollSettle && mobileScrollSettle.stop === stop) mobileScrollSettle = null;
+  };
+  ["touchstart", "wheel", "keydown"].forEach((type) => mobileContent.addEventListener(type, stop, { passive: true }));
+  const tick = () => {
+    const now = mobileContent.scrollTop;
+    still = Math.abs(now - lastTop) < 1 ? still + 1 : 0;
+    lastTop = now;
+    if (still >= 2) {
+      const max = mobileContent.scrollHeight - mobileContent.clientHeight;
+      const want = Math.min(max, Math.max(0, getMobileSectionScrollTop(section, mobileContent)));
+      if (Math.abs(want - now) > 4) {
+        holdSectionSpy(sectionName);
+        mobileContent.scrollTo({ top: want, behavior: "auto" });
+        still = 0;
+      } else if (performance.now() - started > 1200) {
+        stop();
+        return;
+      }
+    }
+    if (performance.now() - started > 4000) {
+      stop();
+      return;
+    }
+    timer = setTimeout(tick, 120);
+  };
+  mobileScrollSettle = { stop };
+  timer = setTimeout(tick, 120);
+}
+
 function scrollToMobileSection(sectionName) {
   const mobileContent = document.querySelector(".m-content");
   const section = document.getElementById(`m-section-${sectionName}`);
@@ -3457,6 +3500,7 @@ function scrollToMobileSection(sectionName) {
 
     const top = Math.max(0, getMobileSectionScrollTop(section, mobileContent));
     mobileContent.scrollTo({ top, behavior: "smooth" });
+    settleMobileScroll(section, mobileContent, sectionName);
   };
 
   // Wait a frame so layout/maps settle, then scroll
