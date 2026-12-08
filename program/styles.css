@@ -3820,8 +3820,8 @@ html.lang-he .live-badge {
 .model-guide-help {
   position: absolute;
   z-index: 10;
-  top: 126px;
-  right: 38px;
+  right: 12px;
+  bottom: 12px;
   display: grid;
   place-items: center;
   width: 36px;
@@ -3872,8 +3872,8 @@ html.lang-he .live-badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* The bottom inset keeps the controls clear of the location status bar. */
-  padding: 12px 12px 52px;
+  /* The bottom inset leaves room for the controls pinned to the bottom edge. */
+  padding: 12px 12px 72px;
   container-type: size;
   opacity: 0;
   transition: opacity 300ms ease;
@@ -3901,7 +3901,7 @@ html.lang-he .live-badge {
    Height leaves room for the controls. */
 .model-guide-anim {
   display: block;
-  width: min(38cqw, calc((100cqh - 64px) * var(--guide-aspect, 1)));
+  width: min(38cqw, calc(100cqh * var(--guide-aspect, 1)));
   height: auto;
   aspect-ratio: var(--guide-ratio, 1 / 1);
   opacity: 0.85;
@@ -3917,16 +3917,16 @@ html.lang-he .live-badge {
 }
 
 .model-guide[data-mode="mobile"] .model-guide-anim {
-  width: min(70cqw, calc((100cqh - 64px) * var(--guide-aspect, 1.33)));
+  width: min(70cqw, calc(100cqh * var(--guide-aspect, 1.33)));
   opacity: 1;
 }
 
 .model-guide.has-steps .model-guide-anim {
-  width: min(38cqw, calc((100cqh - 104px) * var(--guide-aspect, 1)));
+  width: min(38cqw, calc((100cqh - 44px) * var(--guide-aspect, 1)));
 }
 
 .model-guide.has-steps[data-mode="mobile"] .model-guide-anim {
-  width: min(70cqw, calc((100cqh - 134px) * var(--guide-aspect, 1.33)));
+  width: min(70cqw, calc((100cqh - 74px) * var(--guide-aspect, 1.33)));
 }
 
 .model-guide.is-static .model-guide-anim {
@@ -3984,7 +3984,15 @@ html.lang-he .live-badge {
   font-size: 14px;
 }
 
+/* Pinned to the bottom of the model, centered, whatever the animation's size. */
 .model-guide-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  /* Keeps the controls clear of the help button in the corner. */
+  max-width: calc(100% - 104px);
+  white-space: nowrap;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4042,11 +4050,21 @@ html.lang-he .model-guide-controls {
     padding: 4px 10px;
     font-size: 12px;
   }
+  .model-guide-controls {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 4px 4px 4px 10px;
+  }
+  html.lang-he .model-guide-controls {
+    padding: 4px 10px 4px 4px;
+  }
   .model-guide-check {
+    gap: 6px;
     font-size: 12.5px;
   }
   .model-guide-ok {
     min-height: 34px;
+    padding: 6px 14px;
     font-size: 13px;
   }
 }
@@ -4055,4 +4073,23 @@ html.lang-he .model-guide-controls {
   .model-guide {
     transition: none;
   }
+}
+
+/* When the location status bar or the Allow location button shows at the bottom
+   of the stage, the controls and the help button sit just above them. */
+.city-viewer-stage:has(> .city-viewer-geo:not([hidden])) .model-guide {
+  padding-bottom: 112px;
+}
+
+.city-viewer-stage:has(> .city-viewer-geo:not([hidden])) .model-guide-controls,
+.city-viewer-stage:has(> .city-viewer-geo:not([hidden])) .model-guide-help {
+  bottom: 56px;
+}
+
+.city-viewer-stage:has(> .city-viewer-allow:not([hidden])) .model-guide {
+  padding-bottom: 148px;
+}
+
+.city-viewer-stage:has(> .city-viewer-allow:not([hidden])) .model-guide-controls {
+  bottom: 100px;
 }
