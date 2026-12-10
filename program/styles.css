@@ -4234,3 +4234,12 @@ html.lang-he .model-guide-controls {
   font-size: 14px;
   line-height: 1.5;
 }
+
+.speaker-card__photo--logo {
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #e3e8e5;
+}
