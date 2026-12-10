@@ -6,6 +6,7 @@ window.SPEAKERS = {
   forumetro: {
     kind: "org",
     initials: "FM",
+    photo: "../images/speakers/forumetro.png",
     name: { en: "Forumetro — JDC-ELKA", ja: "FORUMETRO（JDC-ELKA）", he: "פורומטרו — ג׳וינט אלכא" },
     role: { en: "Delegation team", ja: "視察団運営チーム", he: "צוות המשלחת" },
     bio: {
@@ -29,6 +30,7 @@ window.SPEAKERS = {
   morichi: {
     kind: "person",
     initials: "SM",
+    photo: "../images/speakers/morichi.png",
     name: { en: "Prof. Shigeru Morichi", ja: "森地茂 教授", he: "פרופ׳ שיגרו מוריצ׳י" },
     role: {
       en: "Professor Emeritus, GRIPS (National Graduate Institute for Policy Studies)",
@@ -44,6 +46,7 @@ window.SPEAKERS = {
   noyaki: {
     kind: "person",
     initials: "KN",
+    photo: "../images/speakers/noyaki.png",
     name: { en: "Kazufumi Noyaki", ja: "野焼計史", he: "קזופומי נויאקי" },
     role: {
       en: "President, Metro Development; former senior Tokyo Metro executive",
@@ -59,6 +62,7 @@ window.SPEAKERS = {
   "tokyo-metro": {
     kind: "org",
     initials: "TM",
+    photo: "../images/speakers/tokyo-metro.png",
     name: { en: "Tokyo Metro", ja: "東京メトロ", he: "טוקיו מטרו" },
     role: { en: "International Business Department and station specialists", ja: "国際事業部と駅運営の専門家", he: "המחלקה לעסקים בינלאומיים ומומחי תחנות" },
     bio: {
@@ -70,6 +74,7 @@ window.SPEAKERS = {
   "shibuya-city": {
     kind: "org",
     initials: "SC",
+    photo: "../images/speakers/shibuya-city.png",
     name: { en: "Shibuya City", ja: "渋谷区", he: "רובע שיבויה" },
     role: { en: "Machizukuri (urban development) team", ja: "まちづくり担当", he: "צוות המאצ׳יזוקורי (פיתוח עירוני)" },
     bio: {
@@ -81,6 +86,7 @@ window.SPEAKERS = {
   tokyu: {
     kind: "org",
     initials: "TK",
+    photo: "../images/speakers/tokyu.png",
     name: { en: "Tokyu Corporation", ja: "東急", he: "תאגיד טוקיו" },
     role: { en: "Rail, real estate and urban development", ja: "鉄道・不動産・まちづくり", he: "רכבות, נדל״ן ופיתוח עירוני" },
     bio: {
@@ -92,6 +98,7 @@ window.SPEAKERS = {
   edakubo: {
     kind: "person",
     initials: "TE",
+    photo: "../images/speakers/edakubo.png",
     name: { en: "Tatsuya Edakubo", ja: "枝久保達也", he: "טטסויה אדקובו" },
     role: { en: "Railway journalist and urban transport historian", ja: "鉄道ジャーナリスト・都市交通史研究家", he: "עיתונאי רכבות והיסטוריון של תחבורה עירונית" },
     bio: {
@@ -114,6 +121,7 @@ window.SPEAKERS = {
   toei: {
     kind: "org",
     initials: "TO",
+    photo: "../images/speakers/toei.png",
     name: { en: "Toei Transportation", ja: "東京都交通局（都営）", he: "טואיי (Toei)" },
     role: { en: "Public transport operator of the Tokyo Metropolitan Government", ja: "東京都の公営交通事業者", he: "מפעילת התחבורה הציבורית של ממשלת מטרופולין טוקיו" },
     bio: {
@@ -125,6 +133,7 @@ window.SPEAKERS = {
   "oc-global": {
     kind: "org",
     initials: "OC",
+    photo: "../images/speakers/oc-global.png",
     name: { en: "OC Global (Oriental Consultants Global)", ja: "オリエンタルコンサルタンツグローバル", he: "OC Global (Oriental Consultants Global)" },
     role: { en: "Engineering and planning consultancy", ja: "建設コンサルタント", he: "חברת ייעוץ להנדסה ותכנון" },
     bio: {
@@ -136,6 +145,7 @@ window.SPEAKERS = {
   embassy: {
     kind: "org",
     initials: "IL",
+    photo: "../images/speakers/embassy.png",
     name: { en: "Embassy of Israel in Japan", ja: "駐日イスラエル大使館", he: "שגרירות ישראל ביפן" },
     role: { en: "Reception with the Israeli Ambassador to Japan", ja: "駐日イスラエル大使によるレセプション", he: "קבלת פנים עם שגריר ישראל ביפן" },
     bio: {
@@ -147,6 +157,7 @@ window.SPEAKERS = {
   setagaya: {
     kind: "org",
     initials: "SG",
+    photo: "../images/speakers/setagaya.png",
     name: { en: "Setagaya City", ja: "世田谷区", he: "רובע סטגאיה" },
     role: { en: "Kitazawa District Machizukuri Division", ja: "北沢総合支所 街づくり課", he: "אגף המאצ׳יזוקורי של מחוז קיטאזאווה" },
     bio: {
@@ -158,6 +169,7 @@ window.SPEAKERS = {
   odakyu: {
     kind: "org",
     initials: "OD",
+    photo: "../images/speakers/odakyu.png",
     name: { en: "Odakyu Electric Railway", ja: "小田急電鉄", he: "אודקיו (Odakyu)" },
     role: { en: "Private railway and neighborhood development", ja: "私鉄・沿線まちづくり", he: "רכבת פרטית ופיתוח שכונות" },
     bio: {
@@ -169,6 +181,7 @@ window.SPEAKERS = {
   "jr-east": {
     kind: "org",
     initials: "JR",
+    photo: "../images/speakers/jr-east.png",
     name: { en: "JR East", ja: "JR東日本", he: "JR East" },
     role: { en: "Takanawa Gateway City team", ja: "高輪ゲートウェイシティ担当", he: "צוות Takanawa Gateway City" },
     bio: {
@@ -180,6 +193,7 @@ window.SPEAKERS = {
   "chuo-city": {
     kind: "org",
     initials: "CC",
+    photo: "../images/speakers/chuo-city.png",
     name: { en: "Chūō City", ja: "中央区", he: "רובע צ׳ואו" },
     role: { en: "Urban Planning Division", ja: "都市整備部", he: "אגף התכנון העירוני" },
     bio: {

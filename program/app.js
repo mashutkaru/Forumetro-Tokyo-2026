@@ -1856,7 +1856,7 @@ function renderSpeakerCards(speakers) {
     .map((speaker) => {
       const name = escapeScheduleText(speakerText(speaker.name));
       const avatar = speaker.photo
-        ? `<img class="speaker-card__photo" src="${speaker.photo}" alt="${name}" loading="lazy" decoding="async" />`
+        ? `<img class="speaker-card__photo${speaker.kind === "org" ? " speaker-card__photo--logo" : ""}" src="${speaker.photo}" alt="${name}" loading="lazy" decoding="async" />`
         : `<span class="speaker-card__photo speaker-card__photo--initials${speaker.kind === "org" ? " speaker-card__photo--org" : ""}" aria-hidden="true">${escapeScheduleText(speaker.initials || "")}</span>`;
       return `
         <div class="speaker-card">
