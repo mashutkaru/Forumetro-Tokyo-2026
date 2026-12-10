@@ -142,17 +142,17 @@ const days = [
     theme:
       "The morning looks at how Tokyo's rail network was planned and financed, then follows a station from platform to street at Toranomon Hills. The afternoon is a technical session with Tokyo Metro, then a short visit to Tokyo Station.",
     tip: "The morning lecture is at Villa Fontaine Grand Tokyo Shiodome. The Toranomon Hills walk follows the route from the platform to the street.",
-    notesExtra: "Lunch is still to be confirmed. The Tokyo Metro session is at Vision Center Tokyo Toranomon.",
+    notesExtra: "Lunch is at RITUEL Toranomon Hills. The Tokyo Metro session is at Vision Center Tokyo Toranomon.",
     items: [
-      ["LECTURE", "Professor Shigeru Morichi, 09:00–10:00", ICONS.presentation],
-      ["STATION", "Toranomon Hills with Kazufumi Noyaki, 10:30–12:30", ICONS.train],
+      ["LECTURE", "Professor Shigeru Morichi, 09:00–09:45", ICONS.presentation],
+      ["STATION", "Toranomon Hills with Kazufumi Noyaki, 10:30–12:00", ICONS.train],
       ["TOKYO METRO", "Vision Center Toranomon, 14:00–16:00", ICONS.hub],
       ["TOKYO STATION", "Art walk and time to look around, 16:30–17:45", ICONS.museum],
     ],
     program: [
       ["08:30–09:00", "Morning briefing", ""],
       [
-        "09:00–10:00",
+        "09:00–09:45",
         "Tokyo's Metropolitan Railway Network: Evolution, Structure and Urban Development",
         "Lecture · Professor Shigeru Morichi. English. Venue: Villa Fontaine Grand Tokyo Shiodome. Professor Morichi specializes in transportation policy and national development planning. He began his career at Japanese National Railways and later served as president of the Institute for Transport Policy Studies.",
         [
@@ -163,11 +163,11 @@ const days = [
       ],
       [
         "10:00–10:30",
-        "Transfer to Toranomon Hills Station",
-        "",
+        "Expert briefing",
+        "Kazufumi Noyaki introduces Toranomon Hills Station and the redevelopment around it before the walk.",
       ],
       [
-        "10:30–12:30",
+        "10:30–12:00",
         "Toranomon Hills Station: Architecture, Engineering and Urban Redevelopment",
         "Expert-led station walk · Kazufumi Noyaki. Japanese, with interpretation. Kazufumi Noyaki formerly led Tokyo Metro's department for construction and infrastructure improvements. At Toranomon Hills, he will trace the route from platform to street to show how the station fits into the surrounding redevelopment.",
         [
@@ -177,15 +177,15 @@ const days = [
         ],
       ],
       [
-        "12:30–13:30",
+        "12:00–13:30",
         "Lunch",
-        "Venue to be confirmed",
+        "RITUEL Toranomon Hills",
       ],
       ["13:30–14:00", "Transfer to Vision Center Tokyo Toranomon", ""],
       [
         "14:00–16:00",
         "Passenger Circulation, Station Operations and Overnight Maintenance",
-        "Technical session · Tokyo Metro. Japanese, with interpretation. Venue: Vision Center Tokyo Toranomon. Tokyo Metro's station teams manage passenger flows throughout the operating day. A representative will explain how staff anticipate crowding and schedule maintenance between the last train and the first.",
+        "Technical session · Tokyo Metro. Japanese, with interpretation. Venue: Vision Center Tokyo Toranomon (T-LITE), 5F, Room 503. Tokyo Metro's station teams manage passenger flows throughout the operating day. A representative will explain how staff anticipate crowding and schedule maintenance between the last train and the first.",
         [
           ["", "Station staff responsibilities throughout the operating day", ""],
           ["", "Managing passenger flows at ticket gates, on platforms and through transfer passages", ""],
@@ -233,7 +233,7 @@ const days = [
     items: [
       ["SHIBUYA CITY", "Machizukuri lecture, 10:00–12:00", ICONS.presentation],
       ["TOKYU", "Lecture 13:30–14:30, station walk 14:30–16:30", ICONS.building],
-      ["COMMUTE", "Tatsuya Edakubo, 16:30–18:00", ICONS.train],
+      ["COMMUTE", "Yutenji with Tatsuya Edakubo, 16:30–18:00", ICONS.train],
     ],
     program: [
       ["08:30–09:00", "Morning briefing", ""],
@@ -273,7 +273,7 @@ const days = [
       [
         "16:30–18:00",
         "Station and Neighborhood Life: The Everyday Suburban Commute",
-        "Expert-led station walk · Tatsuya Edakubo. Japanese, with interpretation. Railway journalist Tatsuya Edakubo examines suburban rail from the passenger's perspective. The walk follows a commuter's route between station and neighborhood to explore how daily journeys shape local life.",
+        "Expert-led walk at Yutenji Station · Tatsuya Edakubo. Japanese, with interpretation. Railway journalist Tatsuya Edakubo examines suburban rail from the passenger's perspective. The walk follows a commuter's route between station and neighborhood to explore how daily journeys shape local life.",
         [
           ["", "Commuters' daily routines, from the walk to the station to the journey home", ""],
           ["", "Passenger customs on busy platforms and trains, from queueing to boarding a crowded carriage", ""],
@@ -345,7 +345,7 @@ const days = [
       ],
       ["14:30–15:00", "Transfer to the Israeli Embassy and security screening", ""],
       ["15:30–16:00", "Official reception", "Israeli Ambassador to Japan"],
-      ["16:00–17:00", "Group activity", ""],
+      ["16:00–17:00", "Group activity", "Discussion, reflection and lessons learned"],
     ],
     lines: ["yamanote"],
     stations: ["shinjuku", "tochomae"],
@@ -627,17 +627,17 @@ const daysJa = [
     theme:
       "午前は、東京の鉄道網がどのように計画され、建設費が賄われてきたかを学び、虎ノ門ヒルズでホームから街路まで駅のつながりをたどります。午後は東京メトロの技術セッションのあと、東京駅を短く訪れます。",
     tip: "午前の講演はヴィラフォンテーヌグランド東京汐留です。虎ノ門ヒルズの視察は、ホームから街路までの経路をたどります。",
-    notesExtra: "昼食の会場は未定です。東京メトロのセッションはビジョンセンター東京虎ノ門です。",
+    notesExtra: "昼食はRITUEL 虎ノ門ヒルズです。東京メトロのセッションはビジョンセンター東京虎ノ門です。",
     items: [
-      ["講演", "森地茂教授、09:00–10:00"],
-      ["駅", "野焼計史と虎ノ門ヒルズ、10:30–12:30"],
+      ["講演", "森地茂教授、09:00–09:45"],
+      ["駅", "野焼計史と虎ノ門ヒルズ、10:30–12:00"],
       ["東京メトロ", "ビジョンセンター虎ノ門、14:00–16:00"],
       ["東京駅", "アートウォークと自由見学、16:30–17:45"],
     ],
     program: [
       ["08:30–09:00", "朝の事前説明", ""],
       [
-        "09:00–10:00",
+        "09:00–09:45",
         "東京の都市鉄道網：成り立ち、構造、都市開発",
         "講演 · 森地茂教授。英語。会場：ヴィラフォンテーヌグランド東京汐留。森地教授は交通政策と国土計画を専門とします。日本鉄道に勤務したのち、運輸政策研究機構の会長を務めました。",
         [
@@ -648,11 +648,11 @@ const daysJa = [
       ],
       [
         "10:00–10:30",
-        "虎ノ門ヒルズ駅へ移動",
-        "",
+        "専門家による事前説明",
+        "野焼計史が、視察の前に虎ノ門ヒルズ駅と周辺の再開発を紹介します。",
       ],
       [
-        "10:30–12:30",
+        "10:30–12:00",
         "虎ノ門ヒルズ駅：建築、エンジニアリング、都市再開発",
         "専門家による駅の徒歩視察 · 野焼計史。日本語、通訳つき。野焼計史は、東京メトロで建設と基盤整備を担う部門を率いていました。虎ノ門ヒルズでは、ホームから街路までの経路をたどり、駅が周辺の再開発にどう納まるかを示します。",
         [
@@ -662,15 +662,15 @@ const daysJa = [
         ],
       ],
       [
-        "12:30–13:30",
+        "12:00–13:30",
         "昼食",
-        "会場は未定",
+        "RITUEL 虎ノ門ヒルズ",
       ],
       ["13:30–14:00", "ビジョンセンター東京虎ノ門へ移動", ""],
       [
         "14:00–16:00",
         "乗客の流れ、駅の運営、夜間の保守",
-        "技術セッション · 東京メトロ。日本語、通訳つき。会場：ビジョンセンター東京虎ノ門。東京メトロの駅員は、営業時間を通して乗客の流れを扱います。担当者は、混雑を見込んだ人員配置と、終電から始発までの間に行う保守作業の組み立てを説明します。",
+        "技術セッション · 東京メトロ。日本語、通訳つき。会場：ビジョンセンター東京虎ノ門（T-LITE）5階、503会議室。東京メトロの駅員は、営業時間を通して乗客の流れを扱います。担当者は、混雑を見込んだ人員配置と、終電から始発までの間に行う保守作業の組み立てを説明します。",
         [
           ["", "営業時間を通した駅員の役割", ""],
           ["", "改札、ホーム、乗り換え通路での乗客の流れの管理", ""],
@@ -694,7 +694,7 @@ const daysJa = [
     items: [
       ["渋谷区", "まちづくりの講演、10:00–12:00"],
       ["東急", "講演 13:30–14:30、駅の視察 14:30–16:30"],
-      ["通勤", "枝久保達也、16:30–18:00"],
+      ["通勤", "祐天寺、枝久保達也、16:30–18:00"],
     ],
     program: [
       ["08:30–09:00", "朝の事前説明", ""],
@@ -734,7 +734,7 @@ const daysJa = [
       [
         "16:30–18:00",
         "駅とまちの暮らし：郊外鉄道の日常",
-        "専門家による駅の徒歩視察 · 枝久保達也。日本語、通訳つき。鉄道ジャーナリストの枝久保達也は、乗客の目線から郊外鉄道を見ています。駅とまちのあいだの通勤経路を歩き、日々の移動が地域の暮らしをどうかたちづくるかを探ります。",
+        "専門家による祐天寺駅の徒歩視察 · 枝久保達也。日本語、通訳つき。鉄道ジャーナリストの枝久保達也は、乗客の目線から郊外鉄道を見ています。駅とまちのあいだの通勤経路を歩き、日々の移動が地域の暮らしをどうかたちづくるかを探ります。",
         [
           ["", "駅までの徒歩から帰宅まで、定期利用者の一日の流れ", ""],
           ["", "混んだホームと車内でのならび方、列への入り方などの乗車の習慣", ""],
@@ -747,27 +747,30 @@ const daysJa = [
   {
     w: "木",
     title: "大都市を動かす：公共交通、計画、政策",
-    city: "都営交通、東京都、新宿、イスラエル大使館",
+    city: "汐留、東京都庁、新宿、イスラエル大使館",
     theme:
-      "都営交通と東京都から、公営事業者がサービスをどう運行するか、都が都市全体の交通計画をどう調整するかを聞きます。午後は新宿駅の南口とバスタ新宿を歩き、そのあと駐日イスラエル大使のレセプションとグループでの話し合いがあります。",
+      "午前は汐留シオサイトのエリアマネジメントから始まり、東京都庁へ移動して、都営交通の担当者から公営事業者がサービスをどう運営しているかを聞きます。午後は新宿駅とバスタ新宿を歩き、そのあと駐日イスラエル大使のレセプションとグループ活動があります。",
     tip: "昼食はヒルトン東京です。大使館のレセプションの前に保安検査の時間を見てください。",
-    notesExtra: "講演は都庁前／新宿の近くです。レセプションは駐日イスラエル大使を迎えて行います。",
+    notesExtra: "最初の講演はホテルのセミナールームです。都営交通の講演は東京都庁で行います。レセプションは駐日イスラエル大使を迎えて行います。",
     items: [
-      ["都営", "公営事業者、10:00–11:00"],
-      ["東京都", "都市の交通計画、11:00–12:00"],
+      ["シオサイト", "エリアマネジメント、09:00–09:45"],
+      ["都営", "公営事業者、11:00–12:00"],
       ["昼食", "ヒルトン東京、12:00–13:00"],
-      ["新宿", "南口とバスタ、13:30–15:00"],
-      ["大使館", "レセプション、16:00–17:00"],
+      ["新宿", "駅とバスタ、13:00–14:30"],
+      ["大使館", "レセプション、15:30–16:00"],
     ],
     program: [
-      ["07:15–08:15", "朝食", ""],
-      ["08:15–08:45", "朝の事前説明", ""],
-      ["08:45–09:30", "都庁前／新宿近くの講演会場へ移動", ""],
-      ["09:30–10:00", "到着と紹介", ""],
+      ["08:30–09:00", "朝の事前説明", ""],
       [
-        "10:00–11:00",
+        "09:00–09:45",
+        "汐留シオサイトのエリアマネジメント",
+        "講演 · 本山雄一郎、汐留シオサイト・タウンマネージメント マネージャー。会場：ホテルのセミナールーム。",
+      ],
+      ["09:45–10:45", "新宿の東京都庁へ移動", ""],
+      [
+        "11:00–12:00",
         "公営交通事業者の課題",
-        "講演 · 都営交通。日本語、通訳つき。都営交通は東京都のために地下鉄とバスを運行しています。担当者は、公営であることで可能になることと、他の事業者との協力が欠かせない点を話します。",
+        "講演 · 都営交通。日本語、通訳つき。会場：東京都庁。都営交通は東京都のために地下鉄とバスを運行しています。担当者は、公営であることで可能になることと、他の事業者との協力が欠かせない点を話します。",
         [
           ["", "公営の交通ネットワークを運営する利点と課題", ""],
           ["", "乗換駅でのバスと地下鉄の調整", ""],
@@ -775,24 +778,13 @@ const daysJa = [
         ],
       ],
       [
-        "11:00–12:00",
-        "都市の交通計画と調整",
-        "講演 · 東京都。日本語、通訳つき。東京都の計画担当者が、交通への投資案が広域の優先事業から地区の事業になる過程を説明します。鉄道の計画と駅周辺の土地利用をつなぐ判断をたどります。",
-        [
-          ["", "国の政策から都の戦略、区の計画へと下りる計画の階層", ""],
-          ["", "事業を進めるうえでの都、区、鉄道事業者の役割", ""],
-          ["", "事業が区境をまたぐときの土地利用と駅へのアクセスの調整", ""],
-        ],
-      ],
-      [
         "12:00–13:00",
         "昼食",
         "ヒルトン東京",
       ],
-      ["13:00–13:30", "新宿の徒歩視察の出発点へ移動", ""],
       [
-        "13:30–15:00",
-        "新宿駅南口とバスタ新宿",
+        "13:00–14:30",
+        "新宿駅とバスタ新宿",
         "専門家による駅の徒歩視察 · OC Global。日本語、通訳つき。日本国有鉄道の民営化のあと、新宿駅南口周辺の旧鉄道用地がどう再開発されたかをたどります。バスタ新宿では、鉄道駅から高速バス乗り場までの乗客の経路を歩きます。",
         [
           ["", "旧鉄道用地の再開発", ""],
@@ -800,9 +792,9 @@ const daysJa = [
           ["", "駅周辺を通る歩行者のつながり", ""],
         ],
       ],
-      ["15:00–16:00", "イスラエル大使館へ移動、保安検査", ""],
-      ["16:00–17:00", "公式レセプション", "駐日イスラエル大使"],
-      ["17:00–18:00", "グループ活動", "話し合い、振り返り、得られたこと"],
+      ["14:30–15:00", "イスラエル大使館へ移動、保安検査", ""],
+      ["15:30–16:00", "公式レセプション", "駐日イスラエル大使"],
+      ["16:00–17:00", "グループ活動", "話し合い、振り返り、得られたこと"],
     ],
   },
   {
@@ -988,17 +980,17 @@ const daysHe = [
     theme:
       "הבוקר בוחן כיצד תוכננה ומומנה רשת הרכבות של טוקיו, ואז עוקב אחר תחנה מהרציף אל הרחוב בטורנומון הילס. אחר הצהריים מפגש מקצועי עם טוקיו מטרו, ואחר כך ביקור קצר בתחנת טוקיו.",
     tip: "הרצאת הבוקר מתקיימת ב-Villa Fontaine Grand Tokyo Shiodome. הסיור בטורנומון הילס עוקב אחר המסלול מהרציף אל הרחוב.",
-    notesExtra: "מקום ארוחת הצהריים טרם נקבע. המפגש עם טוקיו מטרו מתקיים ב-Vision Center Tokyo Toranomon.",
+    notesExtra: "ארוחת הצהריים ב-RITUEL Toranomon Hills. המפגש עם טוקיו מטרו מתקיים ב-Vision Center Tokyo Toranomon.",
     items: [
-      ["הרצאה", "פרופ׳ שיגרו מוריצ׳י, 09:00–10:00"],
-      ["תחנה", "טורנומון הילס עם קזופומי נויאקי, 10:30–12:30"],
+      ["הרצאה", "פרופ׳ שיגרו מוריצ׳י, 09:00–09:45"],
+      ["תחנה", "טורנומון הילס עם קזופומי נויאקי, 10:30–12:00"],
       ["טוקיו מטרו", "Vision Center טורנומון, 14:00–16:00"],
       ["תחנת טוקיו", "סיור אמנות וזמן חופשי, 16:30–17:45"],
     ],
     program: [
       ["08:30–09:00", "תדרוך בוקר", ""],
       [
-        "09:00–10:00",
+        "09:00–09:45",
         "רשת הרכבות המטרופולינית של טוקיו: התפתחות, מבנה ופיתוח עירוני",
         "הרצאה · פרופ׳ שיגרו מוריצ׳י. באנגלית. מקום: Villa Fontaine Grand Tokyo Shiodome. פרופ׳ מוריצ׳י מתמחה במדיניות תחבורה ובתכנון פיתוח ברמה הלאומית. הוא החל את דרכו בחברת הרכבות הלאומית של יפן ובהמשך כיהן כנשיא המכון לחקר מדיניות התחבורה.",
         [
@@ -1009,11 +1001,11 @@ const daysHe = [
       ],
       [
         "10:00–10:30",
-        "מעבר לתחנת טורנומון הילס",
-        "",
+        "תדרוך מומחה",
+        "קזופומי נויאקי מציג את תחנת טורנומון הילס ואת הפיתוח סביבה לפני הסיור.",
       ],
       [
-        "10:30–12:30",
+        "10:30–12:00",
         "תחנת טורנומון הילס: אדריכלות, הנדסה ופיתוח עירוני",
         "סיור מקצועי בתחנה בהדרכת קזופומי נויאקי. ביפנית, עם תרגום. קזופומי נויאקי עמד בעבר בראש המחלקה לבנייה ולשדרוג תשתיות בחברת טוקיו מטרו. בתחנת טורנומון הילס הוא יוביל את המשתתפים מהרציף אל הרחוב ויראה כיצד התחנה משתלבת במתחם המתחדש סביבה.",
         [
@@ -1023,15 +1015,15 @@ const daysHe = [
         ],
       ],
       [
-        "12:30–13:30",
+        "12:00–13:30",
         "ארוחת צהריים",
-        "המקום טרם נקבע",
+        "RITUEL Toranomon Hills",
       ],
       ["13:30–14:00", "מעבר אל Vision Center Tokyo Toranomon", ""],
       [
         "14:00–16:00",
         "תנועת נוסעים, תפעול התחנה ועבודות תחזוקה בלילה",
-        "מפגש מקצועי · טוקיו מטרו. ביפנית, עם תרגום. מקום: Vision Center Tokyo Toranomon. צוותי התחנות של טוקיו מטרו מנהלים את תנועת הנוסעים לאורך יום הפעילות. נציג החברה יסביר כיצד הצוותים נערכים לעומסים ומתזמנים עבודות תחזוקה בין הרכבת האחרונה בלילה לראשונה בבוקר.",
+        "מפגש מקצועי · טוקיו מטרו. ביפנית, עם תרגום. מקום: Vision Center Tokyo Toranomon (T-LITE), קומה 5, חדר 503. צוותי התחנות של טוקיו מטרו מנהלים את תנועת הנוסעים לאורך יום הפעילות. נציג החברה יסביר כיצד הצוותים נערכים לעומסים ומתזמנים עבודות תחזוקה בין הרכבת האחרונה בלילה לראשונה בבוקר.",
         [
           ["", "תחומי האחריות של צוות התחנה לאורך יום הפעילות", ""],
           ["", "ניהול תנועת הנוסעים בשערי הכרטוס, ברציפים ובמעברי ההחלפה", ""],
@@ -1055,7 +1047,7 @@ const daysHe = [
     items: [
       ["רובע שיבויה", "הרצאה על מאצ׳יזוקורי, 10:00–12:00"],
       ["טוקיו", "הרצאה 13:30–14:30, סיור 14:30–16:30"],
-      ["נסיעה יומית", "טטסויה אדקובו, 16:30–18:00"],
+      ["נסיעה יומית", "יוטנג׳י עם טטסויה אדקובו, 16:30–18:00"],
     ],
     program: [
       ["08:30–09:00", "תדרוך בוקר", ""],
@@ -1095,7 +1087,7 @@ const daysHe = [
       [
         "16:30–18:00",
         "חיי התחנה והשכונה: הנסיעה היומיומית בפרברים",
-        "סיור מקצועי בתחנה בהדרכת טטסויה אדקובו. ביפנית, עם תרגום. טטסויה אדקובו, עיתונאי המתמחה ברכבות, בוחן את הרכבת הפרברית מנקודת מבטם של הנוסעים. הסיור יתחקה אחר המסלול שבין השכונה לתחנה ויבחן כיצד הנסיעה היומיומית מעצבת את החיים המקומיים.",
+        "סיור מקצועי בתחנת יוטנג׳י בהדרכת טטסויה אדקובו. ביפנית, עם תרגום. טטסויה אדקובו, עיתונאי המתמחה ברכבות, בוחן את הרכבת הפרברית מנקודת מבטם של הנוסעים. הסיור יתחקה אחר המסלול שבין השכונה לתחנה ויבחן כיצד הנסיעה היומיומית מעצבת את החיים המקומיים.",
         [
           ["", "שגרת הנוסעים הקבועים, מההליכה לתחנה ועד הדרך הביתה", ""],
           ["", "תרבות הנסיעה ברציפים ובקרונות עמוסים, מהעמידה בתור ועד העלייה לקרון צפוף", ""],
@@ -1108,41 +1100,34 @@ const daysHe = [
   {
     w: "ה׳",
     title: "ניהול המטרופולין: תחבורה ציבורית, תכנון ומדיניות",
-    city: "טואי, ממשלת המטרופולין של טוקיו, שינג׳וקו ושגרירות ישראל",
+    city: "שיודומה, בניין ממשלת המטרופולין של טוקיו, שינג׳וקו ושגרירות ישראל",
     theme:
-      "טואי וממשלת המטרופולין של טוקיו מביאות שתי נקודות מבט: איך מפעיל ציבורי מנהל את שירותיו, ואיך הממשל המטרופוליני מתאם את תכנון התחבורה. אחר הצהריים סיור ביציאה הדרומית של שינג׳וקו ובבוסטה, ואחר כך קבלת פנים עם שגריר ישראל ודיון קבוצתי.",
+      "הבוקר נפתח בניהול אזורי במתחם Shiodome Sio-Site, וממשיך לבניין ממשלת המטרופולין של טוקיו, שם צוות טואי יסביר כיצד מפעיל ציבורי מנהל את שירותיו. אחר הצהריים סיור בתחנת שינג׳וקו ובבוסטה שינג׳וקו, ואחר כך קבלת פנים עם שגריר ישראל ופעילות קבוצתית.",
     tip: "ארוחת הצהריים בהילטון טוקיו. יש להשאיר זמן לבידוק הביטחוני לפני קבלת הפנים בשגרירות.",
-    notesExtra: "ההרצאות מתקיימות ליד טוצ׳ומאה / שינג׳וקו. קבלת הפנים היא עם שגריר ישראל ביפן.",
+    notesExtra: "ההרצאה הראשונה מתקיימת בחדר הסמינרים של המלון. הרצאת טואי מתקיימת בבניין ממשלת המטרופולין. קבלת הפנים היא עם שגריר ישראל ביפן.",
     items: [
-      ["טואי", "מפעיל ציבורי, 10:00–11:00"],
-      ["הממשל המטרופוליני", "תכנון מטרופוליני, 11:00–12:00"],
+      ["Sio-Site", "ניהול אזורי, 09:00–09:45"],
+      ["טואי", "מפעיל ציבורי, 11:00–12:00"],
       ["צהריים", "הילטון טוקיו, 12:00–13:00"],
-      ["שינג׳וקו", "היציאה הדרומית ובוסטה, 13:30–15:00"],
-      ["שגרירות", "קבלת פנים, 16:00–17:00"],
+      ["שינג׳וקו", "התחנה ובוסטה, 13:00–14:30"],
+      ["שגרירות", "קבלת פנים, 15:30–16:00"],
     ],
     program: [
-      ["07:15–08:15", "ארוחת בוקר", ""],
-      ["08:15–08:45", "תדרוך בוקר", ""],
-      ["08:45–09:30", "מעבר למקום ההרצאות ליד טוצ׳ומאה / שינג׳וקו", ""],
-      ["09:30–10:00", "הגעה והיכרות", ""],
+      ["08:30–09:00", "תדרוך בוקר", ""],
       [
-        "10:00–11:00",
+        "09:00–09:45",
+        "ניהול אזורי ב-Shiodome Sio-Site",
+        "הרצאה · יואיצ׳ירו מוטויאמה (本山雄一郎), מנהל Shiodome Sio-Site Town Management. מקום: חדר הסמינרים של המלון.",
+      ],
+      ["09:45–10:45", "מעבר לבניין ממשלת המטרופולין של טוקיו בשינג׳וקו", ""],
+      [
+        "11:00–12:00",
         "האתגרים של רשות תחבורה ציבורית",
-        "הרצאה · טואי (Toei). ביפנית, עם תרגום. טואי מפעילה קווי מטרו ואוטובוסים מטעם ממשלת מטרופולין טוקיו. נציג הרשות ידון באפשרויות שמקנה הבעלות הציבורית ובתחומים שבהם טואי תלויה בשיתוף פעולה עם מפעילים אחרים.",
+        "הרצאה · צוות טואי (Toei). ביפנית, עם תרגום. מקום: בניין ממשלת המטרופולין של טוקיו. טואי מפעילה קווי מטרו ואוטובוסים עבור ממשלת המטרופולין. הנציג יסביר מה מתאפשר בזכות הבעלות הציבורית והיכן טואי תלויה בשיתוף פעולה עם מפעילים אחרים.",
         [
           ["", "היתרונות והאתגרים בהפעלת רשת תחבורה בבעלות ציבורית", ""],
           ["", "תיאום שירותי האוטובוסים והמטרו בתחנות מעבר", ""],
-          ["", "שיתוף פעולה עם חברות רכבת אחרות בתכנון קישורים ובמסירת מידע לנוסעים", ""],
-        ],
-      ],
-      [
-        "11:00–12:00",
-        "תכנון תחבורה מטרופוליני ותיאום",
-        "הרצאה · ממשלת מטרופולין טוקיו. ביפנית, עם תרגום. נציג צוות התכנון המטרופוליני יסביר כיצד השקעה בתחבורה שזוהתה כעדיפות אזורית מתגבשת לכדי מיזם מקומי. המפגש יתמקד בהחלטות המחברות בין תכנון הרכבת לבין שימושי הקרקע סביב התחנות.",
-        [
-          ["", "מדרג התכנון – ממדיניות ארצית דרך אסטרטגיה מטרופולינית ועד לתוכניות הרבעים", ""],
-          ["", "תפקידי הממשל המטרופוליני, הרבעים ומפעילי הרכבות בקידום מיזם תחבורתי", ""],
-          ["", "תיאום שימושי קרקע ודרכי גישה לתחנה במיזמים החוצים גבולות בין רבעים", ""],
+          ["", "שיתוף פעולה עם חברות רכבת אחרות בקישורים ובמידע לנוסעים", ""],
         ],
       ],
       [
@@ -1150,20 +1135,19 @@ const daysHe = [
         "ארוחת צהריים",
         "הילטון טוקיו",
       ],
-      ["13:00–13:30", "מעבר לנקודת ההתחלה של הסיור בשינג׳וקו", ""],
       [
-        "13:30–15:00",
-        "תחנת שינג׳וקו – היציאה הדרומית ומסוף האוטובוסים בוסטה",
-        "סיור מקצועי בתחנה · OC Global. ביפנית, עם תרגום. הסיור יבחן כיצד פותחו מחדש שטחי הרכבת סביב היציאה הדרומית של תחנת שינג׳וקו בעקבות הפרטת חברת הרכבות הלאומית של יפן. בבוסטה שינג׳וקו יעברו המשתתפים במסלול הנוסע מתחנת הרכבת אל מסוף האוטובוסים הבין־עירוניים.",
+        "13:00–14:30",
+        "תחנת שינג׳וקו ובוסטה שינג׳וקו",
+        "סיור מקצועי בתחנה · OC Global. ביפנית, עם תרגום. הסיור עוקב אחר הפיתוח מחדש של שטחי הרכבת לשעבר סביב היציאה הדרומית של שינג׳וקו לאחר הפרטת הרכבות הלאומיות של יפן. בבוסטה שינג׳וקו נלך בדרכו של נוסע מתחנת הרכבת אל מסוף האוטובוסים הבין־עירוניים.",
         [
           ["", "פיתוח מחדש של שטחים ששימשו בעבר את הרכבת", ""],
           ["", "התמצאות בדרך מרציפי הרכבת למסוף האוטובוסים הבין־עירוניים", ""],
           ["", "רציפות מסלולי ההליכה ברחבי מתחם התחנה", ""],
         ],
       ],
-      ["15:00–16:00", "מעבר לשגרירות ישראל ובידוק ביטחוני", ""],
-      ["16:00–17:00", "קבלת פנים רשמית", "שגריר ישראל ביפן"],
-      ["17:00–18:00", "פעילות קבוצתית", "דיון, רפלקציה ולקחים"],
+      ["14:30–15:00", "מעבר לשגרירות ישראל ובידוק ביטחוני", ""],
+      ["15:30–16:00", "קבלת פנים רשמית", "שגריר ישראל ביפן"],
+      ["16:00–17:00", "פעילות קבוצתית", "דיון, רפלקציה ולקחים"],
     ],
   },
   {
@@ -1852,9 +1836,47 @@ function renderScheduleBadge(link) {
   return `<a class="badge badge-link" href="${link}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
 
+function sessionSpeakers(time) {
+  const day = days[currentDayIndex];
+  const map = (window.SESSION_SPEAKERS || {})[day && day.d] || {};
+  const people = window.SPEAKERS || {};
+  return (map[time] || []).map((id) => people[id]).filter(Boolean);
+}
+
+function speakerText(field) {
+  if (!field) return "";
+  if (typeof field === "string") return field;
+  return field[programLang] || field.en || "";
+}
+
+function renderSpeakerCards(speakers) {
+  if (!speakers.length) return "";
+  const heading = programLang === "he" ? "מי נפגוש" : programLang === "ja" ? "登壇者・訪問先" : "Who we meet";
+  const cards = speakers
+    .map((speaker) => {
+      const name = escapeScheduleText(speakerText(speaker.name));
+      const avatar = speaker.photo
+        ? `<img class="speaker-card__photo" src="${speaker.photo}" alt="${name}" loading="lazy" decoding="async" />`
+        : `<span class="speaker-card__photo speaker-card__photo--initials${speaker.kind === "org" ? " speaker-card__photo--org" : ""}" aria-hidden="true">${escapeScheduleText(speaker.initials || "")}</span>`;
+      return `
+        <div class="speaker-card">
+          ${avatar}
+          <div class="speaker-card__body">
+            <strong class="speaker-card__name">${name}</strong>
+            <span class="speaker-card__role">${escapeScheduleText(speakerText(speaker.role))}</span>
+            <p class="speaker-card__bio">${escapeScheduleText(speakerText(speaker.bio))}</p>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+  return `<div class="speaker-cards"><p class="speaker-cards__heading">${heading}</p>${cards}</div>`;
+}
+
 function mobileScheduleHasDetails(entry) {
-  const [, , label, plan, link] = entry;
+  const [time, , label, plan, link] = entry;
   if (link) return true;
+  if (sessionSpeakers(time).length) return true;
   if (label && String(label).trim()) return true;
   if (!Array.isArray(plan) || plan.length === 0) return false;
 
@@ -1898,6 +1920,7 @@ function renderMobileScheduleEntry(entry) {
   const planHtml = hasDetails ? renderSchedulePlanBlock(plan, { mobile: true }) : "";
   const badgeHtml = renderScheduleBadge(link);
   const labelHtml = scheduleLabelHtml(label);
+  const speakerHtml = hasDetails ? renderSpeakerCards(sessionSpeakers(time)) : "";
 
   const headContent = `
     <span class="m-schedule-item__head">
@@ -1925,6 +1948,7 @@ function renderMobileScheduleEntry(entry) {
       <div class="m-schedule-item__details" hidden>
         ${labelHtml}
         ${planHtml}
+        ${speakerHtml}
         ${badgeHtml ? `<div class="m-schedule-item__actions">${badgeHtml}</div>` : ""}
       </div>
     </div>
@@ -1951,8 +1975,15 @@ function renderScheduleEntry(entry) {
   return renderMobileScheduleEntry(entry);
 }
 
+function dayQuestion(day) {
+  const question = (window.DAY_QUESTIONS || {})[day.d];
+  if (!question) return "";
+  const label = programLang === "he" ? "מה נחפש?" : programLang === "ja" ? "注目したい問い" : "What are we looking for?";
+  return `${label} ${question[programLang] || question.en}`;
+}
+
 function getDayNotes(day) {
-  return day.notesExtra ? `${day.theme}\n\n${day.notesExtra}` : day.theme;
+  return [day.theme, day.notesExtra, dayQuestion(day)].filter(Boolean).join("\n\n");
 }
 
 function stationName(station) {
