@@ -1545,7 +1545,7 @@ function runTests() {
     console.assert(Boolean(byId(`m-section-${name}`)), `Missing #m-section-${name}`);
   });
   console.assert(Boolean(byId("page-lines")), "Missing #page-lines");
-  console.assert((window.LINE_PROFILES || []).length === 8, "Line info should list eight lines");
+  console.assert((window.LINE_PROFILES || []).length === 10, "Line info should list ten lines");
 }
 
 function getDesktopScroller() {
@@ -2019,6 +2019,8 @@ const LINE_NAME_PAGES = {
   "Odawara Line": "odakyu",
   Odawara: "odakyu",
   "Asakusa Line": "asakusa",
+  "Yurikamome Line": "yurikamome",
+  "Chūō Rapid": "chuo",
   Asakusa: "asakusa",
 };
 
@@ -2625,6 +2627,9 @@ function lineIconSvg(line) {
   }
   if (line.id === "yamanote") {
     return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="${color}" stroke-width="8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#111">JY</text></svg>`;
+  }
+  if (line.id === "chuo") {
+    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="${color}" stroke-width="8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#111">JC</text></svg>`;
   }
   const size = code.length > 1 ? 18 : 28;
   return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${color}"/><circle cx="32" cy="32" r="20.5" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="800" fill="#111">${code}</text></svg>`;
