@@ -283,7 +283,7 @@ const days = [
       ["18:00–18:15", "Daily recap", ""],
     ],
     lines: ["ginza", "toyoko", "hibiya", "yamanote"],
-    stations: ["shibuya"],
+    stations: ["shibuya", "yutenji"],
     models: [
       {
         src: "../models/Shibuya-city-model-complete.glb?v=1",

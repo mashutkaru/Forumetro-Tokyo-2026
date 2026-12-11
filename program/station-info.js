@@ -155,6 +155,15 @@ window.STATION_PROFILES = {
     body: "SIO-SITE is the Shiodome redevelopment district, built on the former Shiodome freight yard where Japan’s first railway terminal, Shimbashi Station, opened in 1872. Its blocks include Caretta Shiodome, Shiodome City Center, the Nippon TV Tower, Shiodome Media Tower and the Italia-gai quarter. Raised pedestrian decks link the towers to Shiodome Station on the Toei Ōedo and Yurikamome lines and to JR, Ginza Line and Asakusa Line Shimbashi.",
     rows: [],
   },
+  yutenji: {
+    name: "Yūtenji",
+    nameJa: "祐天寺",
+    nameHe: "יוטנג'י",
+    sign: "祐天寺",
+    map: "station-maps/yutenji.jpg",
+    body: "Yūtenji Station is a neighborhood station on the Tōkyū Tōyoko Line in Meguro, between Shibuya and Yokohama. It is served by the Tōyoko Line only.",
+    rows: [],
+  },
   tochomae: {
     name: "Tochōmae",
     nameJa: "都庁前",
