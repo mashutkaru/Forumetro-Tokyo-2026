@@ -131,7 +131,7 @@ window.LINE_PROFILES = [
     id: "odakyu",
     code: "OH",
     color: "#2B5DAA",
-    map: "line-maps/odakyu.jpg",
+    map: "line-maps/odakyu.jpg?v=2",
     label: "ODAKYU ODAWARA LINE | 小田急小田原線 (OH)",
     intro: "Opened in 1927 as a private railway from central Tokyo toward the western suburbs and Odawara. It mixes local urban trains, express commuting and longer-distance Romancecar limited expresses. The decades-long grade-separation and four-track project through Setagaya removed level crossings, moved Shimokitazawa’s platforms underground and freed space for new public routes and neighborhood development.",
     rows: [
@@ -203,7 +203,7 @@ window.LINE_PROFILES = [
     id: "yurikamome",
     code: "U",
     color: "#00A0E9",
-    map: "line-maps/yurikamome.jpg",
+    map: "line-maps/yurikamome.jpg?v=2",
     label: "YURIKAMOME LINE | ゆりかもめ (U)",
     intro: "Tokyo’s automated waterfront transit system opened in 1995 and reached Toyosu in 2006. Its elevated guideway links Shimbashi, Shiodome, Odaiba and Toyosu, crossing the Rainbow Bridge. It shows how driverless transit supports the development of new urban districts.",
     rows: [
