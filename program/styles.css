@@ -4243,3 +4243,154 @@ html.lang-he .model-guide-controls {
   box-sizing: border-box;
   border: 1px solid #e3e8e5;
 }
+
+/* Mobile 3D Models tab (#m-section-model exists only in the mobile layout). */
+#m-section-model {
+  padding: 12px 4px 4px;
+}
+
+/* The selected Program tab already says "3D Models". Kept for screen readers. */
+#m-section-model > h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.m-model-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 4px 8px;
+}
+
+.m-model-head[hidden],
+.m-model-head__more[hidden] {
+  display: none;
+}
+
+.m-model-head__title {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.m-model-head__more {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.m-model-head__chev {
+  display: inline-block;
+  color: var(--navy);
+  font-weight: 900;
+}
+
+html.lang-he .m-model-head__chev {
+  transform: scaleX(-1);
+}
+
+#m-section-model .city-model-picker {
+  flex-wrap: nowrap;
+  margin: 0;
+  padding: 2px 4px 4px;
+  scroll-padding-inline: 12px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+#m-section-model .city-model-picker::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade the edges that have chips hidden past them. */
+#m-section-model .city-model-picker {
+  --fade-left: #000;
+  --fade-right: #000;
+  -webkit-mask-image: linear-gradient(to right, var(--fade-left), #000 36px, #000 calc(100% - 36px), var(--fade-right));
+  mask-image: linear-gradient(to right, var(--fade-left), #000 36px, #000 calc(100% - 36px), var(--fade-right));
+}
+
+#m-section-model .city-model-picker.fade-start:not(.is-rtl),
+#m-section-model .city-model-picker.fade-end.is-rtl {
+  --fade-left: transparent;
+}
+
+#m-section-model .city-model-picker.fade-end:not(.is-rtl),
+#m-section-model .city-model-picker.fade-start.is-rtl {
+  --fade-right: transparent;
+}
+
+.m-model-head__more.is-back .m-model-head__chev {
+  transform: scaleX(-1);
+}
+
+html.lang-he .m-model-head__more.is-back .m-model-head__chev {
+  transform: none;
+}
+
+#m-section-model .city-model-chip {
+  white-space: nowrap;
+  font-size: 15px;
+  padding: 8px 18px;
+}
+
+#m-section-model .city-model-caption {
+  margin: 0 4px 0;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+#m-section-model .city-viewer {
+  margin: 10px 0 0;
+}
+
+/* Taller stage, so the touch guide can be large. Fullscreen keeps its own sizing. */
+#m-section-model .city-viewer:not(:fullscreen):not(.is-pseudo-fullscreen) .city-viewer-stage,
+html.is-mobile-embed #m-section-model .city-viewer:not(:fullscreen):not(.is-pseudo-fullscreen) .city-viewer-stage {
+  height: calc(100dvh - 210px);
+  min-height: 380px;
+  max-height: 640px;
+}
+
+/* Frame-addressable touch guide: one frame of the 16-frame strip at a time. */
+.model-guide-hand {
+  display: block;
+  width: min(72cqw, calc((100cqh - 56px) * 1.265));
+  aspect-ratio: 315 / 249;
+  background-repeat: no-repeat;
+  background-size: 1600% 100%;
+  pointer-events: none;
+}
+
+.model-guide-hand[hidden],
+.model-guide.is-static .model-guide-hand {
+  display: none;
+}
+
+/* The step label and hand start below the compass and location note. */
+.model-guide[data-mode="mobile"],
+.city-viewer-stage:has(> .city-viewer-distance:not([hidden])) .model-guide[data-mode="mobile"] {
+  padding-top: 124px;
+}
+
+.model-guide[data-mode="mobile"] .model-guide-inner {
+  align-self: flex-start;
+}
+
+.model-guide[data-mode="mobile"] .model-guide-step,
+html.lang-he .model-guide[data-mode="mobile"] .model-guide-step {
+  align-self: center;
+}
+
+.model-guide-anim[hidden] {
+  display: none;
+}

@@ -52,8 +52,35 @@ const GUIDES = {
     height: 249,
     steps: ["zoomStep", "rotate"],
     stepMs: 3040,
+    // The same 16 frames side by side, so a frame can be picked to match the
+    // camera instead of letting the GIF run on its own clock.
+    frames: "3d-guide-mobile-frames.png?v=1",
   },
 };
+
+// Synchronized touch demo: each step runs DEMO_STEP_MS. One eased value v
+// (0 -> 1 -> 0) drives both the hand frame and the viewer camera, so the
+// fingers and the city always move together.
+const DEMO_STEP_MS = 6000;
+// How far apart the fingers are (zoom) or how far the hand has turned (rotate)
+// in each of the 8 frames of a step, read off the artwork. 1 = the peak frame.
+const FRAME_CURVES = [
+  [0, 0.2, 0.55, 0.9, 1, 0.6, 0.2, 0],
+  [0, 0.25, 0.55, 0.85, 1, 0.7, 0.35, 0],
+];
+function demoValue(p) {
+  return 0.5 - 0.5 * Math.cos(2 * Math.PI * p);
+}
+function frameFor(step, p, v) {
+  const curve = FRAME_CURVES[step];
+  const from = p < 0.5 ? 0 : 4;
+  const to = p < 0.5 ? 4 : 7;
+  let best = from;
+  for (let i = from; i <= to; i++) {
+    if (Math.abs(curve[i] - v) < Math.abs(curve[best] - v)) best = i;
+  }
+  return step * 8 + best;
+}
 
 function lang() {
   const value = document.documentElement.lang;
@@ -143,7 +170,7 @@ const HELP_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
 
 let uid = 0;
 
-export function createModelOnboarding({ stage, guideBase }) {
+export function createModelOnboarding({ stage, guideBase, onDemoFrame, onDemoEnd }) {
   const id = "model-guide-" + ++uid;
   const base = guideBase || new URL("../images/", import.meta.url);
 
@@ -163,6 +190,7 @@ export function createModelOnboarding({ stage, guideBase }) {
     <div class="model-guide-inner">
       <p class="model-guide-step" aria-hidden="true" hidden><span class="model-guide-step-num"></span><span class="model-guide-step-text"></span></p>
       <img class="model-guide-anim" alt="" decoding="async" draggable="false" />
+      <div class="model-guide-hand" role="img" hidden></div>
       <ul class="model-guide-steps"></ul>
       <div class="model-guide-controls">
         <label class="model-guide-check">
@@ -174,6 +202,7 @@ export function createModelOnboarding({ stage, guideBase }) {
     </div>
   `;
   const img = layer.querySelector(".model-guide-anim");
+  const hand = layer.querySelector(".model-guide-hand");
   const stepLabel = layer.querySelector(".model-guide-step");
   const stepNum = layer.querySelector(".model-guide-step-num");
   const stepText = layer.querySelector(".model-guide-step-text");
@@ -202,6 +231,48 @@ export function createModelOnboarding({ stage, guideBase }) {
   let stepTimer = 0;
   let stepStart = 0;
   let stepIndex = 0;
+  let demoFrame = 0;
+  let demoStart = 0;
+  let demoOn = false;
+
+  function stopDemo() {
+    window.cancelAnimationFrame(demoFrame);
+    demoFrame = 0;
+    hand.hidden = true;
+    if (!demoOn) return;
+    demoOn = false;
+    if (onDemoEnd) onDemoEnd();
+  }
+
+  // Plays the two steps in a loop. Driven by requestAnimationFrame, so it also
+  // pauses on its own while the tab is hidden.
+  function startDemo(guide) {
+    stopDemo();
+    hand.style.backgroundImage = `url("${new URL(guide.frames, base).href}")`;
+    hand.hidden = false;
+    img.hidden = true;
+    stepLabel.hidden = false;
+    demoOn = true;
+    demoStart = performance.now();
+    const tick = (now) => {
+      if (!demoOn) return;
+      const elapsed = (now - demoStart) % (DEMO_STEP_MS * 2);
+      const step = elapsed < DEMO_STEP_MS ? 0 : 1;
+      const p = (elapsed - step * DEMO_STEP_MS) / DEMO_STEP_MS;
+      const v = demoValue(p);
+      const frame = frameFor(step, p, v);
+      hand.style.backgroundPosition = `${(frame / 15) * 100}% 0`;
+      if (step !== stepIndex || !stepNum.textContent) {
+        stepIndex = step;
+        paintStep();
+      }
+      if (onDemoFrame) onDemoFrame(step, v);
+      demoFrame = window.requestAnimationFrame(tick);
+    };
+    stepIndex = 0;
+    paintStep();
+    demoFrame = window.requestAnimationFrame(tick);
+  }
 
   function paintStep() {
     const guide = GUIDES[mode];
@@ -252,6 +323,7 @@ export function createModelOnboarding({ stage, guideBase }) {
       item.append(name, how);
       steps.appendChild(item);
     });
+    hand.setAttribute("aria-label", list.map(([action, gesture]) => `${t(action)}: ${t(gesture)}`).join(". "));
     img.alt = list.map(([action, gesture]) => `${t(action)}: ${t(gesture)}`).join(". ");
     // The animations carry English labels, so other languages get a localized list
     // beside the desktop animation. The mobile animation stands alone. With reduced
@@ -264,6 +336,8 @@ export function createModelOnboarding({ stage, guideBase }) {
   function releaseImage() {
     playToken++;
     stopSteps();
+    stopDemo();
+    img.hidden = false;
     img.onload = null;
     img.removeAttribute("src");
     if (objectUrl) {
@@ -281,6 +355,10 @@ export function createModelOnboarding({ stage, guideBase }) {
     layer.style.setProperty("--guide-ratio", `${guide.width} / ${guide.height}`);
     layer.style.setProperty("--guide-aspect", String(guide.width / guide.height));
     if (reducedMotion()) return;
+    if (guide.frames && onDemoFrame) {
+      startDemo(guide);
+      return;
+    }
     const url = new URL(guide.file, base).href;
     const token = playToken;
     loadBlob(url).then((blob) => {
@@ -411,5 +489,18 @@ export function createModelOnboarding({ stage, guideBase }) {
     open: () => state.ready && !open && show(true),
     close: hide,
     isOpen: () => open,
+    isDemoRunning: () => demoOn,
+    // The visitor touched the model: stop moving the camera at once, where it
+    // is, and put the guide away so their gesture is theirs alone.
+    yield() {
+      if (!open) return;
+      if (demoOn) {
+        demoOn = false;
+        window.cancelAnimationFrame(demoFrame);
+        demoFrame = 0;
+      }
+      writeFlag("sessionStorage", SESSION_KEY, true);
+      hide();
+    },
   };
 }

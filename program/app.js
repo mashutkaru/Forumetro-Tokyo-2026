@@ -3206,12 +3206,66 @@ function modelTitle(model) {
   return model.title || "";
 }
 
-function paintModelChoices(models) {
+function modelDayLabel(day) {
+  const [dd, mm] = String((day && day.d) || "").split(".").map(Number);
+  if (!dd || !mm) return "";
+  if (programLang === "ja") return `${mm}月${dd}日のモデル`;
+  const month = new Date(2026, mm - 1, 1);
+  if (programLang === "he") return `מודלים ל־${dd} ב${month.toLocaleString("he", { month: "long" })}`;
+  return `Models for ${month.toLocaleString("en", { month: "short" })} ${dd}`;
+}
+
+// Mobile model row: keeps the active chip fully in view (without moving the
+// page) and shows "Swipe for more" while chips are hidden past the far edge.
+function syncModelRowCue() {
+  const picker = byId("mModelPicker");
+  const more = byId("mModelMore");
+  if (!picker || !more) return;
+  const rtl = getComputedStyle(picker).direction === "rtl";
+  const left = Math.abs(picker.scrollLeft);
+  const room = picker.scrollWidth - picker.clientWidth;
+  const usable = !picker.hidden && room > 2;
+  const behind = usable && left > 2;
+  const ahead = usable && left < room - 2;
+  more.hidden = !(behind || ahead);
+  // The chevron points to where the hidden chips are: onward if any remain ahead.
+  more.classList.toggle("is-back", behind && !ahead);
+  picker.classList.toggle("fade-start", behind);
+  picker.classList.toggle("fade-end", ahead);
+  picker.classList.toggle("is-rtl", rtl);
+}
+
+function revealActiveModelChip() {
+  const picker = byId("mModelPicker");
+  if (!picker || picker.hidden) return;
+  const chip = picker.querySelector(".city-model-chip.is-active");
+  if (!chip) return;
+  const box = picker.getBoundingClientRect();
+  const rect = chip.getBoundingClientRect();
+  const pad = 12;
+  if (rect.left < box.left + pad) picker.scrollLeft -= box.left + pad - rect.left;
+  else if (rect.right > box.right - pad) picker.scrollLeft += rect.right - (box.right - pad);
+  syncModelRowCue();
+}
+
+function paintModelChoices(models, day) {
   const several = models.length > 1;
+  const head = byId("mModelHead");
+  if (head) {
+    head.hidden = !several;
+    const title = byId("mModelHeadTitle");
+    if (title) title.textContent = several ? modelDayLabel(day) : "";
+  }
   ["dayModelPicker", "mModelPicker"].forEach((id) => {
     const picker = byId(id);
     if (!picker) return;
+    const keep = picker.scrollLeft;
     picker.hidden = !several;
+    if (id === "mModelPicker" && !picker.dataset.cueBound) {
+      picker.dataset.cueBound = "1";
+      picker.addEventListener("scroll", syncModelRowCue, { passive: true });
+      window.addEventListener("resize", syncModelRowCue);
+    }
     picker.innerHTML = several
       ? models
           .map(
@@ -3220,7 +3274,9 @@ function paintModelChoices(models) {
           )
           .join("")
       : "";
+    picker.scrollLeft = keep;
   });
+  requestAnimationFrame(revealActiveModelChip);
   const caption = modelTitle(models[cityModelIndex] || {});
   ["dayModelCaption", "mModelCaption"].forEach((id) => {
     const el = byId(id);
@@ -3268,7 +3324,7 @@ function syncCityModel(day) {
     cityModelIndex = 0;
   }
   if (cityModelIndex >= models.length) cityModelIndex = 0;
-  paintModelChoices(models);
+  paintModelChoices(models, day);
   if (!show) {
     if (cityViewer) {
       cityViewer.element.hidden = true;
@@ -3632,7 +3688,8 @@ function initEvents() {
       if (lastPointerWasTouch && touchModelChip !== modelChip) return;
       cityModelIndex = Number(modelChip.dataset.modelIndex);
       syncCityModel(viewDay(days[currentDayIndex]));
-      goToDaySection("model");
+      // On a phone the row sits inside the open 3D Models tab: switch in place.
+      if (!usesMobileProgram()) goToDaySection("model");
       return;
     }
 

@@ -4,7 +4,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
 import { createSelfLocation } from "./self-location.js?v=22";
-import { createModelOnboarding } from "./model-onboarding.js?v=5";
+import { createModelOnboarding } from "./model-onboarding.js?v=6";
 
 // Geographic north, clockwise from world -Z toward +X.
 // Keys are the model path without the ?v= suffix.
@@ -253,10 +253,77 @@ function create(mount) {
     northDegrees: null
   });
 
+  // Touch guide demo: a temporary camera move around the pose the visitor had
+  // when it started. Only camera.position moves (target, north, calibration and
+  // the model stay as they are), it is never reported to Live View, and it
+  // ends either by easing back to that pose or, when the visitor touches the
+  // model, by simply stopping where it is.
+  let demo = null;
+  const DEMO_ZOOM = 0.24;
+  const DEMO_TURN = 0.38;
+  const demoOffset = new THREE.Vector3();
+  const upAxis = new THREE.Vector3(0, 1, 0);
+
+  function demoFrame(step, value) {
+    if (!modelRoot) return;
+    if (!demo) {
+      demo = { position: camera.position.clone(), target: controls.target.clone() };
+    }
+    demoOffset.copy(demo.position).sub(demo.target);
+    if (step === 0) {
+      const length = demoOffset.length();
+      const next = THREE.MathUtils.clamp(length * (1 - DEMO_ZOOM * value), controls.minDistance, controls.maxDistance);
+      demoOffset.setLength(next);
+    } else {
+      // The fingers turn clockwise, so the camera orbits the other way round the
+      // target and the city on screen turns clockwise with them.
+      demoOffset.applyAxisAngle(upAxis, DEMO_TURN * value);
+    }
+    camera.position.copy(demo.target).add(demoOffset);
+    controls.target.copy(demo.target);
+    camera.lookAt(controls.target);
+    kick();
+  }
+
+  function endDemo(restore) {
+    if (!demo) return;
+    const pose = demo;
+    demo = null;
+    if (!restore) {
+      controls.update();
+      kick();
+      return;
+    }
+    suppressViewEvents = 1;
+    viewTween = {
+      fromPos: camera.position.clone(),
+      fromTarget: controls.target.clone(),
+      toPos: pose.position,
+      toTarget: pose.target,
+      fromFov: camera.fov,
+      toFov: camera.fov,
+      start: performance.now(),
+      duration: 450,
+    };
+    kick();
+  }
+
   const onboarding = createModelOnboarding({
     stage,
     guideBase: new URL("../images/", import.meta.url),
+    onDemoFrame: demoFrame,
+    onDemoEnd: () => endDemo(true),
   });
+
+  // First real touch, click or wheel on the model: stop the demo before the
+  // controls see the event, so the gesture starts from where the camera is.
+  function yieldDemo() {
+    if (!onboarding.isOpen()) return;
+    endDemo(false);
+    onboarding.yield();
+  }
+  canvas.addEventListener("pointerdown", yieldDemo, { capture: true });
+  canvas.addEventListener("wheel", yieldDemo, { capture: true, passive: true });
 
   selfLocation = createSelfLocation({
     THREE,
@@ -293,7 +360,7 @@ function create(mount) {
       }
       frame = window.requestAnimationFrame(loop);
       if (viewTween) stepTween();
-      else controls.update();
+      else if (!demo) controls.update();
       clampPan();
       compass.update();
       if (selfLocation) selfLocation.tick();
@@ -440,6 +507,8 @@ function create(mount) {
     applyLightRig(url);
     selfLocation.bindModel(modelKeyForUrl(url), northForUrl(url));
     modelReady = false;
+    // A new model gets its own framing: drop the demo pose without easing back.
+    endDemo(false);
     onboarding.setReady(false);
     currentUrl = url;
     compass.setNorthDegrees(northForUrl(url));
@@ -647,7 +716,7 @@ function create(mount) {
   }
 
   function emitView(settled) {
-    if (suppressViewEvents || !viewListeners.length) return;
+    if (suppressViewEvents || demo || !viewListeners.length) return;
     const state = readView();
     viewListeners.forEach((fn) => fn(state, settled));
   }
@@ -661,9 +730,9 @@ function create(mount) {
   controls.addEventListener("change", () => emitView(false));
   controls.addEventListener("end", () => emitView(true));
 
-  root.querySelector('[data-action="reset"]').addEventListener("click", resetView);
-  root.querySelector('[data-action="in"]').addEventListener("click", () => zoomBy(0.8));
-  root.querySelector('[data-action="out"]').addEventListener("click", () => zoomBy(1.25));
+  root.querySelector('[data-action="reset"]').addEventListener("click", () => { yieldDemo(); resetView(); });
+  root.querySelector('[data-action="in"]').addEventListener("click", () => { yieldDemo(); zoomBy(0.8); });
+  root.querySelector('[data-action="out"]').addEventListener("click", () => { yieldDemo(); zoomBy(1.25); });
   root.querySelector('[data-action="full"]').addEventListener("click", () => {
     if (isFullscreen()) leaveFullscreen();
     else enterFullscreen();
