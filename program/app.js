@@ -353,7 +353,7 @@ const days = [
       ["15:30–16:00", "Official reception", "Israeli Ambassador to Japan"],
       ["16:00–17:00", "Group activity", "Discussion, reflection and lessons learned"],
     ],
-    lines: ["yamanote", "chuo"],
+    lines: ["yamanote", "chuo", "oedo"],
     stations: ["shinjuku", "tochomae", "sio-site"],
     models: [
       {
