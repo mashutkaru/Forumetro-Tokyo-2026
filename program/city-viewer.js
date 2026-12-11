@@ -264,8 +264,12 @@ function create(mount) {
   const demoOffset = new THREE.Vector3();
   const upAxis = new THREE.Vector3(0, 1, 0);
 
+  // Set once the visitor touches the model while the guide is open: the hand
+  // keeps playing until Got it, but the camera is theirs from then on.
+  let demoYielded = false;
+
   function demoFrame(step, value) {
-    if (!modelRoot) return;
+    if (!modelRoot || demoYielded) return;
     if (!demo) {
       demo = { position: camera.position.clone(), target: controls.target.clone() };
     }
@@ -312,15 +316,18 @@ function create(mount) {
     stage,
     guideBase: new URL("../images/", import.meta.url),
     onDemoFrame: demoFrame,
-    onDemoEnd: () => endDemo(true),
+    onDemoEnd: () => {
+      endDemo(!demoYielded);
+      demoYielded = false;
+    },
   });
 
   // First real touch, click or wheel on the model: stop the demo before the
   // controls see the event, so the gesture starts from where the camera is.
   function yieldDemo() {
     if (!onboarding.isOpen()) return;
+    demoYielded = true;
     endDemo(false);
-    onboarding.yield();
   }
   canvas.addEventListener("pointerdown", yieldDemo, { capture: true });
   canvas.addEventListener("wheel", yieldDemo, { capture: true, passive: true });
