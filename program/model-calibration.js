@@ -1,4 +1,4 @@
-import { projectToWorld } from "./model-geo.js?v=11";
+import { projectToWorld } from "./model-geo.js?v=12";
 import {
   solvePair,
   smallestAngleDelta,

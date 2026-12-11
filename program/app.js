@@ -291,6 +291,12 @@ const days = [
         titleJa: "Shibuya",
         titleHe: "Shibuya",
       },
+      {
+        src: "../models/Yutenji.glb?v=1",
+        title: "Yūtenji",
+        titleJa: "祐天寺",
+        titleHe: "יוטנג'י",
+      },
     ],
   },
   {
