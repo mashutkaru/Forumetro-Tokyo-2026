@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createForumetroCompass } from "./forumetro-compass.js?v=1";
-import { createSelfLocation } from "./self-location.js?v=23";
+import { createSelfLocation } from "./self-location.js?v=24";
 import { createModelOnboarding } from "./model-onboarding.js?v=6";
 
 // Geographic north, clockwise from world -Z toward +X.
@@ -34,6 +34,7 @@ const VERIFIED_NORTH = new Map([
   // Texture top is mesh +Y, which this file turns into world -Z.
   ["models/Takanawa-Gateway-textured-v3.glb", 0],
   ["models/Tokyo-Hibiya-Ginza.glb", 0],
+  ["models/Yutenji.glb", 0],
   // UrbanSCAN map for this file is north-up. Mesh +Y is the top of that map,
   // and the file turns +Y into world -Z, so north is 0 like the other exports.
   ["models/Toranomon Hills.glb", 0],
