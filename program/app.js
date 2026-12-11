@@ -460,7 +460,7 @@ const days = [
       ],
       ["18:00", "Group activity", "Details to be confirmed"],
     ],
-    lines: ["asakusa", "yurikamome"],
+    lines: ["asakusa", "yurikamome", "oedo"],
     stations: ["odaiba", "roppongi"],
     models: [
       {
