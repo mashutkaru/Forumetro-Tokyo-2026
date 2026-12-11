@@ -122,7 +122,7 @@ const days = [
       ["18:00–20:00", "Buffet dinner", "LUMIVEIL TOKYO"],
       ["20:00", "Free evening (optional orientation walk at the Shinbashi/Shiodome station)", ""],
     ],
-    lines: ["oedo", "asakusa", "ginza"],
+    lines: ["oedo", "asakusa", "ginza", "yamanote", "yurikamome"],
     stations: ["shimbashi"],
     models: [
       {
@@ -197,17 +197,17 @@ const days = [
       ["17:00–17:45", "Independent exploration", "Tokyo Station"],
       ["17:45–18:00", "Daily recap", ""],
     ],
-    lines: ["ginza", "hibiya"],
+    lines: ["ginza", "hibiya", "chiyoda"],
     stations: ["toranomon", "tokyo"],
     models: [
       {
-        src: "../models/Toranomon-city-model-complete.glb?v=1",
+        src: "../models/Toranomon%20Hills.glb?v=2",
         title: "Toranomon Hills",
         titleJa: "虎ノ門ヒルズ",
         titleHe: "טורנומון הילס",
       },
       {
-        src: "../models/Toranomon%20Hills.glb?v=2",
+        src: "../models/Toranomon-city-model-complete.glb?v=1",
         title: "Toranomon Hills 2",
         titleJa: "虎ノ門ヒルズ 2",
         titleHe: "טורנומון הילס 2",
@@ -282,7 +282,7 @@ const days = [
       ],
       ["18:00–18:15", "Daily recap", ""],
     ],
-    lines: ["ginza"],
+    lines: ["ginza", "toyoko", "hibiya", "yamanote"],
     stations: ["shibuya"],
     models: [
       {
@@ -347,7 +347,7 @@ const days = [
       ["15:30–16:00", "Official reception", "Israeli Ambassador to Japan"],
       ["16:00–17:00", "Group activity", "Discussion, reflection and lessons learned"],
     ],
-    lines: ["yamanote"],
+    lines: ["yamanote", "chuo"],
     stations: ["shinjuku", "tochomae", "sio-site"],
     models: [
       {
@@ -408,7 +408,7 @@ const days = [
       ["15:00–16:00", "Return to the hotel", ""],
       ["16:12", "Shabbat begins", ""],
     ],
-    lines: ["oedo", "odakyu"],
+    lines: ["oedo", "odakyu", "ginza", "chiyoda"],
     stations: ["shimokitazawa", "higashi-kitazawa", "setagaya-daita", "kitami", "seijogakuen"],
     models: [
       {
@@ -454,7 +454,7 @@ const days = [
       ],
       ["18:00", "Group activity", "Details to be confirmed"],
     ],
-    lines: ["asakusa"],
+    lines: ["asakusa", "yurikamome"],
     stations: ["odaiba", "roppongi"],
     models: [
       {
@@ -577,7 +577,7 @@ const days = [
       ["17:20", "Flight departure from Narita International Airport", ""],
     ],
     lines: ["asakusa"],
-    stations: ["ginza", "higashi-ginza", "higashi-ginza-tokyo"],
+    stations: ["ginza", "higashi-ginza-tokyo", "higashi-ginza"],
     models: [
       {
         src: "../models/Tokyo-Hibiya-Ginza.glb?v=3",
