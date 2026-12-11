@@ -582,7 +582,7 @@ const days = [
       ["15:00", "Arrival at Narita International Airport", ""],
       ["17:20", "Flight departure from Narita International Airport", ""],
     ],
-    lines: ["asakusa"],
+    lines: ["asakusa", "yamanote"],
     stations: ["ginza", "higashi-ginza-tokyo", "higashi-ginza"],
     models: [
       {
