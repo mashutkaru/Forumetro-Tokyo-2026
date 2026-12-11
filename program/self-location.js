@@ -258,7 +258,8 @@ export function createSelfLocation({
     stopWatch();
     dropMarker();
     hideDistance();
-    setStatus("off");
+    // Location is on by default, so no "Location off" note; any action button stays.
+    hideStatus();
     showAction(action || null);
   }
 
