@@ -146,6 +146,15 @@ window.STATION_PROFILES = {
     ],
     note: "Daily passenger movements. Operator figures include boardings and alightings.",
   },
+  "sio-site": {
+    name: "SIO-SITE Shiodome",
+    nameJa: "汐留シオサイト",
+    nameHe: "סיו־סייט שיודומה",
+    sign: "汐留シオサイト",
+    map: "station-maps/sio-site.jpg",
+    body: "SIO-SITE is the Shiodome redevelopment district, built on the former Shiodome freight yard where Japan’s first railway terminal, Shimbashi Station, opened in 1872. Its blocks include Caretta Shiodome, Shiodome City Center, the Nippon TV Tower, Shiodome Media Tower and the Italia-gai quarter. Raised pedestrian decks link the towers to Shiodome Station on the Toei Ōedo and Yurikamome lines and to JR, Ginza Line and Asakusa Line Shimbashi.",
+    rows: [],
+  },
   tochomae: {
     name: "Tochōmae",
     nameJa: "都庁前",
