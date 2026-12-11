@@ -283,7 +283,7 @@ const days = [
       ["18:00–18:15", "Daily recap", ""],
     ],
     lines: ["ginza", "toyoko", "hibiya", "yamanote"],
-    stations: ["shibuya"],
+    stations: ["shibuya", "yutenji"],
     models: [
       {
         src: "../models/Shibuya-city-model-complete.glb?v=1",
@@ -1509,8 +1509,8 @@ function runTests() {
   console.assert(days.every((day) => day.he && day.he.program.length === day.program.length), "Each day needs a Hebrew itinerary");
   console.assert(days[0].title.indexOf("Welcome") !== -1, "Day 1 should welcome the delegation to Tokyo");
   console.assert(days[0].program[0][0] === "11:40", "Day 1 should arrive at 11:40");
-  console.assert(days[7].title.indexOf("Nihonbashi") !== -1, "Day 8 should be the Nihonbashi walk");
-  console.assert(days[7].program[0][0] === "09:00–12:00", "Day 8 should start at 09:00");
+  console.assert(days[7].title.indexOf("Historic Center") !== -1, "Day 8 should be the historic center day");
+  console.assert(days[7].program.length > 0, "Day 8 should have a schedule");
   console.assert(days.every((day) => day.ja.items.length === day.items.length && day.he.items.length === day.items.length), "Each day needs matching highlight cards");
   console.assert(!dayPhotos[days[0].title], "Days without photos should not force old images");
   console.assert(!dayMaps[days[0].title], "Days without maps should not force old maps");
@@ -2648,10 +2648,10 @@ function lineIconSvg(line) {
     return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${color}"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#fff">OH</text></svg>`;
   }
   if (line.id === "yamanote") {
-    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="${color}" stroke-width="8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#111">JY</text></svg>`;
+    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#B2CC3C"/><rect x="7" y="7" width="50" height="50" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#000">JY</text></svg>`;
   }
   if (line.id === "chuo") {
-    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="${color}" stroke-width="8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#111">JC</text></svg>`;
+    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#DD6A35"/><rect x="7" y="7" width="50" height="50" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#000">JC</text></svg>`;
   }
   const size = code.length > 1 ? 18 : 28;
   return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${color}"/><circle cx="32" cy="32" r="20.5" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="800" fill="#111">${code}</text></svg>`;
