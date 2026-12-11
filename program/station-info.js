@@ -169,7 +169,7 @@ window.STATION_PROFILES = {
     nameJa: "都庁前",
     nameHe: "טוצ'ומאה",
     sign: "都庁前",
-    map: "station-maps/tochomae.jpg",
+    map: "station-maps/tochomae.jpg?v=2",
     body: "Tochōmae Station serves the Tokyo Metropolitan Government complex in Nishi-Shinjuku. The move of the city hall to this site was decided in 1971. Kenzo Tange’s building opened in 1991. The station opened in 1997 on the first section of the Toei Ōedo Line, and the full loop opened in 2000. It is served by the Ōedo Line only.",
     total: "49,779",
     rows: [
