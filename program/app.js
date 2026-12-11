@@ -2648,10 +2648,10 @@ function lineIconSvg(line) {
     return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${color}"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#fff">OH</text></svg>`;
   }
   if (line.id === "yamanote") {
-    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="${color}" stroke-width="8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#111">JY</text></svg>`;
+    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#B2CC3C"/><rect x="7" y="7" width="50" height="50" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#000">JY</text></svg>`;
   }
   if (line.id === "chuo") {
-    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="${color}" stroke-width="8"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#111">JC</text></svg>`;
+    return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#DD6A35"/><rect x="7" y="7" width="50" height="50" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#000">JC</text></svg>`;
   }
   const size = code.length > 1 ? 18 : 28;
   return `<svg class="line-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${color}"/><circle cx="32" cy="32" r="20.5" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="800" fill="#111">${code}</text></svg>`;
