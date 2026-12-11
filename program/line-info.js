@@ -203,7 +203,7 @@ window.LINE_PROFILES = [
     id: "yurikamome",
     code: "U",
     color: "#00A0E9",
-    map: "line-maps/yurikamome.jpg",
+    map: "line-maps/yurikamome.jpg?v=2",
     label: "YURIKAMOME LINE | ゆりかもめ (U)",
     intro: "Tokyo’s automated waterfront transit system opened in 1995 and reached Toyosu in 2006. Its elevated guideway links Shimbashi, Shiodome, Odaiba and Toyosu, crossing the Rainbow Bridge. It shows how driverless transit supports the development of new urban districts.",
     rows: [
