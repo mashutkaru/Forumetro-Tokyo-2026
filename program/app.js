@@ -354,7 +354,7 @@ const days = [
       ["16:00–17:00", "Group activity", "Discussion, reflection and lessons learned"],
     ],
     lines: ["yamanote", "chuo", "oedo"],
-    stations: ["shinjuku", "tochomae", "sio-site"],
+    stations: ["sio-site", "tochomae", "shinjuku"],
     models: [
       {
         src: "../models/Shinjuku-city-model.glb?v=3",
