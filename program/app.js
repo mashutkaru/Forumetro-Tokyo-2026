@@ -3257,13 +3257,15 @@ function paintModelChoices(models, day) {
     const picker = byId(id);
     if (!picker) return;
     const keep = picker.scrollLeft;
-    picker.hidden = !several;
+    // One model still gets its button, in the same style as multi-model days.
+    const any = models.length > 0;
+    picker.hidden = !any;
     if (id === "mModelPicker" && !picker.dataset.cueBound) {
       picker.dataset.cueBound = "1";
       picker.addEventListener("scroll", syncModelRowCue, { passive: true });
       window.addEventListener("resize", syncModelRowCue);
     }
-    picker.innerHTML = several
+    picker.innerHTML = any
       ? models
           .map(
             (model, index) =>
@@ -3278,8 +3280,8 @@ function paintModelChoices(models, day) {
   ["dayModelCaption", "mModelCaption"].forEach((id) => {
     const el = byId(id);
     if (!el) return;
-    el.hidden = several || !caption;
-    el.textContent = several ? "" : caption;
+    el.hidden = true;
+    el.textContent = caption;
   });
 }
 
