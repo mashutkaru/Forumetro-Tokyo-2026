@@ -4379,7 +4379,7 @@ html.is-mobile-embed #m-section-model .city-viewer:not(:fullscreen):not(.is-pseu
 /* The step label and hand start below the compass and location note. */
 .model-guide[data-mode="mobile"],
 .city-viewer-stage:has(> .city-viewer-distance:not([hidden])) .model-guide[data-mode="mobile"] {
-  padding-top: 124px;
+  padding-top: 84px;
 }
 
 .model-guide[data-mode="mobile"] .model-guide-inner {
@@ -4393,4 +4393,16 @@ html.lang-he .model-guide[data-mode="mobile"] .model-guide-step {
 
 .model-guide-anim[hidden] {
   display: none;
+}
+
+/* Smaller compass on mobile (its base size is set inline by forumetro-compass.js). */
+#m-section-model .forumetro-compass {
+  width: 52px !important;
+  top: 10px !important;
+  right: 10px !important;
+}
+
+#m-section-model .forumetro-compass-note {
+  font-size: 9px !important;
+  padding: 2px 1px !important;
 }
