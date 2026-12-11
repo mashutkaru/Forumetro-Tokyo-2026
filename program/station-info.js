@@ -45,7 +45,7 @@ window.STATION_PROFILES = {
     nameJa: "六本木",
     nameHe: "רופונגי",
     sign: "六本木",
-    map: "station-maps/roppongi.png",
+    map: "station-maps/roppongi.jpg?v=2",
     body: "Roppongi Station serves the Roppongi district, including Roppongi Hills. It is on the Tokyo Metro Hibiya Line and the Toei Ōedo Line.",
     rows: [],
   },
