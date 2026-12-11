@@ -63,9 +63,9 @@ window.STATION_PROFILES = {
     note: "FY2024. JR East movements are estimated as twice reported boardings.",
   },
   "higashi-ginza": {
-    name: "Higashi-Ginza",
-    nameJa: "東銀座",
-    nameHe: "היגאשי-גינזה",
+    name: "Yurakucho",
+    nameJa: "有楽町",
+    nameHe: "יורקוצ'ו",
     sign: "東銀座",
     map: "station-maps/higashi-ginza.jpg",
     body: "Higashi-Ginza serves the east side of Ginza, including the Kabuki-za theatre. The Hibiya Line and the Toei Asakusa Line both opened here in 1963. The Kabuki-za was rebuilt in 2013.",
