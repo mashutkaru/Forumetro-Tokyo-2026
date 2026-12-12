@@ -1903,12 +1903,32 @@ function splitScheduleLabel(label) {
   return { lead, body };
 }
 
+// "Venue: …" (会場：… / מקום: …) gets its own row under the subtitle instead of
+// sitting inside the paragraph. Activities without a venue get no row.
+const VENUE_PATTERN = /(?:^|\s|(?<=。))((?:Venue|会場|מקום)\s*[:：]\s*.*?(?:\.(?=\s|$)|。|$))/;
+
+function splitScheduleVenue(label) {
+  const text = String(label || "").replace(/\s+/g, " ").trim();
+  const match = text.match(VENUE_PATTERN);
+  if (!match) return { text, venue: "" };
+  const venue = match[1].trim();
+  const rest = (text.slice(0, match.index) + " " + text.slice(match.index + match[0].length)).replace(/\s+/g, " ").replace(/。 /g, "。").trim();
+  return { text: rest, venue };
+}
+
 function scheduleLabelHtml(label) {
-  const { lead, body } = splitScheduleLabel(label);
-  if (!body && !lead) return "";
+  const { text, venue } = splitScheduleVenue(label);
+  let { lead, body } = splitScheduleLabel(text);
+  // With the venue taken out, a single remaining sentence is the subtitle.
+  if (venue && !lead && body) {
+    lead = body;
+    body = "";
+  }
+  if (!body && !lead && !venue) return "";
   const leadHtml = lead ? `<p class="m-schedule-item__lead">${escapeScheduleText(lead)}</p>` : "";
+  const venueHtml = venue ? `<p class="m-schedule-item__label m-schedule-item__venue">${escapeScheduleText(venue)}</p>` : "";
   const bodyHtml = body ? `<p class="m-schedule-item__label">${escapeScheduleText(body)}</p>` : "";
-  return `${leadHtml}${bodyHtml}`;
+  return lead ? `${leadHtml}${venueHtml}${bodyHtml}` : `${bodyHtml}${venueHtml}`;
 }
 
 function renderMobileScheduleEntry(entry) {
