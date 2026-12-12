@@ -190,6 +190,9 @@ export function createSelfLocation({
   let edgeRim = null;
   let groundRoot = null;
   let groundMeshes = null;
+  let buildingRoot = null;
+  let buildingMeshes = null;
+  let onRoof = false;
   let outsideAim = null;
   let freshTimer = 0;
   const ndc = new THREE.Vector3();
@@ -430,6 +433,72 @@ export function createSelfLocation({
     return groundMeshes;
   }
 
+  // Building volumes: everything under a "buildings" or "buildings_*" node,
+  // without their outline meshes.
+  function isBuildingMesh(obj) {
+    if (!obj.isMesh) return false;
+    const own = (obj.name || "").toLowerCase();
+    if (own === "edges" || own === "outlines") return false;
+    let node = obj;
+    while (node) {
+      const name = (node.name || "").toLowerCase();
+      if (name === "buildings" || name.indexOf("buildings_") === 0) return true;
+      node = node.parent;
+    }
+    return false;
+  }
+
+  function meshesForBuildings() {
+    const root = getModelRoot();
+    if (!root) return null;
+    if (root !== buildingRoot || !buildingMeshes) {
+      buildingRoot = root;
+      buildingMeshes = [];
+      onRoof = false;
+      root.updateMatrixWorld(true);
+      root.traverse((obj) => {
+        if (isBuildingMesh(obj)) buildingMeshes.push(obj);
+      });
+    }
+    return buildingMeshes;
+  }
+
+  // Roof height when the visitor is clearly inside a building, otherwise null.
+  // GPS drifts most among towers, so the pin only goes up when the whole inner
+  // part of the accuracy circle is over buildings: the fix itself and eight
+  // points around it at half the reported accuracy (3 to 12 m). A pin that is
+  // already on a roof stays there while the fix is still over a building, so it
+  // does not flick between street and roof. Accuracy worse than 40 m, or none,
+  // keeps the pin on the ground.
+  const ROOF_MAX_ACCURACY_M = 40;
+  function roofY(x, z, accuracyM, metersPerUnit) {
+    if (!(accuracyM > 0) || accuracyM > ROOF_MAX_ACCURACY_M || !(metersPerUnit > 0)) {
+      onRoof = false;
+      return null;
+    }
+    const root = getModelRoot();
+    const meshes = meshesForBuildings();
+    if (!root || !meshes || !meshes.length) return null;
+    const box = boundsOf(root);
+    if (!box || box.isEmpty()) return null;
+    const top = box.max.y + 20;
+    const depth = top - box.min.y + 40;
+    const y = highestHit(x, z, meshes, top, depth);
+    if (y == null) {
+      onRoof = false;
+      return null;
+    }
+    if (!onRoof) {
+      const r = Math.min(12, Math.max(3, accuracyM * 0.5)) / metersPerUnit;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        if (highestHit(x + Math.cos(a) * r, z + Math.sin(a) * r, meshes, top, depth) == null) return null;
+      }
+    }
+    onRoof = true;
+    return y;
+  }
+
   function highestHit(x, z, meshes, top, depth) {
     origin.set(x, top, z);
     raycaster.set(origin, down);
@@ -469,8 +538,11 @@ export function createSelfLocation({
   }
 
   function place(world, accuracyM, metersPerUnit, kind) {
-    const y = groundY(world.x, world.z);
-    if (y == null) return false;
+    const ground = groundY(world.x, world.z);
+    if (ground == null) return false;
+    const roof = kind === "here" ? roofY(world.x, world.z, accuracyM, metersPerUnit) : null;
+    if (kind !== "here") onRoof = false;
+    const y = roof != null && roof > ground ? roof : ground;
     ensureMarker();
     const lift = 0.4 / metersPerUnit;
     const edge = kind === "edge";
