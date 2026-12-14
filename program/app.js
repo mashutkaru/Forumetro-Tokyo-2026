@@ -229,7 +229,7 @@ const days = [
     theme:
       "The day stays around Shibuya Station: participatory planning with the ward, Tokyu's combination of railways, property and retail, and a walk along a suburban commute.",
     tip: "Lunch is at Toki no Toki on the 6th floor of Shibuya Hikarie. The Tokyu lecture and the station walk are separate.",
-    notesExtra: "The morning lecture is at Shibuya Shoko Kaikan, 2nd floor. The Tokyu lecture is in Shibuya Hikarie Conference, Room D.",
+    notesExtra: "The morning lecture is at Shibuya City Hall, main building, 14th floor. The Tokyu lecture is in Shibuya Hikarie Conference, Room D.",
     items: [
       ["SHIBUYA CITY", "Machizukuri lecture, 10:00–12:00", ICONS.presentation],
       ["TOKYU", "Lecture 13:30–14:30, station walk 14:30–16:30", ICONS.building],
@@ -241,7 +241,7 @@ const days = [
       [
         "10:00–12:00",
         "Participatory Station-Area Planning",
-        "Lecture · Shibuya Ward. Japanese, with interpretation. Venue: Shibuya Shoko Kaikan, 2nd floor, large training room. Shibuya City's Machizukuri Department works with residents and local businesses on neighborhood planning. The session examines how their input shapes streets and public spaces as the station district is rebuilt.",
+        "Lecture · Shibuya Ward. Japanese, with interpretation. Venue: Shibuya City Hall, main building, 14F Large Assembly Room, 1-1 Udagawacho. Shibuya City's Machizukuri Department works with residents and local businesses on neighborhood planning. The session examines how their input shapes streets and public spaces as the station district is rebuilt.",
         [
           ["", "How residents and local businesses participate in neighborhood planning", ""],
           ["", "How community proposals inform the design of streets and public spaces", ""],
@@ -693,7 +693,7 @@ const daysJa = [
     theme:
       "この日は渋谷駅の周辺です。区とともに進める参加型のまちづくり、鉄道・不動産・商業を組み合わせる東急の事業、そして郊外の通勤路を歩きます。",
     tip: "昼食は渋谷ヒカリエ6階のトキノトキです。東急は講演と駅の徒歩視察に分かれます。",
-    notesExtra: "午前の講演は渋谷商工会議所会館2階です。東急の講演は渋谷ヒカリエカンファレンス、Dルームです。",
+    notesExtra: "午前の講演は渋谷区役所本庁舎14階です。東急の講演は渋谷ヒカリエカンファレンス、Dルームです。",
     items: [
       ["渋谷区", "まちづくりの講演、10:00–12:00"],
       ["東急", "講演 13:30–14:30、駅の視察 14:30–16:30"],
@@ -705,7 +705,7 @@ const daysJa = [
       [
         "10:00–12:00",
         "駅周辺の参加型まちづくり",
-        "講演 · 渋谷区。日本語、通訳つき。会場：渋谷商工会議所会館2階、大研修室。渋谷区のまちづくり推進部は、住民や地元の事業者とともに地区の計画を進めます。駅周辺の再整備の中で、その意見が通りや公共空間のデザインにどう反映されるかを扱います。",
+        "講演 · 渋谷区。日本語、通訳つき。会場：渋谷区役所本庁舎14階、大会議室（宇田川町1-1）。渋谷区のまちづくり推進部は、住民や地元の事業者とともに地区の計画を進めます。駅周辺の再整備の中で、その意見が通りや公共空間のデザインにどう反映されるかを扱います。",
         [
           ["", "住民と地元事業者が地区の計画に参加するしくみ", ""],
           ["", "地域からの提案が通りや公共空間のデザインにどう活きるか", ""],
@@ -1043,7 +1043,7 @@ const daysHe = [
     theme:
       "היום נשאר סביב תחנת שיבויה: תכנון בשיתוף הציבור עם הרובע, השילוב של טוקיו בין רכבות, נדל״ן ומסחר, וסיור לאורך נסיעת יוממים בפרברים.",
     tip: "ארוחת הצהריים ב-Toki no Toki, בקומה 6 של שיבויה היקאריה. ההרצאה של טוקיו והסיור בתחנה נפרדים.",
-    notesExtra: "הרצאת הבוקר ב-Shibuya Shoko Kaikan, קומה 2. הרצאת טוקיו ב-Shibuya Hikarie Conference, חדר D.",
+    notesExtra: "הרצאת הבוקר ב-Shibuya City Hall, הבניין הראשי, קומה 14. הרצאת טוקיו ב-Shibuya Hikarie Conference, חדר D.",
     items: [
       ["רובע שיבויה", "הרצאה על מאצ׳יזוקורי, 10:00–12:00"],
       ["טוקיו", "הרצאה 13:30–14:30, סיור 14:30–16:30"],
@@ -1055,7 +1055,7 @@ const daysHe = [
       [
         "10:00–12:00",
         "תכנון בשיתוף הציבור סביב התחנה",
-        "הרצאה · רובע שיבויה. ביפנית, עם תרגום. מקום: Shibuya Shoko Kaikan, קומה 2, אולם ההדרכה הגדול. מחלקת המאצ׳יזוקורי של שיבויה עוסקת בתכנון שכונתי בשיתוף תושבים ועסקים מקומיים. המפגש יעסוק באופן שבו הצעותיהם משפיעות על עיצוב הרחובות והמרחבים הציבוריים במהלך פיתוחו מחדש של מתחם התחנה.",
+        "הרצאה · רובע שיבויה. ביפנית, עם תרגום. מקום: Shibuya City Hall, הבניין הראשי, קומה 14, אולם הישיבות הגדול, 1-1 Udagawacho. מחלקת המאצ׳יזוקורי של שיבויה עוסקת בתכנון שכונתי בשיתוף תושבים ועסקים מקומיים. המפגש יעסוק באופן שבו הצעותיהם משפיעות על עיצוב הרחובות והמרחבים הציבוריים במהלך פיתוחו מחדש של מתחם התחנה.",
         [
           ["", "שיתוף תושבים ועסקים מקומיים בתכנון השכונה", ""],
           ["", "השפעתן של הצעות מהקהילה על עיצוב הרחובות והמרחב הציבורי", ""],
