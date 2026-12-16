@@ -492,7 +492,7 @@ const days = [
     theme:
       "The morning is with JR East at Takanawa Gateway City, first in a discussion and then on a tour of the new station district. Lunch is at Tofuro. The afternoon is The Amazing Race, then the delegation's closing session at Vision Center Tokyo Kyobashi.",
     tip: "Breakfast is from 07:00 to 08:00, with a briefing at 08:00. The closing session runs until 17:30.",
-    notesExtra: "Lunch is at Tofuro. The Amazing Race and the closing session meet at Vision Center Tokyo Kyobashi.",
+    notesExtra: "Meet at 09:00 in front of the North Ticket Gate at Takanawa Gateway Station (高輪ゲートウェイ駅「北改札」前). Lunch is at Tofuro. The Amazing Race and the closing session meet at Vision Center Tokyo Kyobashi.",
     items: [
       ["TRANSFER", "Takanawa Gateway, 08:30–09:00", ICONS.transfer],
       ["TAKANAWA", "JR East, 09:00–12:00", ICONS.innovation],
@@ -503,14 +503,15 @@ const days = [
     program: [
       ["08:00–08:30", "Morning briefing", ""],
       ["08:30–09:00", "Transfer to Takanawa Gateway", ""],
+      ["09:00", "Meet at Takanawa Gateway Station", "Venue: in front of the North Ticket Gate (高輪ゲートウェイ駅「北改札」前)."],
       [
         "09:00–10:30",
-        "Presentations and discussion",
+        "Briefing and discussion",
         "JR East. Takanawa Gateway City: future stations and smart urban development.",
       ],
       [
         "10:30–12:00",
-        "Takanawa Gateway City",
+        "Site tour in two groups",
         "Expert-led site tour · JR East. Japanese, with interpretation. Architecture, station-city integration, pedestrian networks and innovation.",
       ],
       ["12:00–12:30", "Transfer to the city center", ""],
@@ -884,7 +885,7 @@ const daysJa = [
     theme:
       "午前はJR東日本と高輪ゲートウェイシティで、まず話し合い、そのあと新しい駅まちを歩きます。昼食は豆腐郎です。午後はアメージングレース、そのあとビジョンセンター東京京橋で代表団の閉会セッションです。",
     tip: "朝食は7:00から8:00、事前説明は8:00からです。閉会セッションは17:30までです。",
-    notesExtra: "昼食は豆腐郎です。アメージングレースと閉会セッションはビジョンセンター東京京橋です。",
+    notesExtra: "09:00に高輪ゲートウェイ駅「北改札」前に集合します。昼食は豆腐郎です。アメージングレースと閉会セッションはビジョンセンター東京京橋です。",
     items: [
       ["移動", "高輪ゲートウェイ、08:30–09:00"],
       ["高輪", "JR東日本、09:00–12:00"],
@@ -895,8 +896,9 @@ const daysJa = [
     program: [
       ["08:00–08:30", "朝の事前説明", ""],
       ["08:30–09:00", "高輪ゲートウェイへ移動", ""],
-      ["09:00–10:30", "発表と話し合い", "JR東日本。高輪ゲートウェイシティ：これからの駅とスマートな都市開発。"],
-      ["10:30–12:00", "高輪ゲートウェイシティ", "専門家による現地見学 · JR東日本。日本語、通訳つき。建築、駅とまちの一体整備、歩行者ネットワーク、イノベーション。"],
+      ["09:00", "高輪ゲートウェイ駅に集合", "会場：高輪ゲートウェイ駅「北改札」前。"],
+      ["09:00–10:30", "事前説明と話し合い", "JR東日本。高輪ゲートウェイシティ：これからの駅とスマートな都市開発。"],
+      ["10:30–12:00", "2グループに分かれて現地見学", "専門家による現地見学 · JR東日本。日本語、通訳つき。建築、駅とまちの一体整備、歩行者ネットワーク、イノベーション。"],
       ["12:00–12:30", "都心へ移動", ""],
       ["12:30–13:30", "昼食", "豆腐郎"],
       ["13:30–14:00", "ビジョンセンター東京京橋へ移動", ""],
@@ -1234,7 +1236,7 @@ const daysHe = [
     theme:
       "הבוקר עם JR East ב-Takanawa Gateway City: קודם דיון, ואחר כך סיור ברובע התחנה החדש. ארוחת הצהריים בטופורו. אחר הצהריים The Amazing Race, ואחר כך מפגש הסיום של המשלחת ב-Vision Center Tokyo Kyobashi.",
     tip: "ארוחת הבוקר מ-07:00 עד 08:00, והתדרוך ב-08:00. מפגש הסיום נמשך עד 17:30.",
-    notesExtra: "ארוחת הצהריים בטופורו. The Amazing Race ומפגש הסיום מתכנסים ב-Vision Center Tokyo Kyobashi.",
+    notesExtra: "נפגשים ב-09:00 מול שער הכרטיסים הצפוני בתחנת Takanawa Gateway (高輪ゲートウェイ駅「北改札」前). ארוחת הצהריים בטופורו. The Amazing Race ומפגש הסיום מתכנסים ב-Vision Center Tokyo Kyobashi.",
     items: [
       ["מעבר", "טקאנאווה גייטוויי, 08:30–09:00"],
       ["טקאנאווה", "JR East, 09:00–12:00"],
@@ -1245,8 +1247,9 @@ const daysHe = [
     program: [
       ["08:00–08:30", "תדרוך בוקר", ""],
       ["08:30–09:00", "מעבר לטקאנאווה גייטוויי", ""],
-      ["09:00–10:30", "מצגות ודיון", "JR East. Takanawa Gateway City: תחנות העתיד ופיתוח עירוני חכם."],
-      ["10:30–12:00", "Takanawa Gateway City", "סיור מקצועי באתר · JR East. ביפנית, עם תרגום. אדריכלות, חיבור בין תחנה לעיר, רשתות להולכי רגל וחדשנות."],
+      ["09:00", "מפגש בתחנת Takanawa Gateway", "מקום: מול שער הכרטיסים הצפוני (高輪ゲートウェイ駅「北改札」前)."],
+      ["09:00–10:30", "תדרוך ודיון", "JR East. Takanawa Gateway City: תחנות העתיד ופיתוח עירוני חכם."],
+      ["10:30–12:00", "סיור באתר בשתי קבוצות", "סיור מקצועי באתר · JR East. ביפנית, עם תרגום. אדריכלות, חיבור בין תחנה לעיר, רשתות להולכי רגל וחדשנות."],
       ["12:00–12:30", "מעבר למרכז העיר", ""],
       ["12:30–13:30", "ארוחת צהריים", "טופורו"],
       ["13:30–14:00", "מעבר ל-Vision Center Tokyo Kyobashi", ""],
