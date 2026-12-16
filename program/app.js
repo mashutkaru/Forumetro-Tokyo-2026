@@ -308,7 +308,7 @@ const days = [
     theme:
       "The morning starts with area management at Shiodome Sio-Site, then moves to the Tokyo Metropolitan Government Building, where the Toei team explains how a public operator runs its services. The afternoon walks Shinjuku Station and Busta Shinjuku, then continues to a reception with the Israeli Ambassador and a group activity.",
     tip: "Lunch is at the Hilton Tokyo. Allow time for security screening before the embassy reception.",
-    notesExtra: "The first lecture is in the hotel seminar room. The Toei lecture is at the Tokyo Metropolitan Government Building. The reception is with the Israeli Ambassador to Japan.",
+    notesExtra: "The first lecture is in hotel Seminar Room 2. The Toei lecture is at the Tokyo Metropolitan Government Building. The reception is with the Israeli Ambassador to Japan.",
     items: [
       ["SIO-SITE", "Area management, 09:00–09:45", ICONS.presentation],
       ["TOEI", "Public operator, 11:00–12:00", ICONS.building],
@@ -321,7 +321,7 @@ const days = [
       [
         "09:00–09:45",
         "Area Management at Shiodome Sio-Site",
-        "Lecture · Yuichiro Motoyama (本山雄一郎), Manager, Shiodome Sio-Site Town Management. Venue: hotel seminar room.",
+        "Lecture · Yuichiro Motoyama (本山雄一郎), Manager, Shiodome Sio-Site Town Management. Venue: hotel Seminar Room 2.",
       ],
       ["09:45–10:45", "Transfer to the Tokyo Metropolitan Government Building, Shinjuku", ""],
       [
@@ -754,7 +754,7 @@ const daysJa = [
     theme:
       "午前は汐留シオサイトのエリアマネジメントから始まり、東京都庁へ移動して、都営交通の担当者から公営事業者がサービスをどう運営しているかを聞きます。午後は新宿駅とバスタ新宿を歩き、そのあと駐日イスラエル大使のレセプションとグループ活動があります。",
     tip: "昼食はヒルトン東京です。大使館のレセプションの前に保安検査の時間を見てください。",
-    notesExtra: "最初の講演はホテルのセミナールームです。都営交通の講演は東京都庁で行います。レセプションは駐日イスラエル大使を迎えて行います。",
+    notesExtra: "最初の講演はホテルのセミナールーム2です。都営交通の講演は東京都庁で行います。レセプションは駐日イスラエル大使を迎えて行います。",
     items: [
       ["シオサイト", "エリアマネジメント、09:00–09:45"],
       ["都営", "公営事業者、11:00–12:00"],
@@ -767,7 +767,7 @@ const daysJa = [
       [
         "09:00–09:45",
         "汐留シオサイトのエリアマネジメント",
-        "講演 · 本山雄一郎、汐留シオサイト・タウンマネージメント マネージャー。会場：ホテルのセミナールーム。",
+        "講演 · 本山雄一郎、汐留シオサイト・タウンマネージメント マネージャー。会場：ホテルのセミナールーム2。",
       ],
       ["09:45–10:45", "新宿の東京都庁へ移動", ""],
       [
@@ -1104,7 +1104,7 @@ const daysHe = [
     theme:
       "הבוקר נפתח בניהול אזורי במתחם Shiodome Sio-Site, וממשיך לבניין ממשלת המטרופולין של טוקיו, שם צוות טואי יסביר כיצד מפעיל ציבורי מנהל את שירותיו. אחר הצהריים סיור בתחנת שינג׳וקו ובבוסטה שינג׳וקו, ואחר כך קבלת פנים עם שגריר ישראל ופעילות קבוצתית.",
     tip: "ארוחת הצהריים בהילטון טוקיו. יש להשאיר זמן לבידוק הביטחוני לפני קבלת הפנים בשגרירות.",
-    notesExtra: "ההרצאה הראשונה מתקיימת בחדר הסמינרים של המלון. הרצאת טואי מתקיימת בבניין ממשלת המטרופולין. קבלת הפנים היא עם שגריר ישראל ביפן.",
+    notesExtra: "ההרצאה הראשונה מתקיימת בחדר הסמינרים 2 של המלון. הרצאת טואי מתקיימת בבניין ממשלת המטרופולין. קבלת הפנים היא עם שגריר ישראל ביפן.",
     items: [
       ["Sio-Site", "ניהול אזורי, 09:00–09:45"],
       ["טואי", "מפעיל ציבורי, 11:00–12:00"],
@@ -1117,7 +1117,7 @@ const daysHe = [
       [
         "09:00–09:45",
         "ניהול אזורי ב-Shiodome Sio-Site",
-        "הרצאה · יואיצ׳ירו מוטויאמה (本山雄一郎), מנהל Shiodome Sio-Site Town Management. מקום: חדר הסמינרים של המלון.",
+        "הרצאה · יואיצ׳ירו מוטויאמה (本山雄一郎), מנהל Shiodome Sio-Site Town Management. מקום: חדר הסמינרים 2 של המלון.",
       ],
       ["09:45–10:45", "מעבר לבניין ממשלת המטרופולין של טוקיו בשינג׳וקו", ""],
       [
